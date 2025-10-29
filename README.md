@@ -6,10 +6,10 @@
 
 *TODO*: Please edit the following information in your Final Project 
 
-* Team Member 1: *Please edit...*
-* Team Member 2: *Please edit...*
-* Team Member 3: *Please edit...*
-* Team Member 4: *Please edit...*
+* Team Member 1: Aya Kasim
+* Team Member 2: Isai Melendez
+* Team Member 3: Pax Ryan
+* Team Member 4: Bradley Rodriguez
 * How many hours did it take you (and all of your teammates) to complete this project?  *Please edit...*
 * Did you collaborate or share ideas with any other students/ULAs/TFs/Professors? 
 * Did you use any external resources? 
