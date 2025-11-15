@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>http://127.0.0.1/index.html</loc></url>
+<url><loc>http://127.0.0.1/example.html</loc></url>
+<url><loc>http://127.0.0.1/example/add.html</loc></url>
+<url><loc>http://127.0.0.1/example/Color.html</loc></url>
+<url><loc>http://127.0.0.1/example/Greeter.html</loc></url>
+<url><loc>http://127.0.0.1/example/Greeter.greet.html</loc></url>
+<url><loc>http://127.0.0.1/example/Greeter.name.html</loc></url>
+<url><loc>http://127.0.0.1/example/Greeter.this.html</loc></url>
+<url><loc>http://127.0.0.1/example/Point.html</loc></url>
+<url><loc>http://127.0.0.1/example/Point.distanceTo.html</loc></url>
+<url><loc>http://127.0.0.1/example/Point.x.html</loc></url>
+<url><loc>http://127.0.0.1/example/Point.y.html</loc></url>
+<url><loc>http://127.0.0.1/mini_example.html</loc></url>
+<url><loc>http://127.0.0.1/mini_example/greet.html</loc></url>
+<url><loc>http://127.0.0.1/mini_example/square.html</loc></url>
+</urlset>
