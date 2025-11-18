@@ -1,0 +1,23 @@
+{
+	"authors": [
+		"Aya Kasim",
+		"Isai Melendez",
+		"Pax Ryan",
+		"Bradley Rodriguez"
+	],
+	"copyright": "Copyright © 2025",
+	"dependencies": {
+		"bindbc-sdl": "~>2.2.2"
+	},
+	"description": "Farming sim developed as final project for CPSC 4791",
+	"license": "proprietary",
+	"name": "prog_sdl",
+	"versions": [
+		"SDL_TTF_3_2"
+	],
+	"dflags": [
+		"-D",
+        "-X",
+        "-Xfdocs.json" 
+	]
+}
