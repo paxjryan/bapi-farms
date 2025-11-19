@@ -110,8 +110,18 @@ struct GameApplication {
 
         GameObject player = new GameObject("player");
         auto scr = new PlayerScript(player);
+        
+        auto transform = cast(TransformComponent)(player.GetComponent(ComponentType.TRANSFORM));
+        transform.SetTransform(0, 0, 64, 64, 0, 0);
+
         player.AddComponent!(ComponentType.SCRIPT)(scr);
         mScene.AddGameObject(player);
+
+        auto tex = new TextureComponent(player, mRenderer, "playerSprite");
+        player.AddComponent!(ComponentType.TEXTURE)(tex);
+        
+        auto anim = new AnimationComponent(player, mRenderer, mScene.mCamera, "playerAnimData");
+        player.AddComponent!(ComponentType.ANIMATION)(anim);
 
 
         // GameObject go = new GameObject("draco");
@@ -252,6 +262,9 @@ struct GameApplication {
         }
 
         CheckCollisions();
+
+        // example of how to move camera -- delete!!
+        mScene.mCamera.MoveCamera(1,0);
 
         // Various debugging helper function calls
         mScene.mSceneTree.GetSceneTreeSize.writeln;

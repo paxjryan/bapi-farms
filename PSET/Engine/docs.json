@@ -850,7 +850,7 @@
        "override"
       ],
       "deco" : "FZv",
-      "endline" : 176,
+      "endline" : 178,
       "endchar" : 5,
       "overrides" : [
        "component.IComponent.Render"
@@ -860,13 +860,13 @@
       "name" : "Serialize",
       "kind" : "function",
       "protection" : "public",
-      "line" : 178,
+      "line" : 180,
       "char" : 24,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZS3std4json9JSONValue",
-      "endline" : 182,
+      "endline" : 184,
       "endchar" : 5,
       "overrides" : [
        "component.IComponent.Serialize"
@@ -2591,17 +2591,17 @@
       "line" : 101,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 119,
+      "endline" : 148,
       "endchar" : 5
      },
      {
       "name" : "LoadSceneB",
       "kind" : "function",
       "protection" : "public",
-      "line" : 121,
+      "line" : 150,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 128,
+      "endline" : 157,
       "endchar" : 5
      },
      {
@@ -2609,10 +2609,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Example of how to create a game object and add components.\nTODO: replace this with a game object factory\n",
-      "line" : 132,
+      "line" : 161,
       "char" : 16,
       "deco" : "FZC10gameobject10GameObject",
-      "endline" : 152,
+      "endline" : 181,
       "endchar" : 5
      },
      {
@@ -2620,7 +2620,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Wrapper function for loading and playing a sound with the given name.\n",
-      "line" : 155,
+      "line" : 184,
       "char" : 10,
       "deco" : "FAyaZv",
       "parameters" : [
@@ -2629,7 +2629,7 @@
         "deco" : "Aya"
        }
       ],
-      "endline" : 158,
+      "endline" : 187,
       "endchar" : 5
      },
      {
@@ -2637,10 +2637,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Called each frame to check which game objects have overlapping collision boxes and to call the corresponding CollideWith method.\n",
-      "line" : 161,
+      "line" : 190,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 183,
+      "endline" : 212,
       "endchar" : 5
      },
      {
@@ -2648,10 +2648,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Collect keyboard input into the keyInputs member variable based on which keys are currently being pressed this frame.\n",
-      "line" : 186,
+      "line" : 215,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 207,
+      "endline" : 236,
       "endchar" : 5
      },
      {
@@ -2659,10 +2659,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Call update methods on all game object components and game object scripts and check for collisions.\n",
-      "line" : 210,
+      "line" : 239,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 241,
+      "endline" : 273,
       "endchar" : 5
      },
      {
@@ -2670,10 +2670,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Render all visual elements of the scene in order, using the painter's algorithm.\n",
-      "line" : 244,
+      "line" : 276,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 276,
+      "endline" : 308,
       "endchar" : 5
      },
      {
@@ -2681,10 +2681,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Advance the game one frame at a time, frame capping to FPS. Each frame is one input-udpate-render iteration.\n",
-      "line" : 279,
+      "line" : 311,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 300,
+      "endline" : 332,
       "endchar" : 5
      },
      {
@@ -2692,10 +2692,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Main application loop\n",
-      "line" : 303,
+      "line" : 335,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 307,
+      "endline" : 339,
       "endchar" : 5
      },
      {
