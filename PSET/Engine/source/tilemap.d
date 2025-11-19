@@ -81,7 +81,8 @@ struct TileMap {
         // Initialize mMap
         for (int x = 0; x < mMapWidth; x++) {
             for (int y = 0; y < mMapHeight; y++) {
-                SetTile(Tile(x%4, y%4), x, y);
+                // SetTile(Tile(x%4, y%4), x, y);
+                SetTile(Tile(1,3), x, y);
             }
         }
     }
@@ -93,6 +94,7 @@ struct TileMap {
 
     // TODO: add a constructor to reconstruct a tile map from a json file
 
+    /// Render all tiles in the tile map to the screen
     void Render(SDL_Renderer* renderer) {
         for (int x = 0; x < mMapWidth; x++) {
             for (int y = 0; y < mMapHeight; y++) {

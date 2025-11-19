@@ -20,7 +20,7 @@ import sdl_abstraction;
 
 // Import our other modules
 import gamestate, scene, scenetree;
-import gameobject;
+import gameobject, tileentity;
 import component, components;
 import resourcemanager, sound, camera;
 import centeredRect;
@@ -102,8 +102,11 @@ struct GameApplication {
         mScene = new Scene("sceneA"); 
         
         // load fonts, music and other resources
-        TileSet tileSet = TileSet(mRenderer, "./assets/sprites/tiles.bmp", 4, 4, 16, 16, 2);
+        TileSet tileSet = TileSet(mRenderer, "./assets/sprites/tiles.bmp", 4, 4, 16, 16, 1);
         mTileMap = TileMap(tileSet);
+        TileEntity plant = new TileEntity("plant", EntityType.PLANT, &this, 1, 1);
+        mScene.AddGameObject(plant);
+        // plant.RemoveTile();
 
         // create game objects
 
@@ -226,8 +229,8 @@ struct GameApplication {
         CheckCollisions();
 
         // Various debugging helper function calls
-        // mScene.mSceneTree.GetSceneTreeSize.writeln;
-        // mScene.mSceneTree.TreeToString.writeln;
+        mScene.mSceneTree.GetSceneTreeSize.writeln;
+        mScene.mSceneTree.TreeToString.writeln;
         // mScene.Serialize.writeln;
     }
 

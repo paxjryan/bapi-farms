@@ -2120,6 +2120,13 @@
     "protection" : "private"
    },
    {
+    "name" : "tileentity",
+    "kind" : "import",
+    "line" : 23,
+    "char" : 20,
+    "protection" : "private"
+   },
+   {
     "name" : "component",
     "kind" : "import",
     "line" : 24,
@@ -2412,17 +2419,17 @@
       "line" : 101,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 110,
+      "endline" : 113,
       "endchar" : 5
      },
      {
       "name" : "LoadSceneB",
       "kind" : "function",
       "protection" : "public",
-      "line" : 112,
+      "line" : 115,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 119,
+      "endline" : 122,
       "endchar" : 5
      },
      {
@@ -2430,10 +2437,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Example of how to create a game object and add components.\nTODO: replace this with a game object factory\n",
-      "line" : 123,
+      "line" : 126,
       "char" : 16,
       "deco" : "FZC10gameobject10GameObject",
-      "endline" : 143,
+      "endline" : 146,
       "endchar" : 5
      },
      {
@@ -2441,7 +2448,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Wrapper function for loading and playing a sound with the given name.\n",
-      "line" : 146,
+      "line" : 149,
       "char" : 10,
       "deco" : "FAyaZv",
       "parameters" : [
@@ -2450,7 +2457,7 @@
         "deco" : "Aya"
        }
       ],
-      "endline" : 149,
+      "endline" : 152,
       "endchar" : 5
      },
      {
@@ -2458,10 +2465,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Called each frame to check which game objects have overlapping collision boxes and to call the corresponding CollideWith method.\n",
-      "line" : 152,
+      "line" : 155,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 174,
+      "endline" : 177,
       "endchar" : 5
      },
      {
@@ -2469,10 +2476,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Collect keyboard input into the keyInputs member variable based on which keys are currently being pressed this frame.\n",
-      "line" : 177,
+      "line" : 180,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 198,
+      "endline" : 201,
       "endchar" : 5
      },
      {
@@ -2480,10 +2487,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Call update methods on all game object components and game object scripts and check for collisions.\n",
-      "line" : 201,
+      "line" : 204,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 232,
+      "endline" : 235,
       "endchar" : 5
      },
      {
@@ -2491,10 +2498,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Render all visual elements of the scene in order, using the painter's algorithm.\n",
-      "line" : 235,
+      "line" : 238,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 267,
+      "endline" : 270,
       "endchar" : 5
      },
      {
@@ -2502,10 +2509,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Advance the game one frame at a time, frame capping to FPS. Each frame is one input-udpate-render iteration.\n",
-      "line" : 270,
+      "line" : 273,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 291,
+      "endline" : 294,
       "endchar" : 5
      },
      {
@@ -2513,10 +2520,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Main application loop\n",
-      "line" : 294,
+      "line" : 297,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 298,
+      "endline" : 301,
       "endchar" : 5
      },
      {
@@ -4019,6 +4026,182 @@
   ]
  },
  {
+  "name" : "tileentity",
+  "kind" : "module",
+  "file" : "source/tileentity.d",
+  "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
+  "members" : [
+   {
+    "name" : "bindbc.sdl",
+    "kind" : "import",
+    "line" : 8,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "gameapplication",
+    "kind" : "import",
+    "line" : 10,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "gameobject",
+    "kind" : "import",
+    "line" : 10,
+    "char" : 25,
+    "protection" : "private"
+   },
+   {
+    "name" : "component",
+    "kind" : "import",
+    "line" : 11,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "components",
+    "kind" : "import",
+    "line" : 12,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "tilemap",
+    "kind" : "import",
+    "line" : 13,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "EntityType",
+    "kind" : "enum",
+    "protection" : "public",
+    "line" : 15,
+    "char" : 1,
+    "baseDeco" : "i",
+    "members" : [
+     {
+      "name" : "EMPTY",
+      "kind" : "enum member",
+      "protection" : "public",
+      "value" : "0",
+      "line" : 15,
+      "char" : 19
+     },
+     {
+      "name" : "PLANT",
+      "kind" : "enum member",
+      "protection" : "public",
+      "value" : "1",
+      "line" : 15,
+      "char" : 26
+     },
+     {
+      "name" : "ROCK",
+      "kind" : "enum member",
+      "protection" : "public",
+      "value" : "2",
+      "line" : 15,
+      "char" : 33
+     }
+    ]
+   },
+   {
+    "name" : "TileEntity",
+    "kind" : "class",
+    "protection" : "public",
+    "comment" : "Represents a game object contained within a tile of the garden\n",
+    "line" : 18,
+    "char" : 1,
+    "base" : "gameobject.GameObject",
+    "members" : [
+     {
+      "name" : "mEntityType",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 19,
+      "char" : 16,
+      "deco" : "E10tileentity10EntityType",
+      "offset" : 64
+     },
+     {
+      "name" : "mGameApp",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 20,
+      "char" : 22,
+      "deco" : "PS15gameapplication15GameApplication",
+      "offset" : 72
+     },
+     {
+      "name" : "mRow",
+      "kind" : "variable",
+      "protection" : "public",
+      "comment" : "The position of this tile entity in the tile grid\n",
+      "line" : 23,
+      "char" : 10,
+      "deco" : "k",
+      "offset" : 80
+     },
+     {
+      "name" : "mCol",
+      "kind" : "variable",
+      "protection" : "public",
+      "comment" : "The position of this tile entity in the tile grid\n",
+      "line" : 23,
+      "char" : 16,
+      "deco" : "k",
+      "offset" : 84
+     },
+     {
+      "name" : "this",
+      "kind" : "constructor",
+      "protection" : "public",
+      "line" : 25,
+      "char" : 5,
+      "deco" : "FAyaE10tileentity10EntityTypePS15gameapplication15GameApplicationiiZCQCm10TileEntity",
+      "originalType" : "(string objectType, EntityType entityType, GameApplication* gameApp, int row, int col)",
+      "parameters" : [
+       {
+        "name" : "objectType",
+        "deco" : "Aya"
+       },
+       {
+        "name" : "entityType",
+        "deco" : "E10tileentity10EntityType"
+       },
+       {
+        "name" : "gameApp",
+        "deco" : "PS15gameapplication15GameApplication"
+       },
+       {
+        "name" : "row",
+        "deco" : "i"
+       },
+       {
+        "name" : "col",
+        "deco" : "i"
+       }
+      ],
+      "endline" : 33,
+      "endchar" : 5
+     },
+     {
+      "name" : "RemoveTile",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 35,
+      "char" : 10,
+      "deco" : "FZv",
+      "endline" : 38,
+      "endchar" : 5
+     }
+    ]
+   }
+  ]
+ },
+ {
   "name" : "tilemap",
   "kind" : "module",
   "file" : "source/tilemap.d",
@@ -4323,7 +4506,7 @@
         "deco" : "S7tilemap7TileSet"
        }
       ],
-      "endline" : 87,
+      "endline" : 88,
       "endchar" : 5
      },
      {
@@ -4331,7 +4514,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Sets the tile map slot at (xIndex, yIndex) to tile\n",
-      "line" : 90,
+      "line" : 91,
       "char" : 10,
       "deco" : "FS7tilemap4TilekkZv",
       "parameters" : [
@@ -4348,14 +4531,15 @@
         "deco" : "k"
        }
       ],
-      "endline" : 92,
+      "endline" : 93,
       "endchar" : 5
      },
      {
       "name" : "Render",
       "kind" : "function",
       "protection" : "public",
-      "line" : 96,
+      "comment" : "Render all tiles in the tile map to the screen\n",
+      "line" : 98,
       "char" : 10,
       "deco" : "FPS3sdl6render12SDL_RendererZv",
       "parameters" : [
@@ -4364,7 +4548,7 @@
         "deco" : "PS3sdl6render12SDL_Renderer"
        }
       ],
-      "endline" : 102,
+      "endline" : 104,
       "endchar" : 5
      }
     ]
