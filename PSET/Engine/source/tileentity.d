@@ -14,6 +14,7 @@ import tilemap;
 
 enum EntityType { EMPTY, PLANT, ROCK }
 
+/// TODO: THIS SHOULD BE A SCRIPT NOT A SUBCLASS
 /// Represents a game object contained within a tile of the garden
 class TileEntity : GameObject {
     EntityType mEntityType;

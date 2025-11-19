@@ -9,6 +9,7 @@ import bindbc.sdl;
 
 import gameapplication;
 import gameobject;
+import camera;
 
 const uint MAP_WIDTH = 12;
 const uint MAP_HEIGHT = 12;
@@ -23,6 +24,8 @@ struct Tile {
 struct TileSet {
     /// Texture containing the full tilesheet
     SDL_Texture* mTexture;
+    /// Reference to camera
+    Camera* mCamera;
     /// Dimensions of tilesheet, in tiles (e.g. 8 tiles wide, 4 tiles tall)
     uint mTileRowLength, mTileColLength;
     /// Dimensions of an individual tile, in pixels
@@ -31,10 +34,12 @@ struct TileSet {
     uint mZoomFactor;
 
     /// Constructor
-    this(SDL_Renderer* renderer, string filepath, int tileRowLength, int tileColLength, int tileWidth, int tileHeight, int zoomFactor = 1) {
+    this(SDL_Renderer* renderer, Camera* cam, string filepath, int tileRowLength, int tileColLength, int tileWidth, int tileHeight, int zoomFactor = 1) {
         SDL_Surface* image = SDL_LoadBMP(filepath.ptr);
         mTexture = SDL_CreateTextureFromSurface(renderer, image);
         SDL_DestroySurface(image);
+
+        mCamera = cam;
 
         mTileRowLength = tileRowLength;
         mTileColLength = tileColLength;
@@ -52,10 +57,11 @@ struct TileSet {
         return SDL_FRect(tile.xIndex*mTileWidth, tile.yIndex*mTileHeight, mTileWidth, mTileHeight);
     }
 
-    /// Render the given tile at (xPos, yPos) in screen space
+    /// Render the given tile at (xPos, yPos) in world space
     void RenderTile(SDL_Renderer* renderer, Tile tile, int xPos, int yPos) {
         SDL_FRect srcRect = GetTileRect(tile);
-        SDL_FRect destRect = SDL_FRect(xPos, yPos, mTileWidth*mZoomFactor, mTileHeight*mZoomFactor);
+        SDL_FPoint screenPt = mCamera.WorldPointToScreen(SDL_FPoint(xPos, yPos));
+        SDL_FRect destRect = SDL_FRect(screenPt.x, screenPt.y, mTileWidth*mZoomFactor, mTileHeight*mZoomFactor);
 
         SDL_RenderTexture(renderer, mTexture, &srcRect, &destRect);
     }
@@ -98,7 +104,7 @@ struct TileMap {
     void Render(SDL_Renderer* renderer) {
         for (int x = 0; x < mMapWidth; x++) {
             for (int y = 0; y < mMapHeight; y++) {
-                mTileSet.RenderTile(renderer, mMap[x][y], x*mTileSet.mTileWidth*mTileSet.mZoomFactor, y*mTileSet.mTileHeight*mTileSet.mZoomFactor);
+                mTileSet.RenderTile(renderer, mMap[x][y], x*mTileSet.mTileWidth*mTileSet.mZoomFactor, -y*mTileSet.mTileHeight*mTileSet.mZoomFactor);
             }
         }
     }

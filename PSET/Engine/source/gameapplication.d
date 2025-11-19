@@ -22,7 +22,7 @@ import sdl_abstraction;
 import gamestate, scene, scenetree;
 import gameobject, tileentity;
 import component, components;
-import resourcemanager, sound, camera;
+import resourcemanager, inputmanager, sound, camera;
 import centeredRect;
 import tilemap;
 
@@ -60,7 +60,7 @@ struct GameApplication {
     bool mGameIsRunning = true;
 
     /// A mapping of key names to booleans specifying if a given key is being pressed this frame.
-    const(bool)* keyInputs;
+    // const(bool)* keyInputs;
 
     /// The active scene being played
     Scene mScene;
@@ -102,9 +102,9 @@ struct GameApplication {
         mScene = new Scene("sceneA"); 
         
         // load fonts, music and other resources
-        TileSet tileSet = TileSet(mRenderer, "./assets/sprites/tiles.bmp", 4, 4, 16, 16, 1);
+        TileSet tileSet = TileSet(mRenderer, mScene.mCamera, "./assets/sprites/tiles.bmp", 4, 4, 16, 16, 1);
         mTileMap = TileMap(tileSet);
-        TileEntity plant = new TileEntity("plant", EntityType.PLANT, &this, 1, 1);
+        TileEntity plant = new TileEntity("plant", EntityType.PLANT, &this, 3, 3);
         mScene.AddGameObject(plant);
         // plant.RemoveTile();
 
@@ -222,7 +222,8 @@ struct GameApplication {
             }
             
             // Handle keyboard events
-            keyInputs = SDL_GetKeyboardState(null);
+            // keyInputs = SDL_GetKeyboardState(null);
+            InputManager.UpdateInputState();
 
             // Example of switching scenes based on a key press
             // if (keyInputs[SDL_SCANCODE_C]) { 
@@ -265,6 +266,9 @@ struct GameApplication {
 
         // example of how to move camera -- delete!!
         mScene.mCamera.MoveCamera(1,0);
+
+        // example of how to get inputs
+        if (InputManager.IsPressed(SDL_SCANCODE_C)) "pressed c".writeln;
 
         // Various debugging helper function calls
         mScene.mSceneTree.GetSceneTreeSize.writeln;

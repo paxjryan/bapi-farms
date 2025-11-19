@@ -850,7 +850,7 @@
        "override"
       ],
       "deco" : "FZv",
-      "endline" : 178,
+      "endline" : 176,
       "endchar" : 5,
       "overrides" : [
        "component.IComponent.Render"
@@ -860,13 +860,13 @@
       "name" : "Serialize",
       "kind" : "function",
       "protection" : "public",
-      "line" : 180,
+      "line" : 178,
       "char" : 24,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZS3std4json9JSONValue",
-      "endline" : 184,
+      "endline" : 182,
       "endchar" : 5,
       "overrides" : [
        "component.IComponent.Serialize"
@@ -2320,17 +2320,24 @@
     "protection" : "private"
    },
    {
-    "name" : "sound",
+    "name" : "inputmanager",
     "kind" : "import",
     "line" : 25,
     "char" : 25,
     "protection" : "private"
    },
    {
+    "name" : "sound",
+    "kind" : "import",
+    "line" : 25,
+    "char" : 39,
+    "protection" : "private"
+   },
+   {
     "name" : "camera",
     "kind" : "import",
     "line" : 25,
-    "char" : 32,
+    "char" : 46,
     "protection" : "private"
    },
    {
@@ -2515,25 +2522,15 @@
       "offset" : 32
      },
      {
-      "name" : "keyInputs",
-      "kind" : "variable",
-      "protection" : "public",
-      "comment" : "A mapping of key names to booleans specifying if a given key is being pressed this frame.\n",
-      "line" : 63,
-      "char" : 18,
-      "deco" : "Pxb",
-      "offset" : 40
-     },
-     {
       "name" : "mScene",
       "kind" : "variable",
       "protection" : "public",
-      "comment" : "The active scene being played\n",
+      "comment" : "A mapping of key names to booleans specifying if a given key is being pressed this frame.\n\nThe active scene being played\n",
       "line" : 66,
       "char" : 11,
       "deco" : "C5scene5Scene",
       "originalType" : "Scene",
-      "offset" : 48
+      "offset" : 40
      },
      {
       "name" : "mFps",
@@ -2544,7 +2541,7 @@
       "char" : 9,
       "deco" : "i",
       "init" : "0",
-      "offset" : 56
+      "offset" : 48
      },
      {
       "name" : "mTileMap",
@@ -2553,7 +2550,7 @@
       "line" : 71,
       "char" : 13,
       "deco" : "S7tilemap7TileMap",
-      "offset" : 64
+      "offset" : 56
      },
      {
       "name" : "this",
@@ -2651,7 +2648,7 @@
       "line" : 215,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 236,
+      "endline" : 237,
       "endchar" : 5
      },
      {
@@ -2659,10 +2656,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Call update methods on all game object components and game object scripts and check for collisions.\n",
-      "line" : 239,
+      "line" : 240,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 273,
+      "endline" : 277,
       "endchar" : 5
      },
      {
@@ -2670,10 +2667,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Render all visual elements of the scene in order, using the painter's algorithm.\n",
-      "line" : 276,
+      "line" : 280,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 308,
+      "endline" : 312,
       "endchar" : 5
      },
      {
@@ -2681,10 +2678,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Advance the game one frame at a time, frame capping to FPS. Each frame is one input-udpate-render iteration.\n",
-      "line" : 311,
+      "line" : 315,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 332,
+      "endline" : 336,
       "endchar" : 5
      },
      {
@@ -2692,10 +2689,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Main application loop\n",
-      "line" : 335,
+      "line" : 339,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 339,
+      "endline" : 343,
       "endchar" : 5
      },
      {
@@ -3039,6 +3036,98 @@
       "deco" : "i",
       "init" : "0",
       "offset" : 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name" : "inputmanager",
+  "kind" : "module",
+  "file" : "source/inputmanager.d",
+  "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
+  "members" : [
+   {
+    "name" : "bindbc.sdl",
+    "kind" : "import",
+    "line" : 8,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.stdio",
+    "kind" : "import",
+    "line" : 9,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "gameapplication",
+    "kind" : "import",
+    "line" : 11,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "sound",
+    "kind" : "import",
+    "line" : 12,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "InputManager",
+    "kind" : "struct",
+    "protection" : "public",
+    "comment" : "Resource manager struct with static members to handle resource loading.\n",
+    "line" : 15,
+    "char" : 1,
+    "members" : [
+     {
+      "name" : "UpdateInputState",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 16,
+      "char" : 12,
+      "storageClass" : [
+       "static"
+      ],
+      "deco" : "FNbNiZv",
+      "originalType" : "()",
+      "endline" : 19,
+      "endchar" : 5
+     },
+     {
+      "name" : "IsPressed",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 21,
+      "char" : 12,
+      "storageClass" : [
+       "static"
+      ],
+      "deco" : "FNbNiiZxb",
+      "originalType" : "(int key)",
+      "parameters" : [
+       {
+        "name" : "key",
+        "deco" : "i"
+       }
+      ],
+      "endline" : 23,
+      "endchar" : 5
+     },
+     {
+      "name" : "keyInputs",
+      "kind" : "variable",
+      "protection" : "private",
+      "comment" : "A mapping of key names to booleans specifying if a given key is being pressed this frame.\n",
+      "line" : 27,
+      "char" : 25,
+      "storageClass" : [
+       "static"
+      ],
+      "deco" : "Pxb"
      }
     ]
    }
@@ -4283,8 +4372,8 @@
     "name" : "TileEntity",
     "kind" : "class",
     "protection" : "public",
-    "comment" : "Represents a game object contained within a tile of the garden\n",
-    "line" : 18,
+    "comment" : "TODO: THIS SHOULD BE A SCRIPT NOT A SUBCLASS\nRepresents a game object contained within a tile of the garden\n",
+    "line" : 19,
     "char" : 1,
     "base" : "gameobject.GameObject",
     "members" : [
@@ -4292,7 +4381,7 @@
       "name" : "mEntityType",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 19,
+      "line" : 20,
       "char" : 16,
       "deco" : "E10tileentity10EntityType",
       "offset" : 64
@@ -4301,7 +4390,7 @@
       "name" : "mGameApp",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 20,
+      "line" : 21,
       "char" : 22,
       "deco" : "PS15gameapplication15GameApplication",
       "offset" : 72
@@ -4311,7 +4400,7 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "The position of this tile entity in the tile grid\n",
-      "line" : 23,
+      "line" : 24,
       "char" : 10,
       "deco" : "k",
       "offset" : 80
@@ -4321,7 +4410,7 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "The position of this tile entity in the tile grid\n",
-      "line" : 23,
+      "line" : 24,
       "char" : 16,
       "deco" : "k",
       "offset" : 84
@@ -4330,7 +4419,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 25,
+      "line" : 26,
       "char" : 5,
       "deco" : "FAyaE10tileentity10EntityTypePS15gameapplication15GameApplicationiiZCQCm10TileEntity",
       "originalType" : "(string objectType, EntityType entityType, GameApplication* gameApp, int row, int col)",
@@ -4356,17 +4445,17 @@
         "deco" : "i"
        }
       ],
-      "endline" : 33,
+      "endline" : 34,
       "endchar" : 5
      },
      {
       "name" : "RemoveTile",
       "kind" : "function",
       "protection" : "public",
-      "line" : 35,
+      "line" : 36,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 38,
+      "endline" : 39,
       "endchar" : 5
      }
     ]
@@ -4401,10 +4490,17 @@
     "protection" : "private"
    },
    {
+    "name" : "camera",
+    "kind" : "import",
+    "line" : 12,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
     "name" : "MAP_WIDTH",
     "kind" : "variable",
     "protection" : "public",
-    "line" : 13,
+    "line" : 14,
     "char" : 12,
     "storageClass" : [
      "const"
@@ -4417,7 +4513,7 @@
     "name" : "MAP_HEIGHT",
     "kind" : "variable",
     "protection" : "public",
-    "line" : 14,
+    "line" : 15,
     "char" : 12,
     "storageClass" : [
      "const"
@@ -4431,14 +4527,14 @@
     "kind" : "struct",
     "protection" : "public",
     "comment" : "Struct representing a tile within a tilesheet, e.g. Tile(0, 3) is the tile in row 0,\ncolumn 3 in the associated tilesheet.\n",
-    "line" : 18,
+    "line" : 19,
     "char" : 1,
     "members" : [
      {
       "name" : "xIndex",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 19,
+      "line" : 20,
       "char" : 10,
       "deco" : "k",
       "offset" : 0
@@ -4447,7 +4543,7 @@
       "name" : "yIndex",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 19,
+      "line" : 20,
       "char" : 18,
       "deco" : "k",
       "offset" : 4
@@ -4459,7 +4555,7 @@
     "kind" : "struct",
     "protection" : "public",
     "comment" : "Struct for storing and rendering a set of tiles which can be placed in a TileMap.\n",
-    "line" : 23,
+    "line" : 24,
     "char" : 1,
     "members" : [
      {
@@ -4467,74 +4563,88 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "Texture containing the full tilesheet\n",
-      "line" : 25,
+      "line" : 26,
       "char" : 18,
       "deco" : "PS3sdl6render11SDL_Texture",
       "offset" : 0
+     },
+     {
+      "name" : "mCamera",
+      "kind" : "variable",
+      "protection" : "public",
+      "comment" : "Reference to camera\n",
+      "line" : 28,
+      "char" : 13,
+      "deco" : "PS6camera6Camera",
+      "offset" : 8
      },
      {
       "name" : "mTileRowLength",
       "kind" : "variable",
       "protection" : "public",
       "comment" : "Dimensions of tilesheet, in tiles (e.g. 8 tiles wide, 4 tiles tall)\n",
-      "line" : 27,
+      "line" : 30,
       "char" : 10,
       "deco" : "k",
-      "offset" : 8
+      "offset" : 16
      },
      {
       "name" : "mTileColLength",
       "kind" : "variable",
       "protection" : "public",
       "comment" : "Dimensions of tilesheet, in tiles (e.g. 8 tiles wide, 4 tiles tall)\n",
-      "line" : 27,
+      "line" : 30,
       "char" : 26,
       "deco" : "k",
-      "offset" : 12
+      "offset" : 20
      },
      {
       "name" : "mTileWidth",
       "kind" : "variable",
       "protection" : "public",
       "comment" : "Dimensions of an individual tile, in pixels\n",
-      "line" : 29,
+      "line" : 32,
       "char" : 10,
       "deco" : "k",
-      "offset" : 16
+      "offset" : 24
      },
      {
       "name" : "mTileHeight",
       "kind" : "variable",
       "protection" : "public",
       "comment" : "Dimensions of an individual tile, in pixels\n",
-      "line" : 29,
+      "line" : 32,
       "char" : 22,
       "deco" : "k",
-      "offset" : 20
+      "offset" : 28
      },
      {
       "name" : "mZoomFactor",
       "kind" : "variable",
       "protection" : "public",
       "comment" : "Zoom factor when rendering. For example, a factor of 2 will cause a tile to render with width 2*mTileWidth and height 2*mTileHeight\n",
-      "line" : 31,
+      "line" : 34,
       "char" : 10,
       "deco" : "k",
-      "offset" : 24
+      "offset" : 32
      },
      {
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
       "comment" : "Constructor\n",
-      "line" : 34,
+      "line" : 37,
       "char" : 5,
-      "deco" : "FNcPS3sdl6render12SDL_RendererAyaiiiiiZS7tilemap7TileSet",
-      "originalType" : "ref (SDL_Renderer* renderer, string filepath, int tileRowLength, int tileColLength, int tileWidth, int tileHeight, int zoomFactor = 1)",
+      "deco" : "FNcPS3sdl6render12SDL_RendererPS6camera6CameraAyaiiiiiZS7tilemap7TileSet",
+      "originalType" : "ref (SDL_Renderer* renderer, Camera* cam, string filepath, int tileRowLength, int tileColLength, int tileWidth, int tileHeight, int zoomFactor = 1)",
       "parameters" : [
        {
         "name" : "renderer",
         "deco" : "PS3sdl6render12SDL_Renderer"
+       },
+       {
+        "name" : "cam",
+        "deco" : "PS6camera6Camera"
        },
        {
         "name" : "filepath",
@@ -4562,7 +4672,7 @@
         "default" : "1"
        }
       ],
-      "endline" : 44,
+      "endline" : 49,
       "endchar" : 5
      },
      {
@@ -4570,7 +4680,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Helper function to get the rectangle of the given tile in the tilesheet (likely for rendering)\n",
-      "line" : 47,
+      "line" : 52,
       "char" : 15,
       "deco" : "FS7tilemap4TileZS3sdl4rect9SDL_FRect",
       "parameters" : [
@@ -4579,15 +4689,15 @@
         "deco" : "S7tilemap4Tile"
        }
       ],
-      "endline" : 53,
+      "endline" : 58,
       "endchar" : 5
      },
      {
       "name" : "RenderTile",
       "kind" : "function",
       "protection" : "public",
-      "comment" : "Render the given tile at (xPos, yPos) in screen space\n",
-      "line" : 56,
+      "comment" : "Render the given tile at (xPos, yPos) in world space\n",
+      "line" : 61,
       "char" : 10,
       "deco" : "FPS3sdl6render12SDL_RendererS7tilemap4TileiiZv",
       "parameters" : [
@@ -4608,7 +4718,7 @@
         "deco" : "i"
        }
       ],
-      "endline" : 61,
+      "endline" : 67,
       "endchar" : 5
      }
     ]
@@ -4618,7 +4728,7 @@
     "kind" : "struct",
     "protection" : "public",
     "comment" : "Struct for managing an instance of a tile map\n",
-    "line" : 66,
+    "line" : 72,
     "char" : 1,
     "members" : [
      {
@@ -4626,7 +4736,7 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "The tile set associated with this tile map\n",
-      "line" : 68,
+      "line" : 74,
       "char" : 13,
       "deco" : "S7tilemap7TileSet",
       "offset" : 0
@@ -4636,39 +4746,39 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "Width of the tile map, in tiles\n",
-      "line" : 71,
+      "line" : 77,
       "char" : 10,
       "deco" : "k",
       "init" : "12u",
-      "offset" : 32
+      "offset" : 40
      },
      {
       "name" : "mMapHeight",
       "kind" : "variable",
       "protection" : "public",
       "comment" : "Height of the tile map, in tiles\n",
-      "line" : 73,
+      "line" : 79,
       "char" : 10,
       "deco" : "k",
       "init" : "12u",
-      "offset" : 36
+      "offset" : 44
      },
      {
       "name" : "mMap",
       "kind" : "variable",
       "protection" : "public",
       "comment" : "2d array to hold which tile is in each tile map slot\n",
-      "line" : 76,
+      "line" : 82,
       "char" : 33,
       "deco" : "G12G12S7tilemap4Tile",
       "originalType" : "Tile[MAP_WIDTH][MAP_HEIGHT]",
-      "offset" : 40
+      "offset" : 48
      },
      {
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 78,
+      "line" : 84,
       "char" : 5,
       "deco" : "FNcS7tilemap7TileSetZSQs7TileMap",
       "originalType" : "ref (TileSet tileSet)",
@@ -4678,7 +4788,7 @@
         "deco" : "S7tilemap7TileSet"
        }
       ],
-      "endline" : 88,
+      "endline" : 94,
       "endchar" : 5
      },
      {
@@ -4686,7 +4796,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Sets the tile map slot at (xIndex, yIndex) to tile\n",
-      "line" : 91,
+      "line" : 97,
       "char" : 10,
       "deco" : "FS7tilemap4TilekkZv",
       "parameters" : [
@@ -4703,7 +4813,7 @@
         "deco" : "k"
        }
       ],
-      "endline" : 93,
+      "endline" : 99,
       "endchar" : 5
      },
      {
@@ -4711,7 +4821,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Render all tiles in the tile map to the screen\n",
-      "line" : 98,
+      "line" : 104,
       "char" : 10,
       "deco" : "FPS3sdl6render12SDL_RendererZv",
       "parameters" : [
@@ -4720,7 +4830,7 @@
         "deco" : "PS3sdl6render12SDL_Renderer"
        }
       ],
-      "endline" : 104,
+      "endline" : 110,
       "endchar" : 5
      }
     ]
