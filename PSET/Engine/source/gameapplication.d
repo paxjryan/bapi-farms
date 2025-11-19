@@ -24,6 +24,7 @@ import gameobject;
 import component, components;
 import resourcemanager, sound, camera;
 import centeredRect;
+import tilemap;
 
 // Global constants
 /// Width of the window in which to display the game
@@ -67,6 +68,8 @@ struct GameApplication {
     /// True number of FPS, calculated based on how long the previous frame took to run
     int mFps = 0;
 
+    TileMap mTileMap;
+
     /// Constructor, taking the game title as a parameter.
     this(string title) {
         mTitle = title;
@@ -99,6 +102,8 @@ struct GameApplication {
         mScene = new Scene("sceneA"); 
         
         // load fonts, music and other resources
+        TileSet tileSet = TileSet(mRenderer, "./assets/sprites/tiles.bmp", 4, 4, 16, 16, 2);
+        mTileMap = TileMap(tileSet);
 
         // create game objects
 
@@ -238,6 +243,8 @@ struct GameApplication {
         // SDL_FRect srcRect = SDL_FRect( (mScene.mCamera.x+WORLD_WIDTH/2-SCREEN_WIDTH/2), (-mScene.mCamera.y+WORLD_HEIGHT/2-SCREEN_HEIGHT/2), SCREEN_WIDTH, SCREEN_HEIGHT );
         // SDL_FRect dstRect = SDL_FRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
         // SDL_RenderTexture(mRenderer, mBackgroundTexture, &srcRect, &dstRect);
+
+        mTileMap.Render(mRenderer);
 
         // Call render methods on object components
         // Modified from BuildingGameEngines/dlang/06_gameobject/full_component_with_factory/gameapplication.d

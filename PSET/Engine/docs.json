@@ -2106,7 +2106,7 @@
     "protection" : "private"
    },
    {
-    "name" : "tree",
+    "name" : "scenetree",
     "kind" : "import",
     "line" : 22,
     "char" : 26,
@@ -2162,11 +2162,18 @@
     "protection" : "private"
    },
    {
+    "name" : "tilemap",
+    "kind" : "import",
+    "line" : 27,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
     "name" : "SCREEN_WIDTH",
     "kind" : "variable",
     "protection" : "public",
     "comment" : "Width of the window in which to display the game\n",
-    "line" : 30,
+    "line" : 31,
     "char" : 12,
     "storageClass" : [
      "static"
@@ -2179,7 +2186,7 @@
     "kind" : "variable",
     "protection" : "public",
     "comment" : "Height of the window in which to display the game\n",
-    "line" : 32,
+    "line" : 33,
     "char" : 12,
     "storageClass" : [
      "static"
@@ -2192,7 +2199,7 @@
     "kind" : "variable",
     "protection" : "public",
     "comment" : "Width of the game world\n",
-    "line" : 35,
+    "line" : 36,
     "char" : 13,
     "storageClass" : [
      "const"
@@ -2206,7 +2213,7 @@
     "kind" : "variable",
     "protection" : "public",
     "comment" : "Height of the game world\n",
-    "line" : 37,
+    "line" : 38,
     "char" : 13,
     "storageClass" : [
      "const"
@@ -2220,7 +2227,7 @@
     "kind" : "variable",
     "protection" : "public",
     "comment" : "FPS to frame cap our game to.\n",
-    "line" : 40,
+    "line" : 41,
     "char" : 7,
     "storageClass" : [
      "const"
@@ -2233,7 +2240,7 @@
     "name" : "MS_PER_FRAME",
     "kind" : "variable",
     "protection" : "public",
-    "line" : 41,
+    "line" : 42,
     "char" : 7,
     "storageClass" : [
      "const"
@@ -2247,7 +2254,7 @@
     "kind" : "variable",
     "protection" : "public",
     "comment" : "Print debug messages\n",
-    "line" : 44,
+    "line" : 45,
     "char" : 7,
     "storageClass" : [
      "const"
@@ -2261,7 +2268,7 @@
     "kind" : "variable",
     "protection" : "public",
     "comment" : "Render visible rectangles for hitboxes, object transform components and x and y axes in world space\n",
-    "line" : 46,
+    "line" : 47,
     "char" : 7,
     "storageClass" : [
      "const"
@@ -2275,7 +2282,7 @@
     "kind" : "variable",
     "protection" : "public",
     "comment" : "Pseudorandom number generator seeded by the GameApplication. Using a PRG allows us some consistency in debugging.\n",
-    "line" : 49,
+    "line" : 50,
     "char" : 8,
     "deco" : "S3std6random__T21MersenneTwisterEngineTkVmi32Vmi624Vmi397Vmi31Vki2567483615Vmi11Vki4294967295Vmi7Vki2636928640Vmi15Vki4022730752Vmi18Vki1812433253ZQFc",
     "originalType" : "Random"
@@ -2284,14 +2291,14 @@
     "name" : "GameApplication",
     "kind" : "struct",
     "protection" : "public",
-    "line" : 51,
+    "line" : 52,
     "char" : 1,
     "members" : [
      {
       "name" : "mWindow",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 52,
+      "line" : 53,
       "char" : 17,
       "deco" : "PS3sdl5video10SDL_Window",
       "init" : "null",
@@ -2301,7 +2308,7 @@
       "name" : "mRenderer",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 53,
+      "line" : 54,
       "char" : 19,
       "deco" : "PS3sdl6render12SDL_Renderer",
       "init" : "null",
@@ -2312,7 +2319,7 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "The title of the game application\n",
-      "line" : 56,
+      "line" : 57,
       "char" : 12,
       "deco" : "Aya",
       "offset" : 16
@@ -2322,7 +2329,7 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "Whether the game is running. If ever set to false, the program will quit on the next frame.\n",
-      "line" : 59,
+      "line" : 60,
       "char" : 10,
       "deco" : "b",
       "init" : "true",
@@ -2333,7 +2340,7 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "A mapping of key names to booleans specifying if a given key is being pressed this frame.\n",
-      "line" : 62,
+      "line" : 63,
       "char" : 18,
       "deco" : "Pxb",
       "offset" : 40
@@ -2343,7 +2350,7 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "The active scene being played\n",
-      "line" : 65,
+      "line" : 66,
       "char" : 11,
       "deco" : "C5scene5Scene",
       "originalType" : "Scene",
@@ -2354,18 +2361,27 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "True number of FPS, calculated based on how long the previous frame took to run\n",
-      "line" : 68,
+      "line" : 69,
       "char" : 9,
       "deco" : "i",
       "init" : "0",
       "offset" : 56
      },
      {
+      "name" : "mTileMap",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 71,
+      "char" : 13,
+      "deco" : "S7tilemap7TileMap",
+      "offset" : 64
+     },
+     {
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
       "comment" : "Constructor, taking the game title as a parameter.\n",
-      "line" : 71,
+      "line" : 74,
       "char" : 5,
       "deco" : "FNcAyaZS15gameapplication15GameApplication",
       "originalType" : "ref (string title)",
@@ -2375,7 +2391,7 @@
         "deco" : "Aya"
        }
       ],
-      "endline" : 88,
+      "endline" : 91,
       "endchar" : 5
      },
      {
@@ -2383,30 +2399,30 @@
       "kind" : "destructor",
       "protection" : "public",
       "comment" : "Destructor\n",
-      "line" : 91,
+      "line" : 94,
       "char" : 5,
       "deco" : "FZv",
-      "endline" : 96,
+      "endline" : 99,
       "endchar" : 5
      },
      {
       "name" : "LoadSceneA",
       "kind" : "function",
       "protection" : "public",
-      "line" : 98,
+      "line" : 101,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 105,
+      "endline" : 110,
       "endchar" : 5
      },
      {
       "name" : "LoadSceneB",
       "kind" : "function",
       "protection" : "public",
-      "line" : 107,
+      "line" : 112,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 114,
+      "endline" : 119,
       "endchar" : 5
      },
      {
@@ -2414,10 +2430,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Example of how to create a game object and add components.\nTODO: replace this with a game object factory\n",
-      "line" : 118,
+      "line" : 123,
       "char" : 16,
       "deco" : "FZC10gameobject10GameObject",
-      "endline" : 138,
+      "endline" : 143,
       "endchar" : 5
      },
      {
@@ -2425,7 +2441,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Wrapper function for loading and playing a sound with the given name.\n",
-      "line" : 141,
+      "line" : 146,
       "char" : 10,
       "deco" : "FAyaZv",
       "parameters" : [
@@ -2434,7 +2450,7 @@
         "deco" : "Aya"
        }
       ],
-      "endline" : 144,
+      "endline" : 149,
       "endchar" : 5
      },
      {
@@ -2442,10 +2458,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Called each frame to check which game objects have overlapping collision boxes and to call the corresponding CollideWith method.\n",
-      "line" : 147,
+      "line" : 152,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 169,
+      "endline" : 174,
       "endchar" : 5
      },
      {
@@ -2453,10 +2469,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Collect keyboard input into the keyInputs member variable based on which keys are currently being pressed this frame.\n",
-      "line" : 172,
+      "line" : 177,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 193,
+      "endline" : 198,
       "endchar" : 5
      },
      {
@@ -2464,10 +2480,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Call update methods on all game object components and game object scripts and check for collisions.\n",
-      "line" : 196,
+      "line" : 201,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 227,
+      "endline" : 232,
       "endchar" : 5
      },
      {
@@ -2475,10 +2491,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Render all visual elements of the scene in order, using the painter's algorithm.\n",
-      "line" : 230,
+      "line" : 235,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 260,
+      "endline" : 267,
       "endchar" : 5
      },
      {
@@ -2486,10 +2502,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Advance the game one frame at a time, frame capping to FPS. Each frame is one input-udpate-render iteration.\n",
-      "line" : 263,
+      "line" : 270,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 284,
+      "endline" : 291,
       "endchar" : 5
      },
      {
@@ -2497,10 +2513,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Main application loop\n",
-      "line" : 287,
+      "line" : 294,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 291,
+      "endline" : 298,
       "endchar" : 5
      },
      {
@@ -2512,7 +2528,7 @@
       "name" : "opAssign",
       "kind" : "generated function",
       "protection" : "public",
-      "line" : 51,
+      "line" : 52,
       "char" : 1,
       "deco" : "FNcNjS15gameapplication15GameApplicationZQBk",
       "originalType" : "ref GameApplication(GameApplication p) return",
@@ -3058,7 +3074,7 @@
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
-    "name" : "tree",
+    "name" : "scenetree",
     "kind" : "import",
     "line" : 8,
     "char" : 8,
@@ -3189,7 +3205,7 @@
       "comment" : "The scene tree for this scene, containing all of the game objects.\n",
       "line" : 43,
       "char" : 16,
-      "deco" : "PS4tree9SceneTree",
+      "deco" : "PS9scenetree9SceneTree",
       "offset" : 16
      },
      {
@@ -3221,6 +3237,336 @@
       "char" : 12,
       "deco" : "Aya",
       "offset" : 40
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name" : "scenetree",
+  "kind" : "module",
+  "file" : "source/scenetree.d",
+  "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
+  "members" : [
+   {
+    "name" : "gameobject",
+    "kind" : "import",
+    "line" : 8,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.stdio",
+    "kind" : "import",
+    "line" : 10,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.algorithm",
+    "kind" : "import",
+    "line" : 10,
+    "char" : 19,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.array",
+    "kind" : "import",
+    "line" : 10,
+    "char" : 34,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.json",
+    "kind" : "import",
+    "line" : 10,
+    "char" : 45,
+    "protection" : "private"
+   },
+   {
+    "name" : "TreeNode",
+    "kind" : "class",
+    "protection" : "public",
+    "comment" : "Node class used in SceneTree. Each node has a game object and a dynamic array of children.\n",
+    "line" : 13,
+    "char" : 1,
+    "members" : [
+     {
+      "name" : "children",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 14,
+      "char" : 16,
+      "deco" : "AC9scenetree8TreeNode",
+      "offset" : 16
+     },
+     {
+      "name" : "mGameObject",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 15,
+      "char" : 16,
+      "deco" : "C10gameobject10GameObject",
+      "originalType" : "GameObject",
+      "offset" : 32
+     },
+     {
+      "name" : "Serialize",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 17,
+      "char" : 15,
+      "deco" : "FZS3std4json9JSONValue",
+      "endline" : 22,
+      "endchar" : 5
+     }
+    ]
+   },
+   {
+    "name" : "SceneTree",
+    "kind" : "struct",
+    "protection" : "public",
+    "comment" : "The scene tree, a hierarchy of all the game objects in the current scene.\n",
+    "line" : 26,
+    "char" : 1,
+    "members" : [
+     {
+      "name" : "this",
+      "kind" : "constructor",
+      "protection" : "public",
+      "line" : 27,
+      "char" : 5,
+      "deco" : "FNcAyaZS9scenetree9SceneTree",
+      "originalType" : "ref (string name)",
+      "parameters" : [
+       {
+        "name" : "name",
+        "deco" : "Aya"
+       }
+      ],
+      "endline" : 31,
+      "endchar" : 5
+     },
+     {
+      "name" : "GetGameObjects",
+      "kind" : "function",
+      "protection" : "public",
+      "comment" : "Returns all game objects in the SceneTree.\n",
+      "line" : 34,
+      "char" : 18,
+      "deco" : "FZAC10gameobject10GameObject",
+      "endline" : 34,
+      "endchar" : 58
+     },
+     {
+      "name" : "GetGameObjectById",
+      "kind" : "function",
+      "protection" : "public",
+      "comment" : "\n Returns a reference to the GameObject matching the provided id in the SceneTree.\n",
+      "line" : 39,
+      "char" : 16,
+      "deco" : "FmC9scenetree8TreeNodeZC10gameobject10GameObject",
+      "originalType" : "GameObject(size_t goId, TreeNode n = null)",
+      "parameters" : [
+       {
+        "name" : "goId",
+        "deco" : "m"
+       },
+       {
+        "name" : "n",
+        "deco" : "C9scenetree8TreeNode",
+        "default" : "null"
+       }
+      ],
+      "endline" : 42,
+      "endchar" : 5
+     },
+     {
+      "name" : "GetGameObjectNodeById",
+      "kind" : "function",
+      "protection" : "public",
+      "comment" : "\n Returns a reference to the TreeNode containing the GameObject matching the provided id.\n",
+      "line" : 47,
+      "char" : 14,
+      "deco" : "FmC9scenetree8TreeNodeZQv",
+      "originalType" : "TreeNode(size_t goId, TreeNode n = null)",
+      "parameters" : [
+       {
+        "name" : "goId",
+        "deco" : "m"
+       },
+       {
+        "name" : "n",
+        "deco" : "C9scenetree8TreeNode",
+        "default" : "null"
+       }
+      ],
+      "endline" : 59,
+      "endchar" : 5
+     },
+     {
+      "name" : "GetGameObjectByType",
+      "kind" : "function",
+      "protection" : "public",
+      "comment" : "\n Returns a reference to the first GameObject matching the provided type in the SceneTree.\n Most useful when there is only one object of a type.\n",
+      "line" : 65,
+      "char" : 16,
+      "deco" : "FAyaC9scenetree8TreeNodeZC10gameobject10GameObject",
+      "parameters" : [
+       {
+        "name" : "type",
+        "deco" : "Aya"
+       },
+       {
+        "name" : "n",
+        "deco" : "C9scenetree8TreeNode",
+        "default" : "null"
+       }
+      ],
+      "endline" : 68,
+      "endchar" : 5
+     },
+     {
+      "name" : "GetGameObjectNodeByType",
+      "kind" : "function",
+      "protection" : "public",
+      "comment" : "\n Returns a reference to the TreeNode containing the first GameObject matching the provided type.\n Most useful when there is only one object of a type.\n",
+      "line" : 74,
+      "char" : 14,
+      "deco" : "FAyaC9scenetree8TreeNodeZQv",
+      "parameters" : [
+       {
+        "name" : "type",
+        "deco" : "Aya"
+       },
+       {
+        "name" : "n",
+        "deco" : "C9scenetree8TreeNode",
+        "default" : "null"
+       }
+      ],
+      "endline" : 86,
+      "endchar" : 5
+     },
+     {
+      "name" : "AddGameObject",
+      "kind" : "function",
+      "protection" : "public",
+      "comment" : "Add a game object to the SceneTree as a child of the node whose game object matches parentId\n(or under the root node, if there is no such node.)\n",
+      "line" : 90,
+      "char" : 10,
+      "deco" : "FC10gameobject10GameObjectmZv",
+      "originalType" : "void(GameObject go, size_t parentId = 0)",
+      "parameters" : [
+       {
+        "name" : "go",
+        "deco" : "C10gameobject10GameObject"
+       },
+       {
+        "name" : "parentId",
+        "deco" : "m",
+        "default" : "0LU"
+       }
+      ],
+      "endline" : 100,
+      "endchar" : 5
+     },
+     {
+      "name" : "RemoveGameObject",
+      "kind" : "function",
+      "protection" : "public",
+      "comment" : "Remove the node from the SceneTree whose game object matches goId.\n",
+      "line" : 103,
+      "char" : 10,
+      "deco" : "FmC9scenetree8TreeNodeZv",
+      "originalType" : "void(size_t goId, TreeNode n = null)",
+      "parameters" : [
+       {
+        "name" : "goId",
+        "deco" : "m"
+       },
+       {
+        "name" : "n",
+        "deco" : "C9scenetree8TreeNode",
+        "default" : "null"
+       }
+      ],
+      "endline" : 112,
+      "endchar" : 5
+     },
+     {
+      "name" : "GetSceneTreeSize",
+      "kind" : "function",
+      "protection" : "public",
+      "comment" : "Returns the number of game objects in the SceneTree.\n",
+      "line" : 115,
+      "char" : 12,
+      "deco" : "FC9scenetree8TreeNodeZm",
+      "originalType" : "size_t(TreeNode n = null)",
+      "parameters" : [
+       {
+        "name" : "n",
+        "deco" : "C9scenetree8TreeNode",
+        "default" : "null"
+       }
+      ],
+      "endline" : 123,
+      "endchar" : 5
+     },
+     {
+      "name" : "TreeToString",
+      "kind" : "function",
+      "protection" : "public",
+      "comment" : "Returns a string representation of the SceneTree hierarchy, where more indented objects are children\nof less indented objects.\n",
+      "line" : 127,
+      "char" : 12,
+      "deco" : "FC9scenetree8TreeNodemZAya",
+      "originalType" : "string(TreeNode n = null, size_t depth = 0)",
+      "parameters" : [
+       {
+        "name" : "n",
+        "deco" : "C9scenetree8TreeNode",
+        "default" : "null"
+       },
+       {
+        "name" : "depth",
+        "deco" : "m",
+        "default" : "0LU"
+       }
+      ],
+      "endline" : 137,
+      "endchar" : 5
+     },
+     {
+      "name" : "Serialize",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 139,
+      "char" : 15,
+      "deco" : "FZS3std4json9JSONValue",
+      "endline" : 143,
+      "endchar" : 5
+     },
+     {
+      "name" : "mRoot",
+      "kind" : "variable",
+      "protection" : "public",
+      "comment" : "The root node of the SceneTree. Usually contains a dummy game object.\n",
+      "line" : 146,
+      "char" : 14,
+      "deco" : "C9scenetree8TreeNode",
+      "originalType" : "TreeNode",
+      "offset" : 0
+     },
+     {
+      "name" : "mGameObjects",
+      "kind" : "variable",
+      "protection" : "public",
+      "comment" : "Dynamic array of game objects (for ease iterating through all game objects.)\n",
+      "line" : 148,
+      "char" : 18,
+      "deco" : "AC10gameobject10GameObject",
+      "offset" : 8
      }
     ]
    }
@@ -3673,330 +4019,353 @@
   ]
  },
  {
-  "name" : "tree",
+  "name" : "tilemap",
   "kind" : "module",
-  "file" : "source/tree.d",
+  "file" : "source/tilemap.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
-    "name" : "gameobject",
+    "name" : "bindbc.sdl",
     "kind" : "import",
     "line" : 8,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "std.stdio",
+    "name" : "gameapplication",
     "kind" : "import",
     "line" : 10,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "std.algorithm",
+    "name" : "gameobject",
     "kind" : "import",
-    "line" : 10,
-    "char" : 19,
+    "line" : 11,
+    "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "std.array",
-    "kind" : "import",
-    "line" : 10,
-    "char" : 34,
-    "protection" : "private"
-   },
-   {
-    "name" : "std.json",
-    "kind" : "import",
-    "line" : 10,
-    "char" : 45,
-    "protection" : "private"
-   },
-   {
-    "name" : "TreeNode",
-    "kind" : "class",
+    "name" : "MAP_WIDTH",
+    "kind" : "variable",
     "protection" : "public",
-    "comment" : "Node class used in SceneTree. Each node has a game object and a dynamic array of children.\n",
     "line" : 13,
+    "char" : 12,
+    "storageClass" : [
+     "const"
+    ],
+    "deco" : "xk",
+    "originalType" : "uint",
+    "init" : "12u"
+   },
+   {
+    "name" : "MAP_HEIGHT",
+    "kind" : "variable",
+    "protection" : "public",
+    "line" : 14,
+    "char" : 12,
+    "storageClass" : [
+     "const"
+    ],
+    "deco" : "xk",
+    "originalType" : "uint",
+    "init" : "12u"
+   },
+   {
+    "name" : "Tile",
+    "kind" : "struct",
+    "protection" : "public",
+    "comment" : "Struct representing a tile within a tilesheet, e.g. Tile(0, 3) is the tile in row 0,\ncolumn 3 in the associated tilesheet.\n",
+    "line" : 18,
     "char" : 1,
     "members" : [
      {
-      "name" : "children",
+      "name" : "xIndex",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 14,
-      "char" : 16,
-      "deco" : "AC4tree8TreeNode",
+      "line" : 19,
+      "char" : 10,
+      "deco" : "k",
+      "offset" : 0
+     },
+     {
+      "name" : "yIndex",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 19,
+      "char" : 18,
+      "deco" : "k",
+      "offset" : 4
+     }
+    ]
+   },
+   {
+    "name" : "TileSet",
+    "kind" : "struct",
+    "protection" : "public",
+    "comment" : "Struct for storing and rendering a set of tiles which can be placed in a TileMap.\n",
+    "line" : 23,
+    "char" : 1,
+    "members" : [
+     {
+      "name" : "mTexture",
+      "kind" : "variable",
+      "protection" : "public",
+      "comment" : "Texture containing the full tilesheet\n",
+      "line" : 25,
+      "char" : 18,
+      "deco" : "PS3sdl6render11SDL_Texture",
+      "offset" : 0
+     },
+     {
+      "name" : "mTileRowLength",
+      "kind" : "variable",
+      "protection" : "public",
+      "comment" : "Dimensions of tilesheet, in tiles (e.g. 8 tiles wide, 4 tiles tall)\n",
+      "line" : 27,
+      "char" : 10,
+      "deco" : "k",
+      "offset" : 8
+     },
+     {
+      "name" : "mTileColLength",
+      "kind" : "variable",
+      "protection" : "public",
+      "comment" : "Dimensions of tilesheet, in tiles (e.g. 8 tiles wide, 4 tiles tall)\n",
+      "line" : 27,
+      "char" : 26,
+      "deco" : "k",
+      "offset" : 12
+     },
+     {
+      "name" : "mTileWidth",
+      "kind" : "variable",
+      "protection" : "public",
+      "comment" : "Dimensions of an individual tile, in pixels\n",
+      "line" : 29,
+      "char" : 10,
+      "deco" : "k",
       "offset" : 16
      },
      {
-      "name" : "mGameObject",
+      "name" : "mTileHeight",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 15,
-      "char" : 16,
-      "deco" : "C10gameobject10GameObject",
-      "originalType" : "GameObject",
-      "offset" : 32
+      "comment" : "Dimensions of an individual tile, in pixels\n",
+      "line" : 29,
+      "char" : 22,
+      "deco" : "k",
+      "offset" : 20
      },
      {
-      "name" : "Serialize",
+      "name" : "mZoomFactor",
+      "kind" : "variable",
+      "protection" : "public",
+      "comment" : "Zoom factor when rendering. For example, a factor of 2 will cause a tile to render with width 2*mTileWidth and height 2*mTileHeight\n",
+      "line" : 31,
+      "char" : 10,
+      "deco" : "k",
+      "offset" : 24
+     },
+     {
+      "name" : "this",
+      "kind" : "constructor",
+      "protection" : "public",
+      "comment" : "Constructor\n",
+      "line" : 34,
+      "char" : 5,
+      "deco" : "FNcPS3sdl6render12SDL_RendererAyaiiiiiZS7tilemap7TileSet",
+      "originalType" : "ref (SDL_Renderer* renderer, string filepath, int tileRowLength, int tileColLength, int tileWidth, int tileHeight, int zoomFactor = 1)",
+      "parameters" : [
+       {
+        "name" : "renderer",
+        "deco" : "PS3sdl6render12SDL_Renderer"
+       },
+       {
+        "name" : "filepath",
+        "deco" : "Aya"
+       },
+       {
+        "name" : "tileRowLength",
+        "deco" : "i"
+       },
+       {
+        "name" : "tileColLength",
+        "deco" : "i"
+       },
+       {
+        "name" : "tileWidth",
+        "deco" : "i"
+       },
+       {
+        "name" : "tileHeight",
+        "deco" : "i"
+       },
+       {
+        "name" : "zoomFactor",
+        "deco" : "i",
+        "default" : "1"
+       }
+      ],
+      "endline" : 44,
+      "endchar" : 5
+     },
+     {
+      "name" : "GetTileRect",
       "kind" : "function",
       "protection" : "public",
-      "line" : 17,
+      "comment" : "Helper function to get the rectangle of the given tile in the tilesheet (likely for rendering)\n",
+      "line" : 47,
       "char" : 15,
-      "deco" : "FZS3std4json9JSONValue",
-      "endline" : 22,
+      "deco" : "FS7tilemap4TileZS3sdl4rect9SDL_FRect",
+      "parameters" : [
+       {
+        "name" : "tile",
+        "deco" : "S7tilemap4Tile"
+       }
+      ],
+      "endline" : 53,
+      "endchar" : 5
+     },
+     {
+      "name" : "RenderTile",
+      "kind" : "function",
+      "protection" : "public",
+      "comment" : "Render the given tile at (xPos, yPos) in screen space\n",
+      "line" : 56,
+      "char" : 10,
+      "deco" : "FPS3sdl6render12SDL_RendererS7tilemap4TileiiZv",
+      "parameters" : [
+       {
+        "name" : "renderer",
+        "deco" : "PS3sdl6render12SDL_Renderer"
+       },
+       {
+        "name" : "tile",
+        "deco" : "S7tilemap4Tile"
+       },
+       {
+        "name" : "xPos",
+        "deco" : "i"
+       },
+       {
+        "name" : "yPos",
+        "deco" : "i"
+       }
+      ],
+      "endline" : 61,
       "endchar" : 5
      }
     ]
    },
    {
-    "name" : "SceneTree",
+    "name" : "TileMap",
     "kind" : "struct",
     "protection" : "public",
-    "comment" : "The scene tree, a hierarchy of all the game objects in the current scene.\n",
-    "line" : 26,
+    "comment" : "Struct for managing an instance of a tile map\n",
+    "line" : 66,
     "char" : 1,
     "members" : [
+     {
+      "name" : "mTileSet",
+      "kind" : "variable",
+      "protection" : "public",
+      "comment" : "The tile set associated with this tile map\n",
+      "line" : 68,
+      "char" : 13,
+      "deco" : "S7tilemap7TileSet",
+      "offset" : 0
+     },
+     {
+      "name" : "mMapWidth",
+      "kind" : "variable",
+      "protection" : "public",
+      "comment" : "Width of the tile map, in tiles\n",
+      "line" : 71,
+      "char" : 10,
+      "deco" : "k",
+      "init" : "12u",
+      "offset" : 32
+     },
+     {
+      "name" : "mMapHeight",
+      "kind" : "variable",
+      "protection" : "public",
+      "comment" : "Height of the tile map, in tiles\n",
+      "line" : 73,
+      "char" : 10,
+      "deco" : "k",
+      "init" : "12u",
+      "offset" : 36
+     },
+     {
+      "name" : "mMap",
+      "kind" : "variable",
+      "protection" : "public",
+      "comment" : "2d array to hold which tile is in each tile map slot\n",
+      "line" : 76,
+      "char" : 33,
+      "deco" : "G12G12S7tilemap4Tile",
+      "originalType" : "Tile[MAP_WIDTH][MAP_HEIGHT]",
+      "offset" : 40
+     },
      {
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 27,
+      "line" : 78,
       "char" : 5,
-      "deco" : "FNcAyaZS4tree9SceneTree",
-      "originalType" : "ref (string name)",
+      "deco" : "FNcS7tilemap7TileSetZSQs7TileMap",
+      "originalType" : "ref (TileSet tileSet)",
       "parameters" : [
        {
-        "name" : "name",
-        "deco" : "Aya"
+        "name" : "tileSet",
+        "deco" : "S7tilemap7TileSet"
        }
       ],
-      "endline" : 31,
+      "endline" : 87,
       "endchar" : 5
      },
      {
-      "name" : "GetGameObjects",
+      "name" : "SetTile",
       "kind" : "function",
       "protection" : "public",
-      "comment" : "Returns all game objects in the SceneTree.\n",
-      "line" : 34,
-      "char" : 18,
-      "deco" : "FZAC10gameobject10GameObject",
-      "endline" : 34,
-      "endchar" : 58
-     },
-     {
-      "name" : "GetGameObjectById",
-      "kind" : "function",
-      "protection" : "public",
-      "comment" : "\n Returns a reference to the GameObject matching the provided id in the SceneTree.\n",
-      "line" : 39,
-      "char" : 16,
-      "deco" : "FmC4tree8TreeNodeZC10gameobject10GameObject",
-      "originalType" : "GameObject(size_t goId, TreeNode n = null)",
-      "parameters" : [
-       {
-        "name" : "goId",
-        "deco" : "m"
-       },
-       {
-        "name" : "n",
-        "deco" : "C4tree8TreeNode",
-        "default" : "null"
-       }
-      ],
-      "endline" : 42,
-      "endchar" : 5
-     },
-     {
-      "name" : "GetGameObjectNodeById",
-      "kind" : "function",
-      "protection" : "public",
-      "comment" : "\n Returns a reference to the TreeNode containing the GameObject matching the provided id.\n",
-      "line" : 47,
-      "char" : 14,
-      "deco" : "FmC4tree8TreeNodeZQq",
-      "originalType" : "TreeNode(size_t goId, TreeNode n = null)",
-      "parameters" : [
-       {
-        "name" : "goId",
-        "deco" : "m"
-       },
-       {
-        "name" : "n",
-        "deco" : "C4tree8TreeNode",
-        "default" : "null"
-       }
-      ],
-      "endline" : 59,
-      "endchar" : 5
-     },
-     {
-      "name" : "GetGameObjectByType",
-      "kind" : "function",
-      "protection" : "public",
-      "comment" : "\n Returns a reference to the first GameObject matching the provided type in the SceneTree.\n Most useful when there is only one object of a type.\n",
-      "line" : 65,
-      "char" : 16,
-      "deco" : "FAyaC4tree8TreeNodeZC10gameobject10GameObject",
-      "parameters" : [
-       {
-        "name" : "type",
-        "deco" : "Aya"
-       },
-       {
-        "name" : "n",
-        "deco" : "C4tree8TreeNode",
-        "default" : "null"
-       }
-      ],
-      "endline" : 68,
-      "endchar" : 5
-     },
-     {
-      "name" : "GetGameObjectNodeByType",
-      "kind" : "function",
-      "protection" : "public",
-      "comment" : "\n Returns a reference to the TreeNode containing the first GameObject matching the provided type.\n Most useful when there is only one object of a type.\n",
-      "line" : 74,
-      "char" : 14,
-      "deco" : "FAyaC4tree8TreeNodeZQq",
-      "parameters" : [
-       {
-        "name" : "type",
-        "deco" : "Aya"
-       },
-       {
-        "name" : "n",
-        "deco" : "C4tree8TreeNode",
-        "default" : "null"
-       }
-      ],
-      "endline" : 86,
-      "endchar" : 5
-     },
-     {
-      "name" : "AddGameObject",
-      "kind" : "function",
-      "protection" : "public",
-      "comment" : "Add a game object to the SceneTree as a child of the node whose game object matches parentId\n(or under the root node, if there is no such node.)\n",
+      "comment" : "Sets the tile map slot at (xIndex, yIndex) to tile\n",
       "line" : 90,
       "char" : 10,
-      "deco" : "FC10gameobject10GameObjectmZv",
-      "originalType" : "void(GameObject go, size_t parentId = 0)",
+      "deco" : "FS7tilemap4TilekkZv",
       "parameters" : [
        {
-        "name" : "go",
-        "deco" : "C10gameobject10GameObject"
+        "name" : "tile",
+        "deco" : "S7tilemap4Tile"
        },
        {
-        "name" : "parentId",
-        "deco" : "m",
-        "default" : "0LU"
+        "name" : "xIndex",
+        "deco" : "k"
+       },
+       {
+        "name" : "yIndex",
+        "deco" : "k"
        }
       ],
-      "endline" : 100,
+      "endline" : 92,
       "endchar" : 5
      },
      {
-      "name" : "RemoveGameObject",
+      "name" : "Render",
       "kind" : "function",
       "protection" : "public",
-      "comment" : "Remove the node from the SceneTree whose game object matches goId.\n",
-      "line" : 103,
+      "line" : 96,
       "char" : 10,
-      "deco" : "FmC4tree8TreeNodeZv",
-      "originalType" : "void(size_t goId, TreeNode n = null)",
+      "deco" : "FPS3sdl6render12SDL_RendererZv",
       "parameters" : [
        {
-        "name" : "goId",
-        "deco" : "m"
-       },
-       {
-        "name" : "n",
-        "deco" : "C4tree8TreeNode",
-        "default" : "null"
+        "name" : "renderer",
+        "deco" : "PS3sdl6render12SDL_Renderer"
        }
       ],
-      "endline" : 112,
+      "endline" : 102,
       "endchar" : 5
-     },
-     {
-      "name" : "GetSceneTreeSize",
-      "kind" : "function",
-      "protection" : "public",
-      "comment" : "Returns the number of game objects in the SceneTree.\n",
-      "line" : 115,
-      "char" : 12,
-      "deco" : "FC4tree8TreeNodeZm",
-      "originalType" : "size_t(TreeNode n = null)",
-      "parameters" : [
-       {
-        "name" : "n",
-        "deco" : "C4tree8TreeNode",
-        "default" : "null"
-       }
-      ],
-      "endline" : 123,
-      "endchar" : 5
-     },
-     {
-      "name" : "TreeToString",
-      "kind" : "function",
-      "protection" : "public",
-      "comment" : "Returns a string representation of the SceneTree hierarchy, where more indented objects are children\nof less indented objects.\n",
-      "line" : 127,
-      "char" : 12,
-      "deco" : "FC4tree8TreeNodemZAya",
-      "originalType" : "string(TreeNode n = null, size_t depth = 0)",
-      "parameters" : [
-       {
-        "name" : "n",
-        "deco" : "C4tree8TreeNode",
-        "default" : "null"
-       },
-       {
-        "name" : "depth",
-        "deco" : "m",
-        "default" : "0LU"
-       }
-      ],
-      "endline" : 137,
-      "endchar" : 5
-     },
-     {
-      "name" : "Serialize",
-      "kind" : "function",
-      "protection" : "public",
-      "line" : 139,
-      "char" : 15,
-      "deco" : "FZS3std4json9JSONValue",
-      "endline" : 143,
-      "endchar" : 5
-     },
-     {
-      "name" : "mRoot",
-      "kind" : "variable",
-      "protection" : "public",
-      "comment" : "The root node of the SceneTree. Usually contains a dummy game object.\n",
-      "line" : 146,
-      "char" : 14,
-      "deco" : "C4tree8TreeNode",
-      "originalType" : "TreeNode",
-      "offset" : 0
-     },
-     {
-      "name" : "mGameObjects",
-      "kind" : "variable",
-      "protection" : "public",
-      "comment" : "Dynamic array of game objects (for ease iterating through all game objects.)\n",
-      "line" : 148,
-      "char" : 18,
-      "deco" : "AC10gameobject10GameObject",
-      "offset" : 8
      }
     ]
    }
