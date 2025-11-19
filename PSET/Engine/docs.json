@@ -1210,6 +1210,12 @@
     "kind" : "import",
     "line" : 15,
     "char" : 15
+   },
+   {
+    "name" : "components.scripts.player_script",
+    "kind" : "import",
+    "line" : 16,
+    "char" : 15
    }
   ]
  },
@@ -1502,6 +1508,172 @@
       "kind" : "variable",
       "protection" : "private",
       "line" : 56,
+      "char" : 12,
+      "deco" : "C5state6IState",
+      "originalType" : "IState",
+      "offset" : 24
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name" : "components.scripts.player_script",
+  "kind" : "module",
+  "file" : "source/components/scripts/player_script.d",
+  "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
+  "members" : [
+   {
+    "name" : "std.stdio",
+    "kind" : "import",
+    "line" : 8,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.math",
+    "kind" : "import",
+    "line" : 8,
+    "char" : 19,
+    "protection" : "private"
+   },
+   {
+    "name" : "bindbc.sdl",
+    "kind" : "import",
+    "line" : 10,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "gameapplication",
+    "kind" : "import",
+    "line" : 12,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "gameobject",
+    "kind" : "import",
+    "line" : 12,
+    "char" : 25,
+    "protection" : "private"
+   },
+   {
+    "name" : "scene",
+    "kind" : "import",
+    "line" : 13,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "state",
+    "kind" : "import",
+    "line" : 14,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "component",
+    "kind" : "import",
+    "line" : 15,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "components",
+    "kind" : "import",
+    "line" : 16,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "PlayerScript",
+    "kind" : "class",
+    "protection" : "public",
+    "line" : 18,
+    "char" : 1,
+    "base" : "components.script_component.ScriptComponent",
+    "members" : [
+     {
+      "name" : "this",
+      "kind" : "constructor",
+      "protection" : "public",
+      "line" : 19,
+      "char" : 5,
+      "deco" : "FC10gameobject10GameObjectZC10components7scripts13player_script12PlayerScript",
+      "originalType" : "(GameObject owner)",
+      "parameters" : [
+       {
+        "name" : "owner",
+        "deco" : "C10gameobject10GameObject"
+       }
+      ],
+      "endline" : 22,
+      "endchar" : 5
+     },
+     {
+      "name" : "Update",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 24,
+      "char" : 19,
+      "storageClass" : [
+       "override"
+      ],
+      "deco" : "FPS15gameapplication15GameApplicationZv",
+      "parameters" : [
+       {
+        "name" : "gameApp",
+        "deco" : "PS15gameapplication15GameApplication"
+       }
+      ],
+      "endline" : 27,
+      "endchar" : 5,
+      "overrides" : [
+       "components.script_component.ScriptComponent.Update"
+      ]
+     },
+     {
+      "name" : "SetState",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 29,
+      "char" : 10,
+      "deco" : "FC5state6IStateZv",
+      "parameters" : [
+       {
+        "name" : "s",
+        "deco" : "C5state6IState"
+       }
+      ],
+      "endline" : 31,
+      "endchar" : 5
+     },
+     {
+      "name" : "CollideHandler",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 33,
+      "char" : 10,
+      "deco" : "FPC10gameobject10GameObjectPS15gameapplication15GameApplicationZv",
+      "parameters" : [
+       {
+        "name" : "other",
+        "deco" : "PC10gameobject10GameObject"
+       },
+       {
+        "name" : "gameApp",
+        "deco" : "PS15gameapplication15GameApplication"
+       }
+      ],
+      "endline" : 41,
+      "endchar" : 5
+     },
+     {
+      "name" : "mState",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 44,
       "char" : 12,
       "deco" : "C5state6IState",
       "originalType" : "IState",
@@ -2419,17 +2591,17 @@
       "line" : 101,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 113,
+      "endline" : 119,
       "endchar" : 5
      },
      {
       "name" : "LoadSceneB",
       "kind" : "function",
       "protection" : "public",
-      "line" : 115,
+      "line" : 121,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 122,
+      "endline" : 128,
       "endchar" : 5
      },
      {
@@ -2437,10 +2609,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Example of how to create a game object and add components.\nTODO: replace this with a game object factory\n",
-      "line" : 126,
+      "line" : 132,
       "char" : 16,
       "deco" : "FZC10gameobject10GameObject",
-      "endline" : 146,
+      "endline" : 152,
       "endchar" : 5
      },
      {
@@ -2448,7 +2620,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Wrapper function for loading and playing a sound with the given name.\n",
-      "line" : 149,
+      "line" : 155,
       "char" : 10,
       "deco" : "FAyaZv",
       "parameters" : [
@@ -2457,7 +2629,7 @@
         "deco" : "Aya"
        }
       ],
-      "endline" : 152,
+      "endline" : 158,
       "endchar" : 5
      },
      {
@@ -2465,10 +2637,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Called each frame to check which game objects have overlapping collision boxes and to call the corresponding CollideWith method.\n",
-      "line" : 155,
+      "line" : 161,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 177,
+      "endline" : 183,
       "endchar" : 5
      },
      {
@@ -2476,10 +2648,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Collect keyboard input into the keyInputs member variable based on which keys are currently being pressed this frame.\n",
-      "line" : 180,
+      "line" : 186,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 201,
+      "endline" : 207,
       "endchar" : 5
      },
      {
@@ -2487,10 +2659,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Call update methods on all game object components and game object scripts and check for collisions.\n",
-      "line" : 204,
+      "line" : 210,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 235,
+      "endline" : 241,
       "endchar" : 5
      },
      {
@@ -2498,10 +2670,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Render all visual elements of the scene in order, using the painter's algorithm.\n",
-      "line" : 238,
+      "line" : 244,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 270,
+      "endline" : 276,
       "endchar" : 5
      },
      {
@@ -2509,10 +2681,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Advance the game one frame at a time, frame capping to FPS. Each frame is one input-udpate-render iteration.\n",
-      "line" : 273,
+      "line" : 279,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 294,
+      "endline" : 300,
       "endchar" : 5
      },
      {
@@ -2520,10 +2692,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Main application loop\n",
-      "line" : 297,
+      "line" : 303,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 301,
+      "endline" : 307,
       "endchar" : 5
      },
      {

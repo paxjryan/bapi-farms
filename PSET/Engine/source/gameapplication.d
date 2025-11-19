@@ -108,6 +108,31 @@ struct GameApplication {
         mScene.AddGameObject(plant);
         // plant.RemoveTile();
 
+        GameObject player = new GameObject("player");
+        auto scr = new PlayerScript(player);
+        player.AddComponent!(ComponentType.SCRIPT)(scr);
+        mScene.AddGameObject(player);
+
+
+        // GameObject go = new GameObject("draco");
+        // auto transform = cast(TransformComponent)(go.GetComponent(ComponentType.TRANSFORM));
+        // transform.SetTransform(0, 0, 60, 256, 0, -96);
+
+        // auto col = new CollisionComponent(go, 0, 0, 60, 256);
+        // go.AddComponent!(ComponentType.COLLISION)(col);
+        
+        // auto tex = new TextureComponent(go, mRenderer, "dracoSprite");
+        // go.AddComponent!(ComponentType.TEXTURE)(tex);
+        
+        // auto anim = new AnimationComponent(go, mRenderer, mScene.mCamera, "dracoAnimData");
+        // go.AddComponent!(ComponentType.ANIMATION)(anim);
+
+        // auto scr = new DracoScript(go);
+        // go.AddComponent!(ComponentType.SCRIPT)(scr);
+        
+        // mScene.AddGameObjectToScene(go);
+
+
         // create game objects
 
     }

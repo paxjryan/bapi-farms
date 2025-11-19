@@ -13,3 +13,4 @@ public import components.transform_component;
 
 // TODO: add game object scripts as necessary
 public import components.scripts.example_script;
+public import components.scripts.player_script;
