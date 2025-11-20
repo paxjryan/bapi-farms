@@ -33,9 +33,9 @@ static int SCREEN_WIDTH = 640;
 static int SCREEN_HEIGHT = 480;
 
 /// Width of the game world
-const float WORLD_WIDTH = 960;
+const float WORLD_WIDTH = 1920;
 /// Height of the game world
-const float WORLD_HEIGHT = 960; 
+const float WORLD_HEIGHT = 1920; 
 
 /// FPS to frame cap our game to.
 const FPS = 60;
@@ -102,7 +102,7 @@ struct GameApplication {
         mScene = new Scene("sceneA"); 
         
         // load fonts, music and other resources
-        TileSet tileSet = TileSet(mRenderer, mScene.mCamera, "./assets/sprites/tiles.bmp", 4, 4, 16, 16, 1);
+        TileSet tileSet = TileSet(mRenderer, mScene.mCamera, "./assets/sprites/tiles.bmp", 4, 4, 16, 16, 4);
         mTileMap = TileMap(tileSet);
         TileEntity plant = new TileEntity("plant", EntityType.PLANT, &this, 3, 3);
         mScene.AddGameObject(plant);
@@ -122,7 +122,7 @@ struct GameApplication {
         
         auto anim = new AnimationComponent(player, mRenderer, mScene.mCamera, "playerAnimData");
         player.AddComponent!(ComponentType.ANIMATION)(anim);
-
+        
 
         // GameObject go = new GameObject("draco");
         // auto transform = cast(TransformComponent)(go.GetComponent(ComponentType.TRANSFORM));
@@ -188,28 +188,28 @@ struct GameApplication {
 
     /// Called each frame to check which game objects have overlapping collision boxes and to call the corresponding CollideWith method.
     void CheckCollisions() {
-        foreach(ref collidingObj; mScene.mSceneTree.GetGameObjects()) { 
-            if (collidingObj.GetComponent(ComponentType.COLLISION) !is null) {
+        auto gameObjects = mScene.mSceneTree.GetGameObjects();
 
-                foreach(ref collidedObj; mScene.mSceneTree.GetGameObjects()) {
-                    if (collidedObj.GetComponent(ComponentType.COLLISION) !is null && collidingObj.GetID != collidedObj.GetID) {
+        foreach (collidingObj; gameObjects) {
+            auto collidingComp = cast(CollisionComponent) collidingObj.GetComponent(ComponentType.COLLISION);
+            if (collidingComp is null) continue;
 
-                        CollisionComponent colliding = cast(CollisionComponent)collidingObj.GetComponent(ComponentType.COLLISION);
-                        const SDL_FRect box1 = colliding.GetHitbox();
-                        CollisionComponent collided = cast(CollisionComponent)collidedObj.GetComponent(ComponentType.COLLISION);
-                        const SDL_FRect box2 = collided.GetHitbox();
+            foreach (collidedObj; gameObjects) {
+                if (collidedObj.GetID() == collidingObj.GetID()) continue;
 
-                        // collidedObj and collidingObj are actually colliding, so call colliding.collideWith.
-                        // Note that for any two colliding objects, the CollideWith method will always be called on *both* because
-                        // of the symmetry of the two foreach loops.
-                        if (SDL_HasRectIntersectionFloat(&box1, &box2)) { 
-                            colliding.CollideWith(&collidedObj, &this);
-                        }
-                    }
-                }
+                auto collidedComp = cast(CollisionComponent) collidedObj.GetComponent(ComponentType.COLLISION);
+                if (collidedComp is null) continue;
+
+                SDL_FRect box1 = collidingComp.GetHitbox();
+                SDL_FRect box2 = collidedComp.GetHitbox();
+
+                // if (SDL_HasRectIntersectionFloat(&box1, &box2)) {
+                //     collidingComp.CollideWith(&collidedObj, this);
+                // }
             }
         }
     }
+
 
     /// Collect keyboard input into the keyInputs member variable based on which keys are currently being pressed this frame.
     void Input() {
@@ -265,7 +265,20 @@ struct GameApplication {
         CheckCollisions();
 
         // example of how to move camera -- delete!!
-        mScene.mCamera.MoveCamera(1,0);
+        InputManager.UpdateInputState();
+
+        if (InputManager.IsPressed(SDL_SCANCODE_W)){
+            mScene.mCamera.MoveCamera(0, 4);
+        }
+        if(InputManager.IsPressed(SDL_SCANCODE_A)){
+            mScene.mCamera.MoveCamera(-4, 0);
+        }
+        if(InputManager.IsPressed(SDL_SCANCODE_S)){
+            mScene.mCamera.MoveCamera(0, -4);
+        }
+        if(InputManager.IsPressed(SDL_SCANCODE_D)){
+            mScene.mCamera.MoveCamera(4, 0);
+        }
 
         // example of how to get inputs
         if (InputManager.IsPressed(SDL_SCANCODE_C)) "pressed c".writeln;

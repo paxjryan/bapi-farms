@@ -2,7 +2,7 @@
  {
   "name" : "app",
   "kind" : "module",
-  "file" : "source\\app.d",
+  "file" : "source/app.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -35,7 +35,7 @@
  {
   "name" : "camera",
   "kind" : "module",
-  "file" : "source\\camera.d",
+  "file" : "source/camera.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -94,7 +94,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "comment" : "Initialize camera rectangle. Typically w = SCREEN_WIDTH and h = SCREEN_HEIGHT.\nParams:\n    w_ = The width of the camera rectangle\n    h_ = The height of the camera rectangle\n",
+      "comment" : "Initialize camera rectangle. Typically w = SCREEN_WIDTH and h = SCREEN_HEIGHT.\nParams:\nw_ = The width of the camera rectangle\nh_ = The height of the camera rectangle\n",
       "line" : 25,
       "char" : 5,
       "deco" : "FNciiZS6camera6Camera",
@@ -252,7 +252,7 @@
  {
   "name" : "centeredRect",
   "kind" : "module",
-  "file" : "source\\centeredRect.d",
+  "file" : "source/centeredRect.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -371,7 +371,7 @@
  {
   "name" : "component",
   "kind" : "module",
-  "file" : "source\\component.d",
+  "file" : "source/component.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -507,7 +507,7 @@
  {
   "name" : "components.animation_component",
   "kind" : "module",
-  "file" : "source\\components\\animation_component.d",
+  "file" : "source/components/animation_component.d",
   "members" : [
    {
     "name" : "std.stdio",
@@ -879,7 +879,7 @@
  {
   "name" : "components.collision_component",
   "kind" : "module",
-  "file" : "source\\components\\collision_component.d",
+  "file" : "source/components/collision_component.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -1172,7 +1172,7 @@
  {
   "name" : "components",
   "kind" : "module",
-  "file" : "source\\components\\package.d",
+  "file" : "source/components/package.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -1222,7 +1222,7 @@
  {
   "name" : "components.script_component",
   "kind" : "module",
-  "file" : "source\\components\\script_component.d",
+  "file" : "source/components/script_component.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -1354,7 +1354,7 @@
  {
   "name" : "components.scripts.example_script",
   "kind" : "module",
-  "file" : "source\\components\\scripts\\example_script.d",
+  "file" : "source/components/scripts/example_script.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -1520,7 +1520,7 @@
  {
   "name" : "components.scripts.player_script",
   "kind" : "module",
-  "file" : "source\\components\\scripts\\player_script.d",
+  "file" : "source/components/scripts/player_script.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -1556,6 +1556,20 @@
     "kind" : "import",
     "line" : 12,
     "char" : 25,
+    "protection" : "private"
+   },
+   {
+    "name" : "inputmanager",
+    "kind" : "import",
+    "line" : 12,
+    "char" : 37,
+    "protection" : "private"
+   },
+   {
+    "name" : "tileentity",
+    "kind" : "import",
+    "line" : 12,
+    "char" : 51,
     "protection" : "private"
    },
    {
@@ -1627,17 +1641,33 @@
         "deco" : "PS15gameapplication15GameApplication"
        }
       ],
-      "endline" : 27,
+      "endline" : 81,
       "endchar" : 5,
       "overrides" : [
        "components.script_component.ScriptComponent.Update"
       ]
      },
      {
+      "name" : "snapToGrid",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 83,
+      "char" : 11,
+      "deco" : "FfZf",
+      "parameters" : [
+       {
+        "name" : "value",
+        "deco" : "f"
+       }
+      ],
+      "endline" : 86,
+      "endchar" : 5
+     },
+     {
       "name" : "SetState",
       "kind" : "function",
       "protection" : "public",
-      "line" : 29,
+      "line" : 91,
       "char" : 10,
       "deco" : "FC5state6IStateZv",
       "parameters" : [
@@ -1646,35 +1676,15 @@
         "deco" : "C5state6IState"
        }
       ],
-      "endline" : 31,
-      "endchar" : 5
-     },
-     {
-      "name" : "CollideHandler",
-      "kind" : "function",
-      "protection" : "public",
-      "line" : 33,
-      "char" : 10,
-      "deco" : "FPC10gameobject10GameObjectPS15gameapplication15GameApplicationZv",
-      "parameters" : [
-       {
-        "name" : "other",
-        "deco" : "PC10gameobject10GameObject"
-       },
-       {
-        "name" : "gameApp",
-        "deco" : "PS15gameapplication15GameApplication"
-       }
-      ],
-      "endline" : 41,
+      "endline" : 94,
       "endchar" : 5
      },
      {
       "name" : "mState",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 44,
-      "char" : 12,
+      "line" : 107,
+      "char" : 16,
       "deco" : "C5state6IState",
       "originalType" : "IState",
       "offset" : 24
@@ -1686,7 +1696,7 @@
  {
   "name" : "components.texture_component",
   "kind" : "module",
-  "file" : "source\\components\\texture_component.d",
+  "file" : "source/components/texture_component.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -1761,7 +1771,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "comment" : "Params:\n    owner = The game object associated with this texture\n    renderer = The SDL_Renderer used to render the game application\n    spriteName = The name (a string) of the texture resource to be loaded from the resource manager\n",
+      "comment" : "Params:\nowner = The game object associated with this texture\nrenderer = The SDL_Renderer used to render the game application\nspriteName = The name (a string) of the texture resource to be loaded from the resource manager\n",
       "line" : 27,
       "char" : 2,
       "deco" : "FC10gameobject10GameObjectPS3sdl6render12SDL_RendererAyaZC10components17texture_component16TextureComponent",
@@ -1852,7 +1862,7 @@
       ]
      },
      {
-      "name" : "~this",
+      "name" : "__xdtor",
       "kind" : "alias",
       "protection" : "public"
      }
@@ -1863,7 +1873,7 @@
  {
   "name" : "components.transform_component",
   "kind" : "module",
-  "file" : "source\\components\\transform_component.d",
+  "file" : "source/components/transform_component.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -2211,7 +2221,7 @@
  {
   "name" : "gameapplication",
   "kind" : "module",
-  "file" : "source\\gameapplication.d",
+  "file" : "source/gameapplication.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -2392,7 +2402,7 @@
     ],
     "deco" : "xf",
     "originalType" : "float",
-    "init" : "960.0F"
+    "init" : "1920.0F"
    },
    {
     "name" : "WORLD_HEIGHT",
@@ -2406,7 +2416,7 @@
     ],
     "deco" : "xf",
     "originalType" : "float",
-    "init" : "960.0F"
+    "init" : "1920.0F"
    },
    {
     "name" : "FPS",
@@ -2637,7 +2647,7 @@
       "line" : 190,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 212,
+      "endline" : 211,
       "endchar" : 5
      },
      {
@@ -2659,7 +2669,7 @@
       "line" : 240,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 277,
+      "endline" : 290,
       "endchar" : 5
      },
      {
@@ -2667,10 +2677,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Render all visual elements of the scene in order, using the painter's algorithm.\n",
-      "line" : 280,
+      "line" : 293,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 312,
+      "endline" : 325,
       "endchar" : 5
      },
      {
@@ -2678,10 +2688,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Advance the game one frame at a time, frame capping to FPS. Each frame is one input-udpate-render iteration.\n",
-      "line" : 315,
+      "line" : 328,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 336,
+      "endline" : 349,
       "endchar" : 5
      },
      {
@@ -2689,14 +2699,14 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Main application loop\n",
-      "line" : 339,
+      "line" : 352,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 343,
+      "endline" : 356,
       "endchar" : 5
      },
      {
-      "name" : "~this",
+      "name" : "__xdtor",
       "kind" : "alias",
       "protection" : "public"
      },
@@ -2722,7 +2732,7 @@
  {
   "name" : "gameobject",
   "kind" : "module",
-  "file" : "source\\gameobject.d",
+  "file" : "source/gameobject.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -2792,7 +2802,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "comment" : "Construct a new game object. Note that all game objects have a transform component.\nParams:\n    type = The type (a string) of this game object.\n",
+      "comment" : "Construct a new game object. Note that all game objects have a transform component.\nParams:\ntype = The type (a string) of this game object.\n",
       "line" : 21,
       "char" : 5,
       "deco" : "FAyaZC10gameobject10GameObject",
@@ -2994,7 +3004,7 @@
  {
   "name" : "gamestate",
   "kind" : "module",
-  "file" : "source\\gamestate.d",
+  "file" : "source/gamestate.d",
   "members" : [
    {
     "name" : "gameobject",
@@ -3044,7 +3054,7 @@
  {
   "name" : "inputmanager",
   "kind" : "module",
-  "file" : "source\\inputmanager.d",
+  "file" : "source/inputmanager.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -3136,7 +3146,7 @@
  {
   "name" : "resourcemanager",
   "kind" : "module",
-  "file" : "source\\resourcemanager.d",
+  "file" : "source/resourcemanager.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -3338,7 +3348,7 @@
  {
   "name" : "scene",
   "kind" : "module",
-  "file" : "source\\scene.d",
+  "file" : "source/scene.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -3513,7 +3523,7 @@
  {
   "name" : "scenetree",
   "kind" : "module",
-  "file" : "source\\scenetree.d",
+  "file" : "source/scenetree.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -3843,7 +3853,7 @@
  {
   "name" : "sdl_abstraction",
   "kind" : "module",
-  "file" : "source\\sdl_abstraction.d",
+  "file" : "source/sdl_abstraction.d",
   "comment" : "@file: sdl_abstraction.d\n",
   "members" : [
    {
@@ -3915,7 +3925,7 @@
  {
   "name" : "sound",
   "kind" : "module",
-  "file" : "source\\sound.d",
+  "file" : "source/sound.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -4042,7 +4052,7 @@
       "offset" : 48
      },
      {
-      "name" : "~this",
+      "name" : "__xdtor",
       "kind" : "alias",
       "protection" : "public"
      },
@@ -4068,7 +4078,7 @@
  {
   "name" : "state",
   "kind" : "module",
-  "file" : "source\\state.d",
+  "file" : "source/state.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -4289,7 +4299,7 @@
  {
   "name" : "tileentity",
   "kind" : "module",
-  "file" : "source\\tileentity.d",
+  "file" : "source/tileentity.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -4465,7 +4475,7 @@
  {
   "name" : "tilemap",
   "kind" : "module",
-  "file" : "source\\tilemap.d",
+  "file" : "source/tilemap.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
