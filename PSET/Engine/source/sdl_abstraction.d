@@ -23,7 +23,7 @@ shared static this(){
 		// NOTE: Windows folks I've defaulted into SDL3, but
 		// 			 will fallback to try to find SDL2 otherwise.
 		ret = loadSDL("SDL3.dll");
-		if(ret != sdlSupport){
+		if(ret != LoadMsg.success){
 			writeln("Falling back on Windows to find SDL2.dll");
 			ret = loadSDL("SDL2.dll");
 		}
