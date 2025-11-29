@@ -38,14 +38,21 @@ static struct Camera {
     /// Move the center of the camera to (x+deltaX, y+deltaY) while keeping it in bounds of the world space.
     void MoveCamera(float deltaX, float deltaY) {
         x += deltaX;
-        float camXBound = WORLD_WIDTH/2-SCREEN_WIDTH/2;
-        if (x < -camXBound) x = -camXBound;
-        else if (x > camXBound) x = camXBound;
+        // float camXBound = WORLD_WIDTH/2-SCREEN_WIDTH/2;
+        // if (x < -camXBound) x = -camXBound;
+        // else if (x > camXBound) x = camXBound;
 
         y += deltaY;
-        float camYBound = WORLD_HEIGHT/2-SCREEN_HEIGHT/2;
-        if (y < -camYBound) y = -camYBound;
-        else if (y > camYBound) y = camYBound;
+        // float camYBound = WORLD_HEIGHT/2-SCREEN_HEIGHT/2;
+        // if (y < -camYBound) y = -camYBound;
+        // else if (y > camYBound) y = camYBound;
+    }
+    void SetCameraX(float newX) {
+        x = newX;
+    }
+
+    void SetCameraY(float newY) {
+        y = newY;
     }
 
     /// Translate a point from world space to camera space.

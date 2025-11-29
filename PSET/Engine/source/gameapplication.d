@@ -123,6 +123,10 @@ struct GameApplication {
         auto anim = new AnimationComponent(player, mRenderer, mScene.mCamera, "playerAnimData");
         player.AddComponent!(ComponentType.ANIMATION)(anim);
         
+        GameObject cameraObj = new GameObject("camera");
+        auto cameraScript = new CameraFollowScript(cameraObj, mScene.mCamera, player);
+        cameraObj.AddComponent!(ComponentType.SCRIPT)(cameraScript);
+        mScene.AddGameObject(cameraObj);
 
         // GameObject go = new GameObject("draco");
         // auto transform = cast(TransformComponent)(go.GetComponent(ComponentType.TRANSFORM));
@@ -263,22 +267,6 @@ struct GameApplication {
         }
 
         CheckCollisions();
-
-        // example of how to move camera -- delete!!
-        InputManager.UpdateInputState();
-
-        if (InputManager.IsPressed(SDL_SCANCODE_W)){
-            mScene.mCamera.MoveCamera(0, 4);
-        }
-        if(InputManager.IsPressed(SDL_SCANCODE_A)){
-            mScene.mCamera.MoveCamera(-4, 0);
-        }
-        if(InputManager.IsPressed(SDL_SCANCODE_S)){
-            mScene.mCamera.MoveCamera(0, -4);
-        }
-        if(InputManager.IsPressed(SDL_SCANCODE_D)){
-            mScene.mCamera.MoveCamera(4, 0);
-        }
 
         // example of how to get inputs
         if (InputManager.IsPressed(SDL_SCANCODE_C)) "pressed c".writeln;

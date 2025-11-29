@@ -3,54 +3,89 @@
  * Copyright: © 2025
  * License:  
  */
+
 module components.scripts.player_script;
 
 import std.stdio, std.math;
 
 import bindbc.sdl;
 
-import gameapplication, gameobject, inputmanager, tileentity;
+import gameapplication, gameobject, inputmanager;
 import scene;
-import state;
 import component;
 import components;
 
-class PlayerScript : ScriptComponent {
-    this(GameObject owner) {
-        super(owner);
-        // mState = new StateIdle(owner, this);
+interface ICommand {
+    void Execute();
+}
+
+class MoveCommand : ICommand {
+    float mDx, mDy;
+
+    this(GameObject player, float dx, float dy) {
+        mDx = dx;
+        mDy = dy;
     }
-    
-    override void Update(GameApplication* gameApp)
-    {
-        InputManager.UpdateInputState();
 
-        auto transform = cast(TransformComponent) mOwner.GetComponent(ComponentType.TRANSFORM);
+    override void Execute() {
+    }
+}
 
-        float deltaX = 0;
-        float deltaY = 0;
+class RotateCommand : ICommand {
+    float mDr;
 
-        if (InputManager.IsPressed(SDL_SCANCODE_W)){
-            deltaY += 4;
+    this(GameObject player, float dr) {
+        mDr = dr;
+    }
+
+    override void Execute() {
+    }
+}
+
+class MovementHelper {
+    private GameObject mOwner;
+
+    float mVelX = 0;
+    float mVelY = 0;
+    float mAccel;
+    float mMaxSpeed;
+    float mDrag;
+
+    this(GameObject owner, float accel, float maxSpeed, float drag) {
+        mOwner = owner;
+        mAccel = accel;
+        mMaxSpeed = maxSpeed;
+        mDrag = drag;
+    }
+
+    void Move(float inputX, float inputY) {
+        float magnitude = sqrt(inputX*inputX + inputY*inputY);
+        if (magnitude > 0) {
+            inputX = inputX / magnitude * mAccel;
+            inputY = inputY / magnitude * mAccel;
         }
 
-        if (InputManager.IsPressed(SDL_SCANCODE_S)){
-            deltaY -= 4;
+        mVelX = (mVelX + inputX) * mDrag;
+        mVelY = (mVelY + inputY) * mDrag;
+
+        float speed = sqrt(mVelX*mVelX + mVelY*mVelY);
+        if (speed > mMaxSpeed) {
+            mVelX = mVelX / speed * mMaxSpeed;
+            mVelY = mVelY / speed * mMaxSpeed;
         }
 
-        if (InputManager.IsPressed(SDL_SCANCODE_A)){
-            deltaX -= 4;
-        }
+        auto transform = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
+        transform.SetPosition(transform.mRectangle.x + mVelX, transform.mRectangle.y + mVelY);
+    }
 
-        if (InputManager.IsPressed(SDL_SCANCODE_D)){
-            deltaX += 4;
-        }
+    void ClampPosition(float worldWidth, float worldHeight, float screenWidth, float screenHeight) {
+        auto transform = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
 
-        float x = transform.mRectangle.x + deltaX;
-        float y = transform.mRectangle.y + deltaY;
+        float camXBound = worldWidth/2 - screenWidth/2;
+        float camYBound = worldHeight/2 - screenHeight/2;
 
-        float camXBound = WORLD_WIDTH / 2 - SCREEN_WIDTH / 2;
-        float camYBound = WORLD_HEIGHT / 2 - SCREEN_HEIGHT / 2;
+        float x = transform.mRectangle.x;
+        float y = transform.mRectangle.y;
 
         if (x < -camXBound) x = -camXBound;
         else if (x > camXBound) x = camXBound;
@@ -59,40 +94,114 @@ class PlayerScript : ScriptComponent {
         else if (y > camYBound) y = camYBound;
 
         transform.SetPosition(x, y);
-        
-        if (InputManager.IsPressed(SDL_SCANCODE_SPACE)){
-    
-            float tileX = snapToGrid(x + transform.mRectangle.w / 2);
-            float tileY = snapToGrid(-(y + 64 + transform.mRectangle.h / 2));
+    }
+}
 
-            int gridX = cast(int)(tileX / 64);
-            int gridY = cast(int)(tileY / 64);
+class RotationHelper {
+    private GameObject mOwner;
+    float mVelRotation = 0;
+    float mAccelRotation;
+    float mMaxRotationSpeed;
+    float mDragRotation;
 
-            auto grass = new TileEntity("grass", EntityType.PLANT, gameApp, gridX, gridY);
-            gameApp.mScene.AddGameObject(grass);
+    this(GameObject owner, float accel, float maxSpeed, float drag) {
+        mOwner = owner;
+        mAccelRotation = accel;
+        mMaxRotationSpeed = maxSpeed;
+        mDragRotation = drag;
+    }
+
+    void Rotate(float input) {
+        mVelRotation += input * mAccelRotation;
+
+        mVelRotation *= mDragRotation;
+
+        if (mVelRotation > mMaxRotationSpeed){
+            mVelRotation = mMaxRotationSpeed;
         }
+        else if (mVelRotation < -mMaxRotationSpeed){
+            mVelRotation = -mMaxRotationSpeed;
+        }
+
+        auto transform = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
+        if (transform !is null)
+            transform.RotateBy(mVelRotation);
+    }
+}
+
+class PlayerInputHandler {
+    private PlayerScript mPlayer;
+
+    this(PlayerScript player) {
+        mPlayer = player;
     }
 
-    float snapToGrid(float value)
-    {
-        return floor(value / 64) * 64;
+    ICommand[] HandleInput() {
+        InputManager.UpdateInputState();
+
+        ICommand[] commands;
+
+        if (InputManager.IsPressed(SDL_SCANCODE_W)) commands ~= mPlayer.mMoveUp;
+        if (InputManager.IsPressed(SDL_SCANCODE_S)) commands ~= mPlayer.mMoveDown;
+        if (InputManager.IsPressed(SDL_SCANCODE_A)) commands ~= mPlayer.mMoveLeft;
+        if (InputManager.IsPressed(SDL_SCANCODE_D)) commands ~= mPlayer.mMoveRight;
+        if (InputManager.IsPressed(SDL_SCANCODE_LEFT)) commands ~= mPlayer.mRotateLeft;
+        if (InputManager.IsPressed(SDL_SCANCODE_RIGHT)) commands ~= mPlayer.mRotateRight;
+
+        return commands;
+    }
+}
+
+class PlayerScript : ScriptComponent {  
+    ICommand mMoveUp;
+    ICommand mMoveDown;
+    ICommand mMoveLeft;
+    ICommand mMoveRight;
+
+    ICommand mRotateLeft;
+    ICommand mRotateRight;
+
+    PlayerInputHandler mInputHandler;
+    MovementHelper mMovementHelper;
+    RotationHelper mRotationHelper;
+
+    this(GameObject owner) {
+        super(owner);
+
+        mMoveUp = new MoveCommand(owner, 0, 1);
+        mMoveDown = new MoveCommand(owner, 0, -1);
+        mMoveLeft = new MoveCommand(owner, -1, 0);
+        mMoveRight = new MoveCommand(owner, 1, 0);
+
+        mRotateLeft = new RotateCommand(owner, -1);
+        mRotateRight = new RotateCommand(owner, 1);
+
+        mInputHandler = new PlayerInputHandler(this);
+        mMovementHelper = new MovementHelper(owner, 2, 12, .8);
+        mRotationHelper = new RotationHelper(owner, 2, 8, .6);
     }
 
-    void SetState(IState s) {
-        mState = s;
+    override void Update(GameApplication* app) {
+        float inputX = 0;
+        float inputY = 0;
+        float rotationInput = 0;
 
+        ICommand[] commands = mInputHandler.HandleInput();
+        foreach(command; commands) {
+            auto move = cast(MoveCommand) command;
+            if (move !is null) {
+                inputX += move.mDx;
+                inputY += move.mDy;
+            }
+
+            auto rotate = cast(RotateCommand) command;
+            if (rotate !is null) {
+                rotationInput += rotate.mDr;
+            }
+        }
+
+        mMovementHelper.Move(inputX, inputY);
+        mMovementHelper.ClampPosition(WORLD_WIDTH, WORLD_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
+        mRotationHelper.Rotate(rotationInput);
     }
-
-    // void CollideHandler(GameObject* other, GameApplication* gameApp) {
-    //     // Example implementation
-    //     // if (other.GetType == "fruit") {
-    //     //     // increment score
-    //     //     gameApp.RemoveFruit(other.GetID);
-    //     //     gameApp.PlaySound("chomp");
-    //     //     gameApp.IncrementScore(10);
-    //     // }
-    // }
-
-    private:
-        IState mState;
 }
