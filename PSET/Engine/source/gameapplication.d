@@ -109,10 +109,11 @@ struct GameApplication {
         // plant.RemoveTile();
 
         GameObject player = new GameObject("player");
-        auto scr = new PlayerScript(player);
+        auto scr = new PlayerScript(player, &this);
         
         auto transform = cast(TransformComponent)(player.GetComponent(ComponentType.TRANSFORM));
         transform.SetTransform(0, 0, 64, 64, 0, 0);
+        transform.RotateTo(270);
 
         player.AddComponent!(ComponentType.SCRIPT)(scr);
         mScene.AddGameObject(player);

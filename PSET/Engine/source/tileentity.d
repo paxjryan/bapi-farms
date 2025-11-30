@@ -29,12 +29,12 @@ class TileEntity : GameObject {
         mRow = row;
         mCol = col;
 
-        mGameApp.mTileMap.SetTile(Tile(0,1), mRow, mCol);
+        mGameApp.mTileMap.SetTile(Tile(1,1), mRow, mCol);
         super(objectType);
     }
 
     void RemoveTile() {
-        mGameApp.mTileMap.SetTile(Tile(1,3), mRow, mCol);
+        mGameApp.mTileMap.SetTile(Tile(3,3), mRow, mCol);
         mGameApp.mScene.RemoveGameObject(GetID());
     }
 }

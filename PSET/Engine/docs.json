@@ -1927,17 +1927,98 @@
     ]
    },
    {
-    "name" : "MovementHelper",
+    "name" : "PlantCommand",
     "kind" : "class",
     "protection" : "public",
     "line" : 45,
+    "char" : 1,
+    "interfaces" : [
+     "components.scripts.player_script.ICommand"
+    ],
+    "members" : [
+     {
+      "name" : "mPlayer",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 46,
+      "char" : 16,
+      "deco" : "C10gameobject10GameObject",
+      "originalType" : "GameObject",
+      "offset" : 24
+     },
+     {
+      "name" : "mGridSize",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 47,
+      "char" : 9,
+      "deco" : "i",
+      "offset" : 32
+     },
+     {
+      "name" : "mGameApplication",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 49,
+      "char" : 22,
+      "deco" : "PS15gameapplication15GameApplication",
+      "offset" : 40
+     },
+     {
+      "name" : "this",
+      "kind" : "constructor",
+      "protection" : "public",
+      "line" : 51,
+      "char" : 5,
+      "deco" : "FC10gameobject10GameObjectiPS15gameapplication15GameApplicationZC10components7scripts13player_script12PlantCommand",
+      "originalType" : "(GameObject player, int gridSize, GameApplication* gameApplication)",
+      "parameters" : [
+       {
+        "name" : "player",
+        "deco" : "C10gameobject10GameObject"
+       },
+       {
+        "name" : "gridSize",
+        "deco" : "i"
+       },
+       {
+        "name" : "gameApplication",
+        "deco" : "PS15gameapplication15GameApplication"
+       }
+      ],
+      "endline" : 56,
+      "endchar" : 5
+     },
+     {
+      "name" : "Execute",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 58,
+      "char" : 19,
+      "storageClass" : [
+       "override"
+      ],
+      "deco" : "FZv",
+      "endline" : 88,
+      "endchar" : 5,
+      "overrides" : [
+       "components.scripts.player_script.ICommand.Execute"
+      ]
+     }
+    ]
+   },
+   {
+    "name" : "MovementHelper",
+    "kind" : "class",
+    "protection" : "public",
+    "line" : 93,
     "char" : 1,
     "members" : [
      {
       "name" : "mOwner",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 46,
+      "line" : 94,
       "char" : 24,
       "deco" : "C10gameobject10GameObject",
       "originalType" : "GameObject",
@@ -1947,7 +2028,7 @@
       "name" : "mVelX",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 48,
+      "line" : 96,
       "char" : 11,
       "deco" : "f",
       "init" : "0.0F",
@@ -1957,7 +2038,7 @@
       "name" : "mVelY",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 49,
+      "line" : 97,
       "char" : 11,
       "deco" : "f",
       "init" : "0.0F",
@@ -1967,7 +2048,7 @@
       "name" : "mAccel",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 50,
+      "line" : 98,
       "char" : 11,
       "deco" : "f",
       "offset" : 32
@@ -1976,7 +2057,7 @@
       "name" : "mMaxSpeed",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 51,
+      "line" : 99,
       "char" : 11,
       "deco" : "f",
       "offset" : 36
@@ -1985,7 +2066,7 @@
       "name" : "mDrag",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 52,
+      "line" : 100,
       "char" : 11,
       "deco" : "f",
       "offset" : 40
@@ -1994,7 +2075,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 54,
+      "line" : 102,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectfffZC10components7scripts13player_script14MovementHelper",
       "originalType" : "(GameObject owner, float accel, float maxSpeed, float drag)",
@@ -2016,14 +2097,14 @@
         "deco" : "f"
        }
       ],
-      "endline" : 59,
+      "endline" : 107,
       "endchar" : 5
      },
      {
       "name" : "Move",
       "kind" : "function",
       "protection" : "public",
-      "line" : 61,
+      "line" : 109,
       "char" : 10,
       "deco" : "FffZv",
       "parameters" : [
@@ -2036,14 +2117,14 @@
         "deco" : "f"
        }
       ],
-      "endline" : 79,
+      "endline" : 127,
       "endchar" : 5
      },
      {
       "name" : "ClampPosition",
       "kind" : "function",
       "protection" : "public",
-      "line" : 81,
+      "line" : 129,
       "char" : 10,
       "deco" : "FffffZv",
       "parameters" : [
@@ -2064,7 +2145,7 @@
         "deco" : "f"
        }
       ],
-      "endline" : 97,
+      "endline" : 145,
       "endchar" : 5
      }
     ]
@@ -2073,14 +2154,14 @@
     "name" : "RotationHelper",
     "kind" : "class",
     "protection" : "public",
-    "line" : 100,
+    "line" : 148,
     "char" : 1,
     "members" : [
      {
       "name" : "mOwner",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 101,
+      "line" : 149,
       "char" : 24,
       "deco" : "C10gameobject10GameObject",
       "originalType" : "GameObject",
@@ -2090,7 +2171,7 @@
       "name" : "mVelRotation",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 102,
+      "line" : 150,
       "char" : 11,
       "deco" : "f",
       "init" : "0.0F",
@@ -2100,7 +2181,7 @@
       "name" : "mAccelRotation",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 103,
+      "line" : 151,
       "char" : 11,
       "deco" : "f",
       "offset" : 28
@@ -2109,7 +2190,7 @@
       "name" : "mMaxRotationSpeed",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 104,
+      "line" : 152,
       "char" : 11,
       "deco" : "f",
       "offset" : 32
@@ -2118,7 +2199,7 @@
       "name" : "mDragRotation",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 105,
+      "line" : 153,
       "char" : 11,
       "deco" : "f",
       "offset" : 36
@@ -2127,7 +2208,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 107,
+      "line" : 155,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectfffZC10components7scripts13player_script14RotationHelper",
       "originalType" : "(GameObject owner, float accel, float maxSpeed, float drag)",
@@ -2149,14 +2230,14 @@
         "deco" : "f"
        }
       ],
-      "endline" : 112,
+      "endline" : 160,
       "endchar" : 5
      },
      {
       "name" : "Rotate",
       "kind" : "function",
       "protection" : "public",
-      "line" : 114,
+      "line" : 162,
       "char" : 10,
       "deco" : "FfZv",
       "parameters" : [
@@ -2165,7 +2246,7 @@
         "deco" : "f"
        }
       ],
-      "endline" : 129,
+      "endline" : 177,
       "endchar" : 5
      }
     ]
@@ -2174,24 +2255,44 @@
     "name" : "PlayerInputHandler",
     "kind" : "class",
     "protection" : "public",
-    "line" : 133,
+    "line" : 180,
     "char" : 1,
     "members" : [
      {
       "name" : "mPlayer",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 134,
+      "line" : 181,
       "char" : 26,
       "deco" : "C10components7scripts13player_script12PlayerScript",
       "originalType" : "PlayerScript",
       "offset" : 16
      },
      {
+      "name" : "mPlantCooldown",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 183,
+      "char" : 19,
+      "deco" : "f",
+      "init" : "10.0F",
+      "offset" : 24
+     },
+     {
+      "name" : "mPlantTimer",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 184,
+      "char" : 19,
+      "deco" : "f",
+      "init" : "0.0F",
+      "offset" : 28
+     },
+     {
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 136,
+      "line" : 187,
       "char" : 5,
       "deco" : "FC10components7scripts13player_script12PlayerScriptZCQBzQBqQBl18PlayerInputHandler",
       "originalType" : "(PlayerScript player)",
@@ -2201,17 +2302,17 @@
         "deco" : "C10components7scripts13player_script12PlayerScript"
        }
       ],
-      "endline" : 138,
+      "endline" : 189,
       "endchar" : 5
      },
      {
       "name" : "HandleInput",
       "kind" : "function",
       "protection" : "public",
-      "line" : 140,
+      "line" : 191,
       "char" : 16,
       "deco" : "FZAC10components7scripts13player_script8ICommand",
-      "endline" : 153,
+      "endline" : 210,
       "endchar" : 5
      }
     ]
@@ -2220,7 +2321,7 @@
     "name" : "PlayerScript",
     "kind" : "class",
     "protection" : "public",
-    "line" : 156,
+    "line" : 213,
     "char" : 1,
     "base" : "components.script_component.ScriptComponent",
     "members" : [
@@ -2228,7 +2329,7 @@
       "name" : "mMoveUp",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 157,
+      "line" : 214,
       "char" : 14,
       "deco" : "C10components7scripts13player_script8ICommand",
       "originalType" : "ICommand",
@@ -2238,7 +2339,7 @@
       "name" : "mMoveDown",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 158,
+      "line" : 215,
       "char" : 14,
       "deco" : "C10components7scripts13player_script8ICommand",
       "originalType" : "ICommand",
@@ -2248,7 +2349,7 @@
       "name" : "mMoveLeft",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 159,
+      "line" : 216,
       "char" : 14,
       "deco" : "C10components7scripts13player_script8ICommand",
       "originalType" : "ICommand",
@@ -2258,7 +2359,7 @@
       "name" : "mMoveRight",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 160,
+      "line" : 217,
       "char" : 14,
       "deco" : "C10components7scripts13player_script8ICommand",
       "originalType" : "ICommand",
@@ -2268,7 +2369,7 @@
       "name" : "mRotateLeft",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 162,
+      "line" : 219,
       "char" : 14,
       "deco" : "C10components7scripts13player_script8ICommand",
       "originalType" : "ICommand",
@@ -2278,64 +2379,78 @@
       "name" : "mRotateRight",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 163,
+      "line" : 220,
       "char" : 14,
       "deco" : "C10components7scripts13player_script8ICommand",
       "originalType" : "ICommand",
       "offset" : 64
      },
      {
+      "name" : "mPlantCommand",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 222,
+      "char" : 14,
+      "deco" : "C10components7scripts13player_script8ICommand",
+      "originalType" : "ICommand",
+      "offset" : 72
+     },
+     {
       "name" : "mInputHandler",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 165,
+      "line" : 224,
       "char" : 24,
       "deco" : "C10components7scripts13player_script18PlayerInputHandler",
       "originalType" : "PlayerInputHandler",
-      "offset" : 72
+      "offset" : 80
      },
      {
       "name" : "mMovementHelper",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 166,
+      "line" : 225,
       "char" : 20,
       "deco" : "C10components7scripts13player_script14MovementHelper",
       "originalType" : "MovementHelper",
-      "offset" : 80
+      "offset" : 88
      },
      {
       "name" : "mRotationHelper",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 167,
+      "line" : 226,
       "char" : 20,
       "deco" : "C10components7scripts13player_script14RotationHelper",
       "originalType" : "RotationHelper",
-      "offset" : 88
+      "offset" : 96
      },
      {
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 169,
+      "line" : 228,
       "char" : 5,
-      "deco" : "FC10gameobject10GameObjectZC10components7scripts13player_script12PlayerScript",
-      "originalType" : "(GameObject owner)",
+      "deco" : "FC10gameobject10GameObjectPS15gameapplication15GameApplicationZC10components7scripts13player_script12PlayerScript",
+      "originalType" : "(GameObject owner, GameApplication* gameApplication)",
       "parameters" : [
        {
         "name" : "owner",
         "deco" : "C10gameobject10GameObject"
+       },
+       {
+        "name" : "gameApplication",
+        "deco" : "PS15gameapplication15GameApplication"
        }
       ],
-      "endline" : 183,
+      "endline" : 244,
       "endchar" : 5
      },
      {
       "name" : "Update",
       "kind" : "function",
       "protection" : "public",
-      "line" : 185,
+      "line" : 246,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -2347,7 +2462,7 @@
         "deco" : "PS15gameapplication15GameApplication"
        }
       ],
-      "endline" : 207,
+      "endline" : 275,
       "endchar" : 5,
       "overrides" : [
        "components.script_component.ScriptComponent.Update"
@@ -3262,17 +3377,17 @@
       "line" : 101,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 152,
+      "endline" : 153,
       "endchar" : 5
      },
      {
       "name" : "LoadSceneB",
       "kind" : "function",
       "protection" : "public",
-      "line" : 154,
+      "line" : 155,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 161,
+      "endline" : 162,
       "endchar" : 5
      },
      {
@@ -3280,10 +3395,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Example of how to create a game object and add components.\nTODO: replace this with a game object factory\n",
-      "line" : 165,
+      "line" : 166,
       "char" : 16,
       "deco" : "FZC10gameobject10GameObject",
-      "endline" : 185,
+      "endline" : 186,
       "endchar" : 5
      },
      {
@@ -3291,7 +3406,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Wrapper function for loading and playing a sound with the given name.\n",
-      "line" : 188,
+      "line" : 189,
       "char" : 10,
       "deco" : "FAyaZv",
       "parameters" : [
@@ -3300,7 +3415,7 @@
         "deco" : "Aya"
        }
       ],
-      "endline" : 191,
+      "endline" : 192,
       "endchar" : 5
      },
      {
@@ -3308,10 +3423,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Called each frame to check which game objects have overlapping collision boxes and to call the corresponding CollideWith method.\n",
-      "line" : 194,
+      "line" : 195,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 215,
+      "endline" : 216,
       "endchar" : 5
      },
      {
@@ -3319,10 +3434,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Collect keyboard input into the keyInputs member variable based on which keys are currently being pressed this frame.\n",
-      "line" : 219,
+      "line" : 220,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 241,
+      "endline" : 242,
       "endchar" : 5
      },
      {
@@ -3330,10 +3445,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Call update methods on all game object components and game object scripts and check for collisions.\n",
-      "line" : 244,
+      "line" : 245,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 278,
+      "endline" : 279,
       "endchar" : 5
      },
      {
@@ -3341,10 +3456,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Render all visual elements of the scene in order, using the painter's algorithm.\n",
-      "line" : 281,
+      "line" : 282,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 313,
+      "endline" : 314,
       "endchar" : 5
      },
      {
@@ -3352,10 +3467,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Advance the game one frame at a time, frame capping to FPS. Each frame is one input-udpate-render iteration.\n",
-      "line" : 316,
+      "line" : 317,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 337,
+      "endline" : 338,
       "endchar" : 5
      },
      {
@@ -3363,10 +3478,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Main application loop\n",
-      "line" : 340,
+      "line" : 341,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 344,
+      "endline" : 345,
       "endchar" : 5
      },
      {
@@ -5150,23 +5265,37 @@
     "protection" : "private"
    },
    {
-    "name" : "gameapplication",
+    "name" : "std.stdio",
     "kind" : "import",
-    "line" : 10,
+    "line" : 9,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "gameobject",
+    "name" : "gameapplication",
     "kind" : "import",
     "line" : 11,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "camera",
+    "name" : "gameobject",
     "kind" : "import",
     "line" : 12,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "camera",
+    "kind" : "import",
+    "line" : 13,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.math",
+    "kind" : "import",
+    "line" : 14,
     "char" : 8,
     "protection" : "private"
    },
@@ -5174,52 +5303,52 @@
     "name" : "MAP_WIDTH",
     "kind" : "variable",
     "protection" : "public",
-    "line" : 14,
-    "char" : 12,
+    "line" : 16,
+    "char" : 11,
     "storageClass" : [
      "const"
     ],
-    "deco" : "xk",
-    "originalType" : "uint",
-    "init" : "12u"
+    "deco" : "xi",
+    "originalType" : "int",
+    "init" : "20"
    },
    {
     "name" : "MAP_HEIGHT",
     "kind" : "variable",
     "protection" : "public",
-    "line" : 15,
-    "char" : 12,
+    "line" : 17,
+    "char" : 11,
     "storageClass" : [
      "const"
     ],
-    "deco" : "xk",
-    "originalType" : "uint",
-    "init" : "12u"
+    "deco" : "xi",
+    "originalType" : "int",
+    "init" : "20"
    },
    {
     "name" : "Tile",
     "kind" : "struct",
     "protection" : "public",
     "comment" : "Struct representing a tile within a tilesheet, e.g. Tile(0, 3) is the tile in row 0,\ncolumn 3 in the associated tilesheet.\n",
-    "line" : 19,
+    "line" : 21,
     "char" : 1,
     "members" : [
      {
       "name" : "xIndex",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 20,
-      "char" : 10,
-      "deco" : "k",
+      "line" : 22,
+      "char" : 9,
+      "deco" : "i",
       "offset" : 0
      },
      {
       "name" : "yIndex",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 20,
-      "char" : 18,
-      "deco" : "k",
+      "line" : 22,
+      "char" : 17,
+      "deco" : "i",
       "offset" : 4
      }
     ]
@@ -5229,7 +5358,7 @@
     "kind" : "struct",
     "protection" : "public",
     "comment" : "Struct for storing and rendering a set of tiles which can be placed in a TileMap.\n",
-    "line" : 24,
+    "line" : 26,
     "char" : 1,
     "members" : [
      {
@@ -5237,7 +5366,7 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "Texture containing the full tilesheet\n",
-      "line" : 26,
+      "line" : 28,
       "char" : 18,
       "deco" : "PS3sdl6render11SDL_Texture",
       "offset" : 0
@@ -5247,7 +5376,7 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "Reference to camera\n",
-      "line" : 28,
+      "line" : 30,
       "char" : 13,
       "deco" : "PS6camera6Camera",
       "offset" : 8
@@ -5257,9 +5386,9 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "Dimensions of tilesheet, in tiles (e.g. 8 tiles wide, 4 tiles tall)\n",
-      "line" : 30,
-      "char" : 10,
-      "deco" : "k",
+      "line" : 32,
+      "char" : 9,
+      "deco" : "i",
       "offset" : 16
      },
      {
@@ -5267,29 +5396,29 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "Dimensions of tilesheet, in tiles (e.g. 8 tiles wide, 4 tiles tall)\n",
-      "line" : 30,
-      "char" : 26,
-      "deco" : "k",
+      "line" : 32,
+      "char" : 25,
+      "deco" : "i",
       "offset" : 20
      },
      {
       "name" : "mTileWidth",
       "kind" : "variable",
       "protection" : "public",
-      "comment" : "Dimensions of an individual tile, in pixels\n",
-      "line" : 32,
-      "char" : 10,
-      "deco" : "k",
+      "comment" : "Dimensions of an individualw tile, in pixels\n",
+      "line" : 34,
+      "char" : 9,
+      "deco" : "i",
       "offset" : 24
      },
      {
       "name" : "mTileHeight",
       "kind" : "variable",
       "protection" : "public",
-      "comment" : "Dimensions of an individual tile, in pixels\n",
-      "line" : 32,
-      "char" : 22,
-      "deco" : "k",
+      "comment" : "Dimensions of an individualw tile, in pixels\n",
+      "line" : 34,
+      "char" : 21,
+      "deco" : "i",
       "offset" : 28
      },
      {
@@ -5297,9 +5426,9 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "Zoom factor when rendering. For example, a factor of 2 will cause a tile to render with width 2*mTileWidth and height 2*mTileHeight\n",
-      "line" : 34,
-      "char" : 10,
-      "deco" : "k",
+      "line" : 36,
+      "char" : 9,
+      "deco" : "i",
       "offset" : 32
      },
      {
@@ -5307,7 +5436,7 @@
       "kind" : "constructor",
       "protection" : "public",
       "comment" : "Constructor\n",
-      "line" : 37,
+      "line" : 39,
       "char" : 5,
       "deco" : "FNcPS3sdl6render12SDL_RendererPS6camera6CameraAyaiiiiiZS7tilemap7TileSet",
       "originalType" : "ref (SDL_Renderer* renderer, Camera* cam, string filepath, int tileRowLength, int tileColLength, int tileWidth, int tileHeight, int zoomFactor = 1)",
@@ -5346,7 +5475,7 @@
         "default" : "1"
        }
       ],
-      "endline" : 49,
+      "endline" : 51,
       "endchar" : 5
      },
      {
@@ -5354,7 +5483,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Helper function to get the rectangle of the given tile in the tilesheet (likely for rendering)\n",
-      "line" : 52,
+      "line" : 54,
       "char" : 15,
       "deco" : "FS7tilemap4TileZS3sdl4rect9SDL_FRect",
       "parameters" : [
@@ -5363,7 +5492,7 @@
         "deco" : "S7tilemap4Tile"
        }
       ],
-      "endline" : 58,
+      "endline" : 60,
       "endchar" : 5
      },
      {
@@ -5371,7 +5500,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Render the given tile at (xPos, yPos) in world space\n",
-      "line" : 61,
+      "line" : 63,
       "char" : 10,
       "deco" : "FPS3sdl6render12SDL_RendererS7tilemap4TileiiZv",
       "parameters" : [
@@ -5392,7 +5521,7 @@
         "deco" : "i"
        }
       ],
-      "endline" : 67,
+      "endline" : 72,
       "endchar" : 5
      }
     ]
@@ -5402,7 +5531,7 @@
     "kind" : "struct",
     "protection" : "public",
     "comment" : "Struct for managing an instance of a tile map\n",
-    "line" : 72,
+    "line" : 77,
     "char" : 1,
     "members" : [
      {
@@ -5410,7 +5539,7 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "The tile set associated with this tile map\n",
-      "line" : 74,
+      "line" : 79,
       "char" : 13,
       "deco" : "S7tilemap7TileSet",
       "offset" : 0
@@ -5420,10 +5549,10 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "Width of the tile map, in tiles\n",
-      "line" : 77,
-      "char" : 10,
-      "deco" : "k",
-      "init" : "12u",
+      "line" : 82,
+      "char" : 9,
+      "deco" : "i",
+      "init" : "20",
       "offset" : 40
      },
      {
@@ -5431,10 +5560,10 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "Height of the tile map, in tiles\n",
-      "line" : 79,
-      "char" : 10,
-      "deco" : "k",
-      "init" : "12u",
+      "line" : 84,
+      "char" : 9,
+      "deco" : "i",
+      "init" : "20",
       "offset" : 44
      },
      {
@@ -5442,17 +5571,26 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "2d array to hold which tile is in each tile map slot\n",
-      "line" : 82,
+      "line" : 87,
       "char" : 33,
-      "deco" : "G12G12S7tilemap4Tile",
+      "deco" : "G20G20S7tilemap4Tile",
       "originalType" : "Tile[MAP_WIDTH][MAP_HEIGHT]",
       "offset" : 48
+     },
+     {
+      "name" : "mTileSize",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 89,
+      "char" : 9,
+      "deco" : "i",
+      "offset" : 3248
      },
      {
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 84,
+      "line" : 91,
       "char" : 5,
       "deco" : "FNcS7tilemap7TileSetZSQs7TileMap",
       "originalType" : "ref (TileSet tileSet)",
@@ -5462,7 +5600,7 @@
         "deco" : "S7tilemap7TileSet"
        }
       ],
-      "endline" : 94,
+      "endline" : 102,
       "endchar" : 5
      },
      {
@@ -5470,9 +5608,9 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Sets the tile map slot at (xIndex, yIndex) to tile\n",
-      "line" : 97,
+      "line" : 105,
       "char" : 10,
-      "deco" : "FS7tilemap4TilekkZv",
+      "deco" : "FS7tilemap4TileiiZv",
       "parameters" : [
        {
         "name" : "tile",
@@ -5480,14 +5618,62 @@
        },
        {
         "name" : "xIndex",
-        "deco" : "k"
+        "deco" : "i"
        },
        {
         "name" : "yIndex",
-        "deco" : "k"
+        "deco" : "i"
        }
       ],
-      "endline" : 99,
+      "endline" : 111,
+      "endchar" : 5
+     },
+     {
+      "name" : "SetTile",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 113,
+      "char" : 10,
+      "deco" : "FiiiiZv",
+      "parameters" : [
+       {
+        "name" : "tileXIndex",
+        "deco" : "i"
+       },
+       {
+        "name" : "tileYIndex",
+        "deco" : "i"
+       },
+       {
+        "name" : "xIndex",
+        "deco" : "i"
+       },
+       {
+        "name" : "yIndex",
+        "deco" : "i"
+       }
+      ],
+      "endline" : 119,
+      "endchar" : 5
+     },
+     {
+      "name" : "WorldToTile",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 121,
+      "char" : 11,
+      "deco" : "FffZAi",
+      "parameters" : [
+       {
+        "name" : "x",
+        "deco" : "f"
+       },
+       {
+        "name" : "y",
+        "deco" : "f"
+       }
+      ],
+      "endline" : 125,
       "endchar" : 5
      },
      {
@@ -5495,7 +5681,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Render all tiles in the tile map to the screen\n",
-      "line" : 104,
+      "line" : 130,
       "char" : 10,
       "deco" : "FPS3sdl6render12SDL_RendererZv",
       "parameters" : [
@@ -5504,7 +5690,7 @@
         "deco" : "PS3sdl6render12SDL_Renderer"
        }
       ],
-      "endline" : 110,
+      "endline" : 138,
       "endchar" : 5
      }
     ]

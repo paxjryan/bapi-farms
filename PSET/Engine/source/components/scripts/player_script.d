@@ -42,6 +42,60 @@ class RotateCommand : ICommand {
     }
 }
 
+class PlantCommand : ICommand {
+    GameObject mPlayer;
+    int mGridSize;
+
+    GameApplication* mGameApplication;
+
+    this(GameObject player, int gridSize, GameApplication* gameApplication) {
+        mPlayer = player;
+        mGridSize = gridSize;
+
+        mGameApplication = gameApplication;
+    }
+
+    override void Execute() {
+        TransformComponent transform = cast(TransformComponent) mPlayer.GetComponent(ComponentType.TRANSFORM);
+        if (transform is null) return;
+
+        float rad = (-transform.mRotation) * (PI / 180.0);
+
+        int dx = cast(int) round(cos(rad)) * mGridSize;
+        int dy = cast(int) round(sin(rad)) * mGridSize;
+
+        float targetX = transform.mRectangle.x + dx;
+        float targetY = transform.mRectangle.y + dy;
+
+        targetX = (floor(targetX / mGridSize) * mGridSize) + mGridSize/2;
+        targetY = (floor(targetY / mGridSize) * mGridSize) + mGridSize/2;
+
+// Changes the tile
+//====================================
+        int[2] tile = mGameApplication.mTileMap.WorldToTile(targetX, targetY);
+        mGameApplication.mTileMap.SetTile(1, 3, tile[0], tile[1]);
+//====================================
+
+
+// Adds a game object to the map
+//====================================
+        // GameObject plant = new GameObject("plant");
+        // TransformComponent plantTransform = new TransformComponent(plant, cast(int) targetX, cast(int) targetY, mGridSize, mGridSize);
+        // plant.AddComponent!(ComponentType.TRANSFORM)(plantTransform);
+
+        // TextureComponent tex = new TextureComponent(plant, mGameApplication.mRenderer, "playerSprite");
+        // plant.AddComponent!(ComponentType.TEXTURE)(tex);
+
+        // AnimationComponent anim = new AnimationComponent(plant, mGameApplication.mRenderer, mGameApplication.mScene.mCamera, "playerAnimData");
+        // plant.AddComponent!(ComponentType.ANIMATION)(anim);
+
+        // mGameApplication.mScene.AddGameObject(plant);
+//===================================
+    }
+
+}
+
+
 class MovementHelper {
     private GameObject mOwner;
 
@@ -70,16 +124,16 @@ class MovementHelper {
 
         float speed = sqrt(mVelX*mVelX + mVelY*mVelY);
         if (speed > mMaxSpeed) {
-            mVelX = mVelX / speed * mMaxSpeed;
-            mVelY = mVelY / speed * mMaxSpeed;
+            mVelX = (mVelX / speed) * mMaxSpeed;
+            mVelY = (mVelY / speed) * mMaxSpeed;
         }
 
-        auto transform = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
+        TransformComponent transform = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
         transform.SetPosition(transform.mRectangle.x + mVelX, transform.mRectangle.y + mVelY);
     }
 
     void ClampPosition(float worldWidth, float worldHeight, float screenWidth, float screenHeight) {
-        auto transform = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
+        TransformComponent transform = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
 
         float camXBound = worldWidth/2 - screenWidth/2;
         float camYBound = worldHeight/2 - screenHeight/2;
@@ -87,11 +141,20 @@ class MovementHelper {
         float x = transform.mRectangle.x;
         float y = transform.mRectangle.y;
 
-        if (x < -camXBound) x = -camXBound;
-        else if (x > camXBound) x = camXBound;
+        if (x < -camXBound){
+            x = -camXBound;
+        }
+        
+        else if(x > camXBound){
+            x = camXBound;
+        }
 
-        if (y < -camYBound) y = -camYBound;
-        else if (y > camYBound) y = camYBound;
+        if (y < -camYBound){
+            y = -camYBound;
+        }
+        else if (y > camYBound){
+            y = camYBound;
+        }
 
         transform.SetPosition(x, y);
     }
@@ -123,14 +186,19 @@ class RotationHelper {
             mVelRotation = -mMaxRotationSpeed;
         }
 
-        auto transform = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
-        if (transform !is null)
+        TransformComponent transform = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
+        if (transform !is null){
             transform.RotateBy(mVelRotation);
+        }
     }
 }
 
 class PlayerInputHandler {
     private PlayerScript mPlayer;
+
+    private float mPlantCooldown = 10; 
+    private float mPlantTimer = 0;
+
 
     this(PlayerScript player) {
         mPlayer = player;
@@ -141,13 +209,19 @@ class PlayerInputHandler {
 
         ICommand[] commands;
 
+        if (mPlantTimer > 0)
+            mPlantTimer -= 1;
+
         if (InputManager.IsPressed(SDL_SCANCODE_W)) commands ~= mPlayer.mMoveUp;
         if (InputManager.IsPressed(SDL_SCANCODE_S)) commands ~= mPlayer.mMoveDown;
         if (InputManager.IsPressed(SDL_SCANCODE_A)) commands ~= mPlayer.mMoveLeft;
         if (InputManager.IsPressed(SDL_SCANCODE_D)) commands ~= mPlayer.mMoveRight;
         if (InputManager.IsPressed(SDL_SCANCODE_LEFT)) commands ~= mPlayer.mRotateLeft;
         if (InputManager.IsPressed(SDL_SCANCODE_RIGHT)) commands ~= mPlayer.mRotateRight;
-
+        if (InputManager.IsPressed(SDL_SCANCODE_SPACE) && mPlantTimer <= 0) {
+            commands ~= mPlayer.mPlantCommand;
+            mPlantTimer = mPlantCooldown;
+        }
         return commands;
     }
 }
@@ -161,11 +235,13 @@ class PlayerScript : ScriptComponent {
     ICommand mRotateLeft;
     ICommand mRotateRight;
 
+    ICommand mPlantCommand;
+
     PlayerInputHandler mInputHandler;
     MovementHelper mMovementHelper;
     RotationHelper mRotationHelper;
 
-    this(GameObject owner) {
+    this(GameObject owner, GameApplication* gameApplication) {
         super(owner);
 
         mMoveUp = new MoveCommand(owner, 0, 1);
@@ -175,6 +251,8 @@ class PlayerScript : ScriptComponent {
 
         mRotateLeft = new RotateCommand(owner, -1);
         mRotateRight = new RotateCommand(owner, 1);
+
+        mPlantCommand = new PlantCommand(owner, 64, gameApplication);
 
         mInputHandler = new PlayerInputHandler(this);
         mMovementHelper = new MovementHelper(owner, 2, 12, .8);
@@ -188,20 +266,25 @@ class PlayerScript : ScriptComponent {
 
         ICommand[] commands = mInputHandler.HandleInput();
         foreach(command; commands) {
-            auto move = cast(MoveCommand) command;
+            MoveCommand move = cast(MoveCommand) command;
             if (move !is null) {
                 inputX += move.mDx;
                 inputY += move.mDy;
             }
 
-            auto rotate = cast(RotateCommand) command;
+            RotateCommand rotate = cast(RotateCommand) command;
             if (rotate !is null) {
                 rotationInput += rotate.mDr;
             }
-        }
 
+            PlantCommand plant = cast(PlantCommand) command;
+            if (plant !is null){
+                plant.Execute();
+            }
+        }
         mMovementHelper.Move(inputX, inputY);
         mMovementHelper.ClampPosition(WORLD_WIDTH, WORLD_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
         mRotationHelper.Rotate(rotationInput);
+
     }
 }
