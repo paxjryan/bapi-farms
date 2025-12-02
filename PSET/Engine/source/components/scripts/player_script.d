@@ -61,8 +61,9 @@ class PlantCommand : ICommand {
 
         float rad = (-transform.mRotation) * (PI / 180.0);
 
-        int dx = cast(int) round(cos(rad)) * mGridSize;
-        int dy = cast(int) round(sin(rad)) * mGridSize;
+        double dx = cos(rad) * mGridSize;
+        double dy = sin(rad) * mGridSize;
+
 
         float targetX = transform.mRectangle.x + dx;
         float targetY = transform.mRectangle.y + dy;
@@ -70,26 +71,26 @@ class PlantCommand : ICommand {
         targetX = (floor(targetX / mGridSize) * mGridSize) + mGridSize/2;
         targetY = (floor(targetY / mGridSize) * mGridSize) + mGridSize/2;
 
-// Changes the tile
-//====================================
-        int[2] tile = mGameApplication.mTileMap.WorldToTile(targetX, targetY);
-        mGameApplication.mTileMap.SetTile(1, 3, tile[0], tile[1]);
-//====================================
+// // Changes the tile
+// //====================================
+//         int[2] tile = mGameApplication.mTileMap.WorldToTile(targetX, targetY);
+//         mGameApplication.mTileMap.SetTile(1, 3, tile[0], tile[1]);
+// //====================================
 
 
 // Adds a game object to the map
 //====================================
-        // GameObject plant = new GameObject("plant");
-        // TransformComponent plantTransform = new TransformComponent(plant, cast(int) targetX, cast(int) targetY, mGridSize, mGridSize);
-        // plant.AddComponent!(ComponentType.TRANSFORM)(plantTransform);
+        GameObject plant = new GameObject("plant");
+        TransformComponent plantTransform = new TransformComponent(plant, cast(int) targetX, cast(int) targetY, mGridSize, mGridSize);
+        plant.AddComponent!(ComponentType.TRANSFORM)(plantTransform);
 
-        // TextureComponent tex = new TextureComponent(plant, mGameApplication.mRenderer, "playerSprite");
-        // plant.AddComponent!(ComponentType.TEXTURE)(tex);
+        TextureComponent tex = new TextureComponent(plant, mGameApplication.mRenderer, "playerSprite");
+        plant.AddComponent!(ComponentType.TEXTURE)(tex);
 
-        // AnimationComponent anim = new AnimationComponent(plant, mGameApplication.mRenderer, mGameApplication.mScene.mCamera, "playerAnimData");
-        // plant.AddComponent!(ComponentType.ANIMATION)(anim);
+        AnimationComponent anim = new AnimationComponent(plant, mGameApplication.mRenderer, mGameApplication.mScene.mCamera, "playerAnimData");
+        plant.AddComponent!(ComponentType.ANIMATION)(anim);
 
-        // mGameApplication.mScene.AddGameObject(plant);
+        mGameApplication.mScene.AddGameObject(plant);
 //===================================
     }
 
@@ -196,7 +197,7 @@ class RotationHelper {
 class PlayerInputHandler {
     private PlayerScript mPlayer;
 
-    private float mPlantCooldown = 10; 
+    private float mPlantCooldown = 11; 
     private float mPlantTimer = 0;
 
 

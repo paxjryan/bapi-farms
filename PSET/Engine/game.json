@@ -1,5 +1,5 @@
 {
-    "WindowSize": [640, 480],
+    "WindowSize": [1280, 960],
     "Sprites": {
         "background": "./assets/sprites/bg_space_seamless.bmp",
         "draco": "./assets/sprites/draco.bmp",

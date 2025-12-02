@@ -28,9 +28,9 @@ import tilemap;
 
 // Global constants
 /// Width of the window in which to display the game
-static int SCREEN_WIDTH = 640;
+static int SCREEN_WIDTH = 1280;
 /// Height of the window in which to display the game
-static int SCREEN_HEIGHT = 480;
+static int SCREEN_HEIGHT = 960;
 
 /// Width of the game world
 const float WORLD_WIDTH = 1920;
