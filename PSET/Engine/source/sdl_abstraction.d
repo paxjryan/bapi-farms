@@ -23,7 +23,7 @@ shared static this(){
 		// NOTE: Windows folks I've defaulted into SDL3, but
 		// 			 will fallback to try to find SDL2 otherwise.
 		ret = loadSDL("SDL3.dll");
-		if(ret != sdlSupport){
+		if(ret != LoadMsg.success){
 			writeln("Falling back on Windows to find SDL2.dll");
 			ret = loadSDL("SDL2.dll");
 		}
@@ -72,24 +72,35 @@ shared static this(){
 	}
 
 	// should be the same no matter whether windows, mac, or linux??
-	ret = loadSDLTTF("./libSDL3_ttf.so");
-	if(ret != LoadMsg.success){
-		writeln("error loading SDL TTF");    
-		foreach( info; loader.errors){
-			writeln(info.error,':', info.message);
+	version(Windows){
+		writeln("Searching for SDL TTF on Windows");
+		ret = loadSDLTTF("SDL3_ttf.dll");
+		if(ret != LoadMsg.success){
+			writeln("Falling back on Windows to find SDL2_ttf.dll");
+			ret = loadSDLTTF("SDL2_ttf.dll");
 		}
 	}
-	if(ret == LoadMsg.noLibrary){
-		writeln("error no TTF library found");    
-	}
-	if(ret == LoadMsg.badLibrary){
-		writeln("Eror badLibrary when trying to load TTF library");
-	}
+	else{
+		writeln("Searching for SDL TTF on Unix-like OS");
+		ret = loadSDLTTF("./libSDL3_ttf.so");
+		if(ret != LoadMsg.success){
+			writeln("error loading SDL TTF");    
+			foreach( info; loader.errors){
+				writeln(info.error,':', info.message);
+			}
+		}
+		if(ret == LoadMsg.noLibrary){
+			writeln("error no TTF library found");    
+		}
+		if(ret == LoadMsg.badLibrary){
+			writeln("Eror badLibrary when trying to load TTF library");
+		}
 
-	if(TTF_Init() != -1){
-		writeln("TTF initialized with flags: ",flags);
-	}else{
-		writeln("TTF_Init errors:", fromStringz(SDL_GetError()));
+		if(TTF_Init() != -1){
+			writeln("TTF initialized with flags: ",flags);
+		}else{
+			writeln("TTF_Init errors:", fromStringz(SDL_GetError()));
+		}
 	}
 }
 
