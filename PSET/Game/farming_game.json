@@ -919,6 +919,312 @@
   ]
  },
  {
+  "name" : "factory",
+  "kind" : "module",
+  "file" : "source\\factory.d",
+  "members" : [
+   {
+    "name" : "bindbc.sdl",
+    "kind" : "import",
+    "line" : 3,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "gameapplication",
+    "kind" : "import",
+    "line" : 4,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.random",
+    "kind" : "import",
+    "line" : 5,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scene",
+    "kind" : "import",
+    "line" : 6,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "tilemap",
+    "kind" : "import",
+    "line" : 7,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "tileentity",
+    "kind" : "import",
+    "line" : 8,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "gameobject",
+    "kind" : "import",
+    "line" : 9,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "enemies.enemy",
+    "kind" : "import",
+    "line" : 10,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "enemies.enemytype",
+    "kind" : "import",
+    "line" : 11,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "component",
+    "kind" : "import",
+    "line" : 12,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "components",
+    "kind" : "import",
+    "line" : 13,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "resourcemanager",
+    "kind" : "import",
+    "line" : 14,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "camera",
+    "kind" : "import",
+    "line" : 15,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scripts.player_script",
+    "kind" : "import",
+    "line" : 16,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scripts.camera_script",
+    "kind" : "import",
+    "line" : 17,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "tilemap",
+    "kind" : "import",
+    "line" : 18,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "Factory",
+    "kind" : "struct",
+    "protection" : "public",
+    "line" : 20,
+    "char" : 1,
+    "members" : [
+     {
+      "name" : "SpawnRandomCrop",
+      "kind" : "function",
+      "protection" : "public",
+      "comment" : "Crop Factory Methods\n",
+      "line" : 23,
+      "char" : 23,
+      "storageClass" : [
+       "static"
+      ],
+      "deco" : "FC5scene5SceneS7tilemap7TileMapKS3std6random__T21MersenneTwisterEngineTkVmi32Vmi624Vmi397Vmi31Vki2567483615Vmi11Vki4294967295Vmi7Vki2636928640Vmi15Vki4022730752Vmi18Vki1812433253ZQFcZC10tileentity10TileEntity",
+      "originalType" : "TileEntity(Scene scene, TileMap tileMap, ref Random rand)",
+      "parameters" : [
+       {
+        "name" : "scene",
+        "deco" : "C5scene5Scene"
+       },
+       {
+        "name" : "tileMap",
+        "deco" : "S7tilemap7TileMap"
+       },
+       {
+        "name" : "rand",
+        "deco" : "S3std6random__T21MersenneTwisterEngineTkVmi32Vmi624Vmi397Vmi31Vki2567483615Vmi11Vki4294967295Vmi7Vki2636928640Vmi15Vki4022730752Vmi18Vki1812433253ZQFc",
+        "storageClass" : [
+         "ref"
+        ]
+       }
+      ],
+      "endline" : 39,
+      "endchar" : 5
+     },
+     {
+      "name" : "SpawnCrop",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 41,
+      "char" : 23,
+      "storageClass" : [
+       "static"
+      ],
+      "deco" : "FC5scene5SceneS7tilemap7TileMapiiZC10tileentity10TileEntity",
+      "parameters" : [
+       {
+        "name" : "scene",
+        "deco" : "C5scene5Scene"
+       },
+       {
+        "name" : "tileMap",
+        "deco" : "S7tilemap7TileMap"
+       },
+       {
+        "name" : "row",
+        "deco" : "i"
+       },
+       {
+        "name" : "col",
+        "deco" : "i"
+       }
+      ],
+      "endline" : 54,
+      "endchar" : 5
+     },
+     {
+      "name" : "SpawnRandomEnemy",
+      "kind" : "function",
+      "protection" : "public",
+      "comment" : "Enemy Factory Methods\n",
+      "line" : 57,
+      "char" : 18,
+      "storageClass" : [
+       "static"
+      ],
+      "deco" : "FC5scene5SceneC7enemies9enemytype9EnemyTypeKS3std6random__T21MersenneTwisterEngineTkVmi32Vmi624Vmi397Vmi31Vki2567483615Vmi11Vki4294967295Vmi7Vki2636928640Vmi15Vki4022730752Vmi18Vki1812433253ZQFcZCQGz5enemy5Enemy",
+      "originalType" : "Enemy(Scene scene, EnemyType type, ref Random rand)",
+      "parameters" : [
+       {
+        "name" : "scene",
+        "deco" : "C5scene5Scene"
+       },
+       {
+        "name" : "type",
+        "deco" : "C7enemies9enemytype9EnemyType"
+       },
+       {
+        "name" : "rand",
+        "deco" : "S3std6random__T21MersenneTwisterEngineTkVmi32Vmi624Vmi397Vmi31Vki2567483615Vmi11Vki4294967295Vmi7Vki2636928640Vmi15Vki4022730752Vmi18Vki1812433253ZQFc",
+        "storageClass" : [
+         "ref"
+        ]
+       }
+      ],
+      "endline" : 66,
+      "endchar" : 5
+     },
+     {
+      "name" : "SpawnEnemyAt",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 68,
+      "char" : 18,
+      "storageClass" : [
+       "static"
+      ],
+      "deco" : "FC5scene5SceneC7enemies9enemytype9EnemyTypeiiZCQBg5enemy5Enemy",
+      "parameters" : [
+       {
+        "name" : "scene",
+        "deco" : "C5scene5Scene"
+       },
+       {
+        "name" : "type",
+        "deco" : "C7enemies9enemytype9EnemyType"
+       },
+       {
+        "name" : "x",
+        "deco" : "i"
+       },
+       {
+        "name" : "y",
+        "deco" : "i"
+       }
+      ],
+      "endline" : 74,
+      "endchar" : 5
+     },
+     {
+      "name" : "CreatePlayer",
+      "kind" : "function",
+      "protection" : "public",
+      "comment" : "Player factory methods\n",
+      "line" : 77,
+      "char" : 23,
+      "storageClass" : [
+       "static"
+      ],
+      "deco" : "FC5scene5ScenePS3sdl6render12SDL_RendererPS15gameapplication15GameApplicationZC10gameobject10GameObject",
+      "parameters" : [
+       {
+        "name" : "scene",
+        "deco" : "C5scene5Scene"
+       },
+       {
+        "name" : "renderer",
+        "deco" : "PS3sdl6render12SDL_Renderer"
+       },
+       {
+        "name" : "app",
+        "deco" : "PS15gameapplication15GameApplication"
+       }
+      ],
+      "endline" : 100,
+      "endchar" : 5
+     },
+     {
+      "name" : "CreateCamera",
+      "kind" : "function",
+      "protection" : "public",
+      "comment" : "Camera factory methods\n",
+      "line" : 104,
+      "char" : 23,
+      "storageClass" : [
+       "static"
+      ],
+      "deco" : "FC5scene5SceneC10gameobject10GameObjectZQBa",
+      "parameters" : [
+       {
+        "name" : "scene",
+        "deco" : "C5scene5Scene"
+       },
+       {
+        "name" : "player",
+        "deco" : "C10gameobject10GameObject"
+       }
+      ],
+      "endline" : 112,
+      "endchar" : 5
+     }
+    ]
+   }
+  ]
+ },
+ {
   "name" : "gameapplication",
   "kind" : "module",
   "file" : "source\\gameapplication.d",
@@ -1086,11 +1392,46 @@
     "protection" : "private"
    },
    {
+    "name" : "factory",
+    "kind" : "import",
+    "line" : 32,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "crops.crop",
+    "kind" : "import",
+    "line" : 33,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "crops.croptype",
+    "kind" : "import",
+    "line" : 34,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "enemies.enemy",
+    "kind" : "import",
+    "line" : 35,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "enemies.enemytype",
+    "kind" : "import",
+    "line" : 36,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
     "name" : "FPS",
     "kind" : "variable",
     "protection" : "public",
     "comment" : "FPS to frame cap our game to.\n",
-    "line" : 34,
+    "line" : 39,
     "char" : 7,
     "storageClass" : [
      "const"
@@ -1103,7 +1444,7 @@
     "name" : "MS_PER_FRAME",
     "kind" : "variable",
     "protection" : "public",
-    "line" : 35,
+    "line" : 40,
     "char" : 7,
     "storageClass" : [
      "const"
@@ -1117,7 +1458,7 @@
     "kind" : "variable",
     "protection" : "public",
     "comment" : "Pseudorandom number generator seeded by the GameApplication. Using a PRG allows us some consistency in debugging.\n",
-    "line" : 38,
+    "line" : 43,
     "char" : 8,
     "deco" : "S3std6random__T21MersenneTwisterEngineTkVmi32Vmi624Vmi397Vmi31Vki2567483615Vmi11Vki4294967295Vmi7Vki2636928640Vmi15Vki4022730752Vmi18Vki1812433253ZQFc",
     "originalType" : "Random"
@@ -1126,14 +1467,14 @@
     "name" : "GameApplication",
     "kind" : "struct",
     "protection" : "public",
-    "line" : 40,
+    "line" : 45,
     "char" : 1,
     "members" : [
      {
       "name" : "mWindow",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 41,
+      "line" : 46,
       "char" : 17,
       "deco" : "PS3sdl5video10SDL_Window",
       "init" : "null",
@@ -1143,7 +1484,7 @@
       "name" : "mRenderer",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 42,
+      "line" : 47,
       "char" : 19,
       "deco" : "PS3sdl6render12SDL_Renderer",
       "init" : "null",
@@ -1154,7 +1495,7 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "The title of the game application\n",
-      "line" : 45,
+      "line" : 50,
       "char" : 12,
       "deco" : "Aya",
       "offset" : 16
@@ -1164,7 +1505,7 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "Whether the game is running. If ever set to false, the program will quit on the next frame.\n",
-      "line" : 48,
+      "line" : 53,
       "char" : 10,
       "deco" : "b",
       "init" : "true",
@@ -1175,7 +1516,7 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "A mapping of key names to booleans specifying if a given key is being pressed this frame.\n\nThe active scene being played\n",
-      "line" : 54,
+      "line" : 59,
       "char" : 11,
       "deco" : "C5scene5Scene",
       "originalType" : "Scene",
@@ -1186,7 +1527,7 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "True number of FPS, calculated based on how long the previous frame took to run\n",
-      "line" : 57,
+      "line" : 62,
       "char" : 9,
       "deco" : "i",
       "init" : "0",
@@ -1196,7 +1537,7 @@
       "name" : "mTileMap",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 59,
+      "line" : 64,
       "char" : 13,
       "deco" : "S7tilemap7TileMap",
       "offset" : 56
@@ -1206,7 +1547,7 @@
       "kind" : "constructor",
       "protection" : "public",
       "comment" : "Constructor, taking the game title as a parameter.\n",
-      "line" : 62,
+      "line" : 67,
       "char" : 5,
       "deco" : "FNcAyaZS15gameapplication15GameApplication",
       "originalType" : "ref (string title)",
@@ -1216,7 +1557,7 @@
         "deco" : "Aya"
        }
       ],
-      "endline" : 79,
+      "endline" : 84,
       "endchar" : 5
      },
      {
@@ -1224,30 +1565,30 @@
       "kind" : "destructor",
       "protection" : "public",
       "comment" : "Destructor\n",
-      "line" : 82,
+      "line" : 87,
       "char" : 5,
       "deco" : "FZv",
-      "endline" : 87,
+      "endline" : 92,
       "endchar" : 5
      },
      {
       "name" : "LoadSceneA",
       "kind" : "function",
       "protection" : "public",
-      "line" : 89,
+      "line" : 94,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 141,
+      "endline" : 166,
       "endchar" : 5
      },
      {
       "name" : "LoadSceneB",
       "kind" : "function",
       "protection" : "public",
-      "line" : 143,
+      "line" : 168,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 150,
+      "endline" : 175,
       "endchar" : 5
      },
      {
@@ -1255,10 +1596,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Example of how to create a game object and add components.\nTODO: replace this with a game object factory\n",
-      "line" : 154,
+      "line" : 179,
       "char" : 16,
       "deco" : "FZC10gameobject10GameObject",
-      "endline" : 174,
+      "endline" : 199,
       "endchar" : 5
      },
      {
@@ -1266,7 +1607,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Wrapper function for loading and playing a sound with the given name.\n",
-      "line" : 177,
+      "line" : 202,
       "char" : 10,
       "deco" : "FAyaZv",
       "parameters" : [
@@ -1275,7 +1616,7 @@
         "deco" : "Aya"
        }
       ],
-      "endline" : 180,
+      "endline" : 205,
       "endchar" : 5
      },
      {
@@ -1283,10 +1624,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Called each frame to check which game objects have overlapping collision boxes and to call the corresponding CollideWith method.\n",
-      "line" : 183,
+      "line" : 208,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 204,
+      "endline" : 229,
       "endchar" : 5
      },
      {
@@ -1294,10 +1635,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Collect keyboard input into the keyInputs member variable based on which keys are currently being pressed this frame.\n",
-      "line" : 208,
+      "line" : 233,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 230,
+      "endline" : 255,
       "endchar" : 5
      },
      {
@@ -1305,10 +1646,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Call update methods on all game object components and game object scripts and check for collisions.\n",
-      "line" : 233,
+      "line" : 258,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 267,
+      "endline" : 292,
       "endchar" : 5
      },
      {
@@ -1316,10 +1657,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Render all visual elements of the scene in order, using the painter's algorithm.\n",
-      "line" : 270,
+      "line" : 295,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 302,
+      "endline" : 327,
       "endchar" : 5
      },
      {
@@ -1327,10 +1668,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Advance the game one frame at a time, frame capping to FPS. Each frame is one input-udpate-render iteration.\n",
-      "line" : 305,
+      "line" : 330,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 326,
+      "endline" : 351,
       "endchar" : 5
      },
      {
@@ -1338,10 +1679,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Main application loop\n",
-      "line" : 329,
+      "line" : 354,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 333,
+      "endline" : 358,
       "endchar" : 5
      },
      {
@@ -1353,7 +1694,7 @@
       "name" : "opAssign",
       "kind" : "generated function",
       "protection" : "public",
-      "line" : 40,
+      "line" : 45,
       "char" : 1,
       "deco" : "FNcNjS15gameapplication15GameApplicationZQBk",
       "originalType" : "ref GameApplication(GameApplication p) return",

@@ -29,6 +29,11 @@ import centeredRect;
 import tilemap;
 import scripts.player_script;
 import scripts.camera_script;
+import factory;
+import crops.crop;
+import crops.croptype;
+import enemies.enemy;
+import enemies.enemytype;
 
 /// FPS to frame cap our game to.
 const FPS = 60;
@@ -137,7 +142,27 @@ struct GameApplication {
 
 
         // create game objects
+        
+        // TODO: Finish crop/enemy parsing logic so that we have a full list of crops and enemies, then spawn them randomly (or predetermined) here
+        
+        // === Spawn crops using factory ===
+        // foreach (i; 0 .. 10) {  // spawn 10 crops for testing
+        //     int x = uniform(-10, 10, rand);
+        //     int y = uniform(-10, 10, rand);
+        //     auto crop = Factory.SpawnCrop(mScene, mTileMap, x, y);
+        //     mScene.AddGameObject(crop);
+        // }
 
+        // // === Spawn enemies using factory ===
+        // foreach (i; 0 .. 5) { // spawn 5 enemies for testing
+        //     int x = uniform(-10, 10, rand);
+        //     int y = uniform(-10, 10, rand);
+
+        
+
+        //     auto enemy = Factory.SpawnEnemyAt(mScene, type, x, y);
+        //     mScene.AddGameObject(enemy);
+        // }
     }
 
     void LoadSceneB() {
