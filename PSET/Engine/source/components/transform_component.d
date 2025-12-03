@@ -9,7 +9,7 @@ import bindbc.sdl;
 
 import component;
 import gameobject;
-import gameapplication;
+import engine_config;
 import camera;
 import centeredRect;
 
@@ -77,7 +77,7 @@ class TransformComponent : IComponent {
         mRotation %= 360;
     }
     
-    override void Update(GameApplication* gameApp) { }
+    override void Update() { }
     override void Render() { }
 
     override JSONValue Serialize() {

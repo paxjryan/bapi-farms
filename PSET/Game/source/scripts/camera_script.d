@@ -1,10 +1,10 @@
-module components.scripts.camera_script;
+module scripts.camera_script;
 
 import std.stdio, std.math;
 
 import bindbc.sdl;
 
-import gameapplication, gameobject, inputmanager;
+import gameobject, inputmanager;
 import scene;
 import component;
 import components;
@@ -20,7 +20,7 @@ class CameraFollowScript : ScriptComponent {
         mTarget = target;
     }
 
-    override void Update(GameApplication* app) {
+    override void Update() {
         if (mTarget is null || mCamera is null) return;
 
         auto targetTransform = cast(TransformComponent) mTarget.GetComponent(ComponentType.TRANSFORM);

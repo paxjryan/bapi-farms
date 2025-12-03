@@ -8,7 +8,6 @@ module components.collision_component;
 import std.stdio, std.conv, std.json;
 import bindbc.sdl;
 
-import gameapplication;
 import gameobject;
 import component;
 import components;
@@ -40,16 +39,16 @@ class CollisionComponent : IComponent {
     }
 
     /// Set the handler to be called when this object collides with another game object's hitbox
-    void SetCollideHandler(void delegate(GameObject*, GameApplication*) f) {
+    void SetCollideHandler(void delegate(GameObject*, void*) f) {
         mCollideHandler = f;
     }
 
     /// Call the collide handler function
-    void CollideWith(GameObject* other, GameApplication* gameApp) {
+    void CollideWith(GameObject* other, void* gameApp) {
         if (mCollideHandler !is null) mCollideHandler(other, gameApp);
     }
 
-    override void Update(GameApplication* gameApp) { }
+    override void Update() { }
     override void Render() { }
     
     override JSONValue Serialize() {
@@ -65,6 +64,6 @@ class CollisionComponent : IComponent {
 
     private:
     TransformComponent mTransformRef;
-    void delegate(GameObject* other, GameApplication* gameApp) mCollideHandler;
+    void delegate(GameObject* other, void* gameApp) mCollideHandler;
 
 }

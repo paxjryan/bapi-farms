@@ -4,7 +4,7 @@
  * License:  
  */
 
-module components.scripts.player_script;
+module scripts.player_script;
 
 import std.stdio, std.math;
 
@@ -14,6 +14,7 @@ import gameapplication, gameobject, inputmanager;
 import scene;
 import component;
 import components;
+import engine_config;
 
 interface ICommand {
     void Execute();
@@ -260,7 +261,7 @@ class PlayerScript : ScriptComponent {
         mRotationHelper = new RotationHelper(owner, 2, 8, .6);
     }
 
-    override void Update(GameApplication* app) {
+    override void Update() {
         float inputX = 0;
         float inputY = 0;
         float rotationInput = 0;

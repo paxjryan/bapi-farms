@@ -6,8 +6,9 @@
 module camera;
 
 import bindbc.sdl;
-import gameapplication;
+
 import centeredRect;
+import engine_config;
 
 import std.stdio, std.json;
 

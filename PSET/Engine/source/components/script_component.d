@@ -6,7 +6,6 @@
 module components.script_component;
 
 import component;
-import gameapplication;
 import gameobject;
 
 import bindbc.sdl;
@@ -26,6 +25,6 @@ abstract class ScriptComponent : IComponent {
         return j;
     }
 
-    override void Update(GameApplication* gameApp) { }
+    override void Update() { }
     override void Render() { }
 }

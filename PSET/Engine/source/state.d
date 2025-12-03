@@ -5,7 +5,7 @@
  */
 module state;
 
-import gameapplication, gameobject, component, components;
+import gameobject, component, components;
 import camera;
 import std.stdio;
 import bindbc.sdl;

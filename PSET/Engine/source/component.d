@@ -7,7 +7,6 @@ module component;
 
 import bindbc.sdl;
 
-import gameapplication;
 import gameobject;
 
 import std.json;
@@ -16,7 +15,7 @@ enum ComponentType { ANIMATION, TEXTURE, COLLISION, TRANSFORM, SCRIPT };
 
 /// Component interface extended by each ComponentType.
 abstract class IComponent {
-    void Update(GameApplication* gameApp);
+    void Update();
     void Render();
 
     JSONValue Serialize();

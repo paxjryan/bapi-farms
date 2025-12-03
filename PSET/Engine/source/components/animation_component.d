@@ -3,10 +3,10 @@ module components.animation_component;
 import std.stdio, std.conv, std.json;
 import bindbc.sdl;
 
-import gameapplication;
 import gameobject;
 import component;
 import components;
+import engine_config;
 import camera;
 import resourcemanager;
 import centeredRect;
@@ -110,7 +110,7 @@ class AnimationComponent : IComponent{
 	}
 
 	/// Progress to next frame in sequence
-	override void Update(GameApplication* gameApp) {
+	override void Update() {
 		mFrameInSequence++;
 
 		// wrap to beginning of animation if necessary
