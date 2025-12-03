@@ -94,7 +94,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "comment" : "Initialize camera rectangle. Typically w = SCREEN_WIDTH and h = SCREEN_HEIGHT.\nParams:\n    w_ = The width of the camera rectangle\n    h_ = The height of the camera rectangle\n",
+      "comment" : "Initialize camera rectangle. Typically w = SCREEN_WIDTH and h = SCREEN_HEIGHT.\nParams:\nw_ = The width of the camera rectangle\nh_ = The height of the camera rectangle\n",
       "line" : 25,
       "char" : 5,
       "deco" : "FNciiZS6camera6Camera",
@@ -2550,7 +2550,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "comment" : "Params:\n    owner = The game object associated with this texture\n    renderer = The SDL_Renderer used to render the game application\n    spriteName = The name (a string) of the texture resource to be loaded from the resource manager\n",
+      "comment" : "Params:\nowner = The game object associated with this texture\nrenderer = The SDL_Renderer used to render the game application\nspriteName = The name (a string) of the texture resource to be loaded from the resource manager\n",
       "line" : 27,
       "char" : 2,
       "deco" : "FC10gameobject10GameObjectPS3sdl6render12SDL_RendererAyaZC10components17texture_component16TextureComponent",
@@ -2641,7 +2641,7 @@
       ]
      },
      {
-      "name" : "~this",
+      "name" : "__xdtor",
       "kind" : "alias",
       "protection" : "public"
      }
@@ -3485,7 +3485,7 @@
       "endchar" : 5
      },
      {
-      "name" : "~this",
+      "name" : "__xdtor",
       "kind" : "alias",
       "protection" : "public"
      },
@@ -3581,7 +3581,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "comment" : "Construct a new game object. Note that all game objects have a transform component.\nParams:\n    type = The type (a string) of this game object.\n",
+      "comment" : "Construct a new game object. Note that all game objects have a transform component.\nParams:\ntype = The type (a string) of this game object.\n",
       "line" : 21,
       "char" : 5,
       "deco" : "FAyaZC10gameobject10GameObject",
@@ -4682,21 +4682,21 @@
      "static"
     ],
     "deco" : "FZv",
-    "endline" : 105,
+    "endline" : 94,
     "endchar" : 1
    },
    {
-    "name" : "_sharedStaticDtor_L109_C1",
+    "name" : "_sharedStaticDtor_L98_C1",
     "kind" : "shared static destructor",
     "protection" : "public",
     "comment" : "At the module level, when we terminate, we make sure to\nterminate SDL, which is initialized at the start of the application.\n",
-    "line" : 109,
+    "line" : 98,
     "char" : 1,
     "storageClass" : [
      "static"
     ],
     "deco" : "FZv",
-    "endline" : 113,
+    "endline" : 102,
     "endchar" : 1
    }
   ]
@@ -4831,7 +4831,7 @@
       "offset" : 48
      },
      {
-      "name" : "~this",
+      "name" : "__xdtor",
       "kind" : "alias",
       "protection" : "public"
      },
