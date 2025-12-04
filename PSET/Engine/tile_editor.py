@@ -48,6 +48,7 @@ class TileEditorWindow(QMainWindow):
 def main():
     app = QApplication(sys.argv)
     window = TileEditorWindow()
+    window.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint)
     window.show()
     sys.exit(app.exec())
 
