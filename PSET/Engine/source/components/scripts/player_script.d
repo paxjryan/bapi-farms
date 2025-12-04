@@ -7,6 +7,7 @@
 module components.scripts.player_script;
 
 import std.stdio, std.math;
+import std.process;
 
 import bindbc.sdl;
 
@@ -17,6 +18,36 @@ import components;
 
 interface ICommand {
     void Execute();
+}
+
+class TileEditCommand : ICommand {
+
+    override void Execute() {
+        writeln("TileEditCommand executing");
+        
+        // Use venv Python interpreter to run tile_editor.py
+        // This ensures PyQt6 and other dependencies from the venv are used
+        import std.file : exists;
+        
+        // Try to find the venv Python executable
+        // On macOS/Linux: venv/bin/python
+        // On Windows: venv\Scripts\python.exe
+        string venvPython;
+        
+        version(Windows) {
+            venvPython = "venv\\Scripts\\python.exe";
+        } else {
+            venvPython = "venv/bin/python";
+        }
+        
+        // Check if venv Python exists, fallback to system python3 if not
+        if (exists(venvPython)) {
+            execute([venvPython, "tile_editor.py"]);
+        } else {
+            writeln("Warning: venv Python not found at ", venvPython, ", using system python3");
+            execute(["python3", "tile_editor.py"]);
+        }
+    }
 }
 
 class MoveCommand : ICommand {
@@ -216,6 +247,7 @@ class PlayerInputHandler {
         if (InputManager.IsPressed(SDL_SCANCODE_D)) commands ~= mPlayer.mMoveRight;
         if (InputManager.IsPressed(SDL_SCANCODE_LEFT)) commands ~= mPlayer.mRotateLeft;
         if (InputManager.IsPressed(SDL_SCANCODE_RIGHT)) commands ~= mPlayer.mRotateRight;
+        if (InputManager.IsPressed(SDL_SCANCODE_ESCAPE)) commands ~= mPlayer.mTileEditCommand;
         if (InputManager.IsPressed(SDL_SCANCODE_SPACE) && mPlantTimer <= 0) {
             commands ~= mPlayer.mPlantCommand;
             mPlantTimer = mPlantCooldown;
@@ -229,6 +261,8 @@ class PlayerScript : ScriptComponent {
     ICommand mMoveDown;
     ICommand mMoveLeft;
     ICommand mMoveRight;
+
+    ICommand mTileEditCommand;
 
     ICommand mRotateLeft;
     ICommand mRotateRight;
@@ -246,6 +280,8 @@ class PlayerScript : ScriptComponent {
         mMoveDown = new MoveCommand(owner, 0, -1);
         mMoveLeft = new MoveCommand(owner, -1, 0);
         mMoveRight = new MoveCommand(owner, 1, 0);
+
+        mTileEditCommand = new TileEditCommand();
 
         mRotateLeft = new RotateCommand(owner, -1);
         mRotateRight = new RotateCommand(owner, 1);
@@ -279,6 +315,11 @@ class PlayerScript : ScriptComponent {
             PlantCommand plant = cast(PlantCommand) command;
             if (plant !is null){
                 plant.Execute();
+            }
+
+            TileEditCommand tileEdit = cast(TileEditCommand) command;
+            if (tileEdit !is null){
+                tileEdit.Execute();
             }
         }
         mMovementHelper.Move(inputX, inputY);
