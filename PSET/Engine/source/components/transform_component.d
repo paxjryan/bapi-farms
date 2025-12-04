@@ -47,6 +47,14 @@ class TransformComponent : IComponent {
         this.x = x; 
         this.y = y;
     }
+    
+    void SetXPosition(float x) {
+        this.x = x; 
+    }
+
+    void SetYPosition(float y) {
+        this.y = y;
+    }
 
     /// Sets object center to (xOffset, yOffset) (relative to (w/2, h/2) in local coordinates) 
     void SetCenterOffset(float xOffset, float yOffset) {

@@ -77,7 +77,6 @@ class PlantCommand : ICommand {
 //         mGameApplication.mTileMap.SetTile(1, 3, tile[0], tile[1]);
 // //====================================
 
-
 // Adds a game object to the map
 //====================================
         GameObject plant = new GameObject("plant");
@@ -93,9 +92,7 @@ class PlantCommand : ICommand {
         mGameApplication.mScene.AddGameObject(plant);
 //===================================
     }
-
 }
-
 
 class MovementHelper {
     private GameObject mOwner;
@@ -114,7 +111,7 @@ class MovementHelper {
     }
 
     void Move(float inputX, float inputY) {
-        float magnitude = sqrt(inputX*inputX + inputY*inputY);
+        float magnitude = sqrt(inputX * inputX + inputY * inputY);
         if (magnitude > 0) {
             inputX = inputX / magnitude * mAccel;
             inputY = inputY / magnitude * mAccel;
@@ -123,7 +120,7 @@ class MovementHelper {
         mVelX = (mVelX + inputX) * mDrag;
         mVelY = (mVelY + inputY) * mDrag;
 
-        float speed = sqrt(mVelX*mVelX + mVelY*mVelY);
+        float speed = sqrt(mVelX * mVelX + mVelY * mVelY);
         if (speed > mMaxSpeed) {
             mVelX = (mVelX / speed) * mMaxSpeed;
             mVelY = (mVelY / speed) * mMaxSpeed;
@@ -197,7 +194,7 @@ class RotationHelper {
 class PlayerInputHandler {
     private PlayerScript mPlayer;
 
-    private float mPlantCooldown = 11; 
+    private float mPlantCooldown = 1; 
     private float mPlantTimer = 0;
 
 
@@ -242,7 +239,7 @@ class PlayerScript : ScriptComponent {
     MovementHelper mMovementHelper;
     RotationHelper mRotationHelper;
 
-    this(GameObject owner, GameApplication* gameApplication) {
+    this(GameObject owner) {
         super(owner);
 
         mMoveUp = new MoveCommand(owner, 0, 1);
@@ -253,14 +250,15 @@ class PlayerScript : ScriptComponent {
         mRotateLeft = new RotateCommand(owner, -1);
         mRotateRight = new RotateCommand(owner, 1);
 
-        mPlantCommand = new PlantCommand(owner, 64, gameApplication);
-
         mInputHandler = new PlayerInputHandler(this);
-        mMovementHelper = new MovementHelper(owner, 2, 12, .8);
+        mMovementHelper = new MovementHelper(owner, 2, 8, .9);
         mRotationHelper = new RotationHelper(owner, 2, 8, .6);
     }
 
     override void Update(GameApplication* app) {
+        if (mPlantCommand is null){
+            mPlantCommand = new PlantCommand(mOwner, 64, app);
+        }
         float inputX = 0;
         float inputY = 0;
         float rotationInput = 0;
@@ -286,6 +284,5 @@ class PlayerScript : ScriptComponent {
         mMovementHelper.Move(inputX, inputY);
         mMovementHelper.ClampPosition(WORLD_WIDTH, WORLD_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
         mRotationHelper.Rotate(rotationInput);
-
     }
 }

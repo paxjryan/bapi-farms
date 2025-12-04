@@ -104,52 +104,16 @@ struct GameApplication {
         // load fonts, music and other resources
         TileSet tileSet = TileSet(mRenderer, mScene.mCamera, "./assets/sprites/tiles.bmp", 4, 4, 16, 16, 4);
         mTileMap = TileMap(tileSet);
-        TileEntity plant = new TileEntity("plant", EntityType.PLANT, &this, 3, 3);
-        mScene.AddGameObject(plant);
-        // plant.RemoveTile();
 
-        GameObject player = new GameObject("player");
-        auto scr = new PlayerScript(player, &this);
-        
-        auto transform = cast(TransformComponent)(player.GetComponent(ComponentType.TRANSFORM));
-        transform.SetTransform(0, 0, 64, 64, 0, 0);
-        transform.RotateTo(270);
 
-        player.AddComponent!(ComponentType.SCRIPT)(scr);
-        mScene.AddGameObject(player);
+        GameObject player = CreatePlayer("player", mRenderer, mScene, 0, 0, 64, 64, 270);
 
-        auto tex = new TextureComponent(player, mRenderer, "playerSprite");
-        player.AddComponent!(ComponentType.TEXTURE)(tex);
-        
-        auto anim = new AnimationComponent(player, mRenderer, mScene.mCamera, "playerAnimData");
-        player.AddComponent!(ComponentType.ANIMATION)(anim);
-        
         GameObject cameraObj = new GameObject("camera");
         auto cameraScript = new CameraFollowScript(cameraObj, mScene.mCamera, player);
         cameraObj.AddComponent!(ComponentType.SCRIPT)(cameraScript);
         mScene.AddGameObject(cameraObj);
 
-        // GameObject go = new GameObject("draco");
-        // auto transform = cast(TransformComponent)(go.GetComponent(ComponentType.TRANSFORM));
-        // transform.SetTransform(0, 0, 60, 256, 0, -96);
-
-        // auto col = new CollisionComponent(go, 0, 0, 60, 256);
-        // go.AddComponent!(ComponentType.COLLISION)(col);
-        
-        // auto tex = new TextureComponent(go, mRenderer, "dracoSprite");
-        // go.AddComponent!(ComponentType.TEXTURE)(tex);
-        
-        // auto anim = new AnimationComponent(go, mRenderer, mScene.mCamera, "dracoAnimData");
-        // go.AddComponent!(ComponentType.ANIMATION)(anim);
-
-        // auto scr = new DracoScript(go);
-        // go.AddComponent!(ComponentType.SCRIPT)(scr);
-        
-        // mScene.AddGameObjectToScene(go);
-
-
-        // create game objects
-
+        GameObject obstacle = CreateBlock("obstacle", 288, 288, 64, 64, mRenderer, mScene);
     }
 
     void LoadSceneB() {
@@ -185,6 +149,57 @@ struct GameApplication {
         return go;
     }
 
+    GameObject CreateBlock(string name, int x, int y, int width, int height, SDL_Renderer* mRenderer, Scene mScene){
+        GameObject block = new GameObject(name);
+
+        auto transform = new TransformComponent(block, x, y, width, height);
+        block.AddComponent!(ComponentType.TRANSFORM)(transform);
+
+        auto collision = new CollisionComponent(block, 0, 0, width, height);
+        block.AddComponent!(ComponentType.COLLISION)(collision);
+
+        auto texture = new TextureComponent(block, mRenderer, "playerSprite");
+        block.AddComponent!(ComponentType.TEXTURE)(texture);
+
+        auto animation = new AnimationComponent(block, mRenderer, mScene.mCamera, "playerAnimData");
+        block.AddComponent!(ComponentType.ANIMATION)(animation);
+
+        auto script = new BlockScript(block);
+        block.AddComponent!(ComponentType.SCRIPT)(script);
+
+        collision.SetCollideHandler((other, app) { script.OnCollision(other, app); });
+        
+        mScene.AddGameObject(block);
+
+        return block;
+    }
+
+    GameObject CreatePlayer(string name, SDL_Renderer* mRenderer, Scene mScene, int x = 0, int y = 0, int width = 64, int height = 64, float rotation = 270){
+        GameObject player = new GameObject(name);
+
+        auto script = new PlayerScript(player);
+        player.AddComponent!(ComponentType.SCRIPT)(script);
+
+        auto transform = new TransformComponent(player, x, y, width, height);
+        player.AddComponent!(ComponentType.TRANSFORM)(transform);
+        transform.RotateTo(rotation);
+
+        auto collision = new CollisionComponent(player, 0, 0, width, height);
+        player.AddComponent!(ComponentType.COLLISION)(collision);
+
+        auto texture = new TextureComponent(player, mRenderer, "playerSprite");
+        player.AddComponent!(ComponentType.TEXTURE)(texture);
+
+        auto animation = new AnimationComponent(player, mRenderer, mScene.mCamera, "playerAnimData");
+        player.AddComponent!(ComponentType.ANIMATION)(animation);
+
+        mScene.AddGameObject(player);
+
+        return player;
+    }
+
+
+
     /// Wrapper function for loading and playing a sound with the given name.
     void PlaySound(string soundName) {
         Sound* snd = ResourceManager.LoadSoundResource(soundName~"Sound");
@@ -208,9 +223,9 @@ struct GameApplication {
                 SDL_FRect box1 = collidingComp.GetHitbox();
                 SDL_FRect box2 = collidedComp.GetHitbox();
 
-                // if (SDL_HasRectIntersectionFloat(&box1, &box2)) {
-                //     collidingComp.CollideWith(&collidedObj, this);
-                // }
+                if (SDL_HasRectIntersectionFloat(&box1, &box2)) {
+                    collidedComp.CollideWith(&collidingObj, &this);
+                }
             }
         }
     }
