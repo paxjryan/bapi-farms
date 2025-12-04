@@ -24,7 +24,8 @@ abstract class ScriptComponent : IComponent {
         j["type"] = "script";
         return j;
     }
-
+    // Update method called every frame with deltaTime in seconds
+    abstract void Update(float deltaTime);
     override void Update() { }
     override void Render() { }
 }

@@ -21,7 +21,7 @@ class ExampleScript : ScriptComponent {
         mState = new StateIdle(owner, this);
     }
     
-    override void Update() {
+    override void Update(float deltaTime) {
         // Example implementation
         // TransformComponent transform = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
 

@@ -15,8 +15,8 @@ enum ComponentType { ANIMATION, TEXTURE, COLLISION, TRANSFORM, SCRIPT };
 
 /// Component interface extended by each ComponentType.
 abstract class IComponent {
-    void Update();
-    void Render();
+    abstract void Update();
+    abstract void Render();
 
     JSONValue Serialize();
 
