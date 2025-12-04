@@ -38,7 +38,7 @@ class CropType {
                 string jsonText = cast(string) readText(jsonPath);
                 JSONValue parsed = parseJSON(jsonText);
 
-                foreach(cropVal; parsed.array) {
+                foreach(cropVal; parsed["crops"].array) {
                     crops ~= new CropType(
                         cropVal["name"].str,
                         cast(int) cropVal["growthTime"].integer,

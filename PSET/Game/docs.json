@@ -2,7 +2,7 @@
  {
   "name" : "camera",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\camera.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\camera.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -251,7 +251,7 @@
  {
   "name" : "centeredRect",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\centeredRect.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\centeredRect.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -370,7 +370,7 @@
  {
   "name" : "component",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\component.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\component.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -457,7 +457,10 @@
       "kind" : "function",
       "protection" : "public",
       "line" : 18,
-      "char" : 10,
+      "char" : 19,
+      "storageClass" : [
+       "abstract"
+      ],
       "deco" : "FZv"
      },
      {
@@ -465,7 +468,10 @@
       "kind" : "function",
       "protection" : "public",
       "line" : 19,
-      "char" : 10,
+      "char" : 19,
+      "storageClass" : [
+       "abstract"
+      ],
       "deco" : "FZv"
      },
      {
@@ -493,7 +499,7 @@
  {
   "name" : "components.animation_component",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\components\\animation_component.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\components\\animation_component.d",
   "members" : [
    {
     "name" : "std.stdio",
@@ -859,7 +865,7 @@
  {
   "name" : "components.collision_component",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\components\\collision_component.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\components\\collision_component.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -1139,7 +1145,7 @@
  {
   "name" : "components",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\components\\package.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\components\\package.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -1183,7 +1189,7 @@
  {
   "name" : "components.script_component",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\components\\script_component.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\components\\script_component.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -1270,17 +1276,18 @@
       "line" : 28,
       "char" : 19,
       "storageClass" : [
-       "override"
+       "abstract"
       ],
-      "deco" : "FZv",
-      "endline" : 28,
-      "endchar" : 30,
-      "overrides" : [
-       "component.IComponent.Update"
+      "deco" : "FfZv",
+      "parameters" : [
+       {
+        "name" : "deltaTime",
+        "deco" : "f"
+       }
       ]
      },
      {
-      "name" : "Render",
+      "name" : "Update",
       "kind" : "function",
       "protection" : "public",
       "line" : 29,
@@ -1290,6 +1297,22 @@
       ],
       "deco" : "FZv",
       "endline" : 29,
+      "endchar" : 30,
+      "overrides" : [
+       "component.IComponent.Update"
+      ]
+     },
+     {
+      "name" : "Render",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 30,
+      "char" : 19,
+      "storageClass" : [
+       "override"
+      ],
+      "deco" : "FZv",
+      "endline" : 30,
       "endchar" : 30,
       "overrides" : [
        "component.IComponent.Render"
@@ -1302,7 +1325,7 @@
  {
   "name" : "components.scripts.example_script",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\components\\scripts\\example_script.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\components\\scripts\\example_script.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -1395,7 +1418,13 @@
       "storageClass" : [
        "override"
       ],
-      "deco" : "FZv",
+      "deco" : "FfZv",
+      "parameters" : [
+       {
+        "name" : "deltaTime",
+        "deco" : "f"
+       }
+      ],
       "endline" : 39,
       "endchar" : 5,
       "overrides" : [
@@ -1455,7 +1484,7 @@
  {
   "name" : "components.texture_component",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\components\\texture_component.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\components\\texture_component.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -1619,7 +1648,7 @@
  {
   "name" : "components.transform_component",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\components\\transform_component.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\components\\transform_component.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -1665,9 +1694,16 @@
     "protection" : "private"
    },
    {
+    "name" : "std.math",
+    "kind" : "import",
+    "line" : 15,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
     "name" : "std.json",
     "kind" : "import",
-    "line" : 16,
+    "line" : 17,
     "char" : 8,
     "protection" : "private"
    },
@@ -1676,7 +1712,7 @@
     "kind" : "class",
     "protection" : "public",
     "comment" : "Represents the size and position of a game object in world space.\n",
-    "line" : 20,
+    "line" : 21,
     "char" : 1,
     "base" : "component.IComponent",
     "members" : [
@@ -1685,7 +1721,7 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "A CenteredRect representing the dimensions, position and center offset of the object.\n",
-      "line" : 22,
+      "line" : 23,
       "char" : 18,
       "deco" : "S12centeredRect12CenteredRect",
       "offset" : 24
@@ -1695,7 +1731,7 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "The rotation of the game object in degrees (0 <= mRotation < 360)\n",
-      "line" : 25,
+      "line" : 26,
       "char" : 11,
       "deco" : "f",
       "init" : "0.0F",
@@ -1705,7 +1741,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 27,
+      "line" : 28,
       "char" : 2,
       "deco" : "FC10gameobject10GameObjectiiiiiiZC10components19transform_component18TransformComponent",
       "originalType" : "(GameObject owner, int _x = 0, int _y = 0, int _w = 0, int _h = 0, int centerXOffset = 0, int centerYOffset = 0)",
@@ -1745,7 +1781,7 @@
         "default" : "0"
        }
       ],
-      "endline" : 30,
+      "endline" : 31,
       "endchar" : 2
      },
      {
@@ -1753,7 +1789,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Sets the dimensions, position and center offset of the object.\n",
-      "line" : 33,
+      "line" : 34,
       "char" : 10,
       "deco" : "FffffffZv",
       "originalType" : "void(float x, float y, float w, float h, float centerXOffset = 0, float centerYOffset = 0)",
@@ -1785,7 +1821,7 @@
         "default" : "0.0F"
        }
       ],
-      "endline" : 37,
+      "endline" : 38,
       "endchar" : 5
      },
      {
@@ -1793,7 +1829,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Sets the width and height of the object.\n",
-      "line" : 40,
+      "line" : 41,
       "char" : 10,
       "deco" : "FffZv",
       "parameters" : [
@@ -1806,7 +1842,7 @@
         "deco" : "f"
        }
       ],
-      "endline" : 43,
+      "endline" : 44,
       "endchar" : 5
      },
      {
@@ -1814,7 +1850,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Sets object position to (x, y) in world space.\n",
-      "line" : 46,
+      "line" : 47,
       "char" : 10,
       "deco" : "FffZv",
       "parameters" : [
@@ -1827,7 +1863,7 @@
         "deco" : "f"
        }
       ],
-      "endline" : 49,
+      "endline" : 50,
       "endchar" : 5
      },
      {
@@ -1835,7 +1871,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Sets object center to (xOffset, yOffset) (relative to (w/2, h/2) in local coordinates)\n",
-      "line" : 52,
+      "line" : 53,
       "char" : 10,
       "deco" : "FffZv",
       "parameters" : [
@@ -1848,7 +1884,7 @@
         "deco" : "f"
        }
       ],
-      "endline" : 55,
+      "endline" : 56,
       "endchar" : 5
      },
      {
@@ -1856,7 +1892,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Sets object position to (x+deltaX, y+deltaY)\n",
-      "line" : 58,
+      "line" : 59,
       "char" : 10,
       "deco" : "FffZv",
       "parameters" : [
@@ -1869,7 +1905,7 @@
         "deco" : "f"
        }
       ],
-      "endline" : 66,
+      "endline" : 67,
       "endchar" : 5
      },
      {
@@ -1877,7 +1913,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Sets object rotation to current rotation + angle.\n",
-      "line" : 69,
+      "line" : 70,
       "char" : 10,
       "deco" : "FfZv",
       "parameters" : [
@@ -1886,7 +1922,7 @@
         "deco" : "f"
        }
       ],
-      "endline" : 72,
+      "endline" : 73,
       "endchar" : 5
      },
      {
@@ -1894,7 +1930,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Sets object rotation to angle.\n",
-      "line" : 75,
+      "line" : 76,
       "char" : 10,
       "deco" : "FfZv",
       "parameters" : [
@@ -1903,20 +1939,61 @@
         "deco" : "f"
        }
       ],
-      "endline" : 78,
+      "endline" : 79,
+      "endchar" : 5
+     },
+     {
+      "name" : "GetX",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 81,
+      "char" : 11,
+      "deco" : "FZf",
+      "endline" : 81,
+      "endchar" : 30
+     },
+     {
+      "name" : "GetY",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 82,
+      "char" : 11,
+      "deco" : "FZf",
+      "endline" : 82,
+      "endchar" : 30
+     },
+     {
+      "name" : "DistanceTo",
+      "kind" : "function",
+      "protection" : "public",
+      "comment" : "Optional convenience function\n",
+      "line" : 85,
+      "char" : 11,
+      "deco" : "FffZf",
+      "parameters" : [
+       {
+        "name" : "otherX",
+        "deco" : "f"
+       },
+       {
+        "name" : "otherY",
+        "deco" : "f"
+       }
+      ],
+      "endline" : 89,
       "endchar" : 5
      },
      {
       "name" : "Update",
       "kind" : "function",
       "protection" : "public",
-      "line" : 80,
+      "line" : 91,
       "char" : 19,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZv",
-      "endline" : 80,
+      "endline" : 91,
       "endchar" : 30,
       "overrides" : [
        "component.IComponent.Update"
@@ -1926,13 +2003,13 @@
       "name" : "Render",
       "kind" : "function",
       "protection" : "public",
-      "line" : 81,
+      "line" : 92,
       "char" : 19,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZv",
-      "endline" : 81,
+      "endline" : 92,
       "endchar" : 30,
       "overrides" : [
        "component.IComponent.Render"
@@ -1942,13 +2019,13 @@
       "name" : "Serialize",
       "kind" : "function",
       "protection" : "public",
-      "line" : 83,
+      "line" : 94,
       "char" : 24,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZS3std4json9JSONValue",
-      "endline" : 87,
+      "endline" : 98,
       "endchar" : 5,
       "overrides" : [
        "component.IComponent.Serialize"
@@ -1961,7 +2038,7 @@
  {
   "name" : "engine_config",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\engine_config.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\engine_config.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -2057,7 +2134,7 @@
  {
   "name" : "gameobject",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\gameobject.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\gameobject.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -2322,7 +2399,7 @@
  {
   "name" : "gamestate",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\gamestate.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\gamestate.d",
   "members" : [
    {
     "name" : "gameobject",
@@ -2372,7 +2449,7 @@
  {
   "name" : "inputmanager",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\inputmanager.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\inputmanager.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -2457,7 +2534,7 @@
  {
   "name" : "resourcemanager",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\resourcemanager.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\resourcemanager.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -2659,7 +2736,7 @@
  {
   "name" : "scene",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\scene.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\scene.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -2834,7 +2911,7 @@
  {
   "name" : "scenetree",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\scenetree.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\scenetree.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -3164,7 +3241,7 @@
  {
   "name" : "sdl_abstraction",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\sdl_abstraction.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\sdl_abstraction.d",
   "comment" : "@file: sdl_abstraction.d\n",
   "members" : [
    {
@@ -3236,7 +3313,7 @@
  {
   "name" : "sound",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\sound.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\sound.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -3389,7 +3466,7 @@
  {
   "name" : "state",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\state.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\state.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -3603,7 +3680,7 @@
  {
   "name" : "tileentity",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\tileentity.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\tileentity.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -3793,7 +3870,7 @@
  {
   "name" : "tilemap",
   "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\tilemap.d",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSEt\\Engine\\source\\tilemap.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {

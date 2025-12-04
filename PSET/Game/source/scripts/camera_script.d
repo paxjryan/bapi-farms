@@ -20,7 +20,7 @@ class CameraFollowScript : ScriptComponent {
         mTarget = target;
     }
 
-    override void Update() {
+    override void Update(float deltaTime) {
         if (mTarget is null || mCamera is null) return;
 
         auto targetTransform = cast(TransformComponent) mTarget.GetComponent(ComponentType.TRANSFORM);

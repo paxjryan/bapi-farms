@@ -516,8 +516,18 @@
         <section id="module_content"><section class="section ddoc_sections">
   <div class="ddoc_summary">
   <p class="para">
-    @file: enemies/enemy.d
-@brief Represents a type of enemy in the game, loaded from JSON.
+    @file: enemies/<code class="code">enemytype</code>.d
+@brief Represents a static enemy type (data loaded from JSON)
+
+  </p>
+</div>
+<div class="ddoc_description">
+  <h4>Discussion</h4>
+  <p class="para">
+    Each <code class="code">EnemyType</code> describes the properties of a specific type of enemy,
+including its mobility, health, damage, size, and sprite. The JSON
+file should include fields like name, type (bothersome, hostile, friendly),
+health, speed, plant_damage, player_damage (if applicable), height, width, and spritePath.
   </p>
 </div>
 
@@ -526,38 +536,6 @@
   <div class="ddoc_module_members">
     <ul class="ddoc_members">
   <li class="ddoc_member">
-  <div class="ddoc_member_header">
-  <div class="ddoc_header_anchor">
-  <a href="#EnemyID" id="EnemyID"><code class="code">EnemyID</code></a>
-</div>
-</div><div class="ddoc_decl">
-  <section class="section">
-    <div class="declaration">
-      <h4>Declaration</h4>
-      <div class="dlang">
-        <p class="para">
-          <code class="code">
-            <span class="ddoc_anchor" id="EnemyID"></span>enum <code class="code">EnemyID</code>: int;
-
-          </code>
-        </p>
-      </div>
-    </div>
-  </section>
-</div>
-<div class="ddoc_decl">
-  <section class="section ddoc_sections">
-  <div class="ddoc_summary">
-  <p class="para">
-    Enum for enemy identifiers
-  </p>
-</div>
-
-</section>
-
-</div>
-
-</li><li class="ddoc_member">
   <div class="ddoc_member_header">
   <div class="ddoc_header_anchor">
   <a href="#EnemyType" id="EnemyType"><code class="code">EnemyType</code></a>
@@ -581,68 +559,13 @@
   <section class="section ddoc_sections">
   <div class="ddoc_summary">
   <p class="para">
-    Represents a type of enemy (data-driven, loaded from JSON)
+    Represents a static enemy type
   </p>
 </div>
 
 </section>
 <ul class="ddoc_members">
   <li class="ddoc_member">
-  <div class="ddoc_member_header">
-  <div class="ddoc_header_anchor">
-  <a href="#EnemyType.this" id="EnemyType.this"><code class="code">this</code></a>
-</div>
-</div><div class="ddoc_decl">
-  <section class="section">
-    <div class="declaration">
-      <h4>Declaration</h4>
-      <div class="dlang">
-        <p class="para">
-          <code class="code">
-            <span class="ddoc_anchor" id="EnemyType.this"></span>this(EnemyID <code class="code">id</code>);
-
-          </code>
-        </p>
-      </div>
-    </div>
-  </section>
-</div>
-<div class="ddoc_decl">
-  <section class="section ddoc_sections">
-  <div class="ddoc_summary">
-  <p class="para">
-    Constructor
-
-  </p>
-</div>
-<div class="ddoc_params">
-  <h4>Parameters</h4>
-  <table cellspacing="0" cellpadding="5" border="0" class="graybox">
-    <tbody>
-      <tr class="ddoc_param_row">
-  <td scope="ddoc_param_id">
-  <code class="code">
-    <em class="term">EnemyID <code class="code">id</code></em>
-  </code>
-</td>
-<td>
-  <div class="ddoc_param_desc">
-    <p class="para">
-      identifier of the enemy (enum)
-    </p>
-  </div>
-</td>
-</tr>
-
-    </tbody>
-  </table>
-</div>
-
-</section>
-
-</div>
-
-</li><li class="ddoc_member">
   <div class="ddoc_member_header">
   <div class="ddoc_header_anchor">
   <a href="#EnemyType.GetName" id="EnemyType.GetName"><code class="code">GetName</code></a>
@@ -666,135 +589,7 @@
   <section class="section ddoc_sections">
   <div class="ddoc_summary">
   <p class="para">
-    Get the name of the enemy
-  </p>
-</div>
-
-</section>
-
-</div>
-
-</li><li class="ddoc_member">
-  <div class="ddoc_member_header">
-  <div class="ddoc_header_anchor">
-  <a href="#EnemyType.GetHealth" id="EnemyType.GetHealth"><code class="code">GetHealth</code></a>
-</div>
-</div><div class="ddoc_decl">
-  <section class="section">
-    <div class="declaration">
-      <h4>Declaration</h4>
-      <div class="dlang">
-        <p class="para">
-          <code class="code">
-            <span class="ddoc_anchor" id="EnemyType.GetHealth"></span>int <code class="code">GetHealth</code>();
-
-          </code>
-        </p>
-      </div>
-    </div>
-  </section>
-</div>
-<div class="ddoc_decl">
-  <section class="section ddoc_sections">
-  <div class="ddoc_summary">
-  <p class="para">
-    Get the health of the enemy
-  </p>
-</div>
-
-</section>
-
-</div>
-
-</li><li class="ddoc_member">
-  <div class="ddoc_member_header">
-  <div class="ddoc_header_anchor">
-  <a href="#EnemyType.GetDamage" id="EnemyType.GetDamage"><code class="code">GetDamage</code></a>
-</div>
-</div><div class="ddoc_decl">
-  <section class="section">
-    <div class="declaration">
-      <h4>Declaration</h4>
-      <div class="dlang">
-        <p class="para">
-          <code class="code">
-            <span class="ddoc_anchor" id="EnemyType.GetDamage"></span>int <code class="code">GetDamage</code>();
-
-          </code>
-        </p>
-      </div>
-    </div>
-  </section>
-</div>
-<div class="ddoc_decl">
-  <section class="section ddoc_sections">
-  <div class="ddoc_summary">
-  <p class="para">
-    Get the damage of the enemy
-  </p>
-</div>
-
-</section>
-
-</div>
-
-</li><li class="ddoc_member">
-  <div class="ddoc_member_header">
-  <div class="ddoc_header_anchor">
-  <a href="#EnemyType.GetSpeed" id="EnemyType.GetSpeed"><code class="code">GetSpeed</code></a>
-</div>
-</div><div class="ddoc_decl">
-  <section class="section">
-    <div class="declaration">
-      <h4>Declaration</h4>
-      <div class="dlang">
-        <p class="para">
-          <code class="code">
-            <span class="ddoc_anchor" id="EnemyType.GetSpeed"></span>float <code class="code">GetSpeed</code>();
-
-          </code>
-        </p>
-      </div>
-    </div>
-  </section>
-</div>
-<div class="ddoc_decl">
-  <section class="section ddoc_sections">
-  <div class="ddoc_summary">
-  <p class="para">
-    Get the speed of the enemy
-  </p>
-</div>
-
-</section>
-
-</div>
-
-</li><li class="ddoc_member">
-  <div class="ddoc_member_header">
-  <div class="ddoc_header_anchor">
-  <a href="#EnemyType.GetSpritePath" id="EnemyType.GetSpritePath"><code class="code">GetSpritePath</code></a>
-</div>
-</div><div class="ddoc_decl">
-  <section class="section">
-    <div class="declaration">
-      <h4>Declaration</h4>
-      <div class="dlang">
-        <p class="para">
-          <code class="code">
-            <span class="ddoc_anchor" id="EnemyType.GetSpritePath"></span>string <code class="code">GetSpritePath</code>();
-
-          </code>
-        </p>
-      </div>
-    </div>
-  </section>
-</div>
-<div class="ddoc_decl">
-  <section class="section ddoc_sections">
-  <div class="ddoc_summary">
-  <p class="para">
-    Get the path to the enemy sprite
+    @name Getters
   </p>
 </div>
 
@@ -826,7 +621,39 @@
   <section class="section ddoc_sections">
   <div class="ddoc_summary">
   <p class="para">
-    Print debug info
+    Prints debug information about this enemy type
+  </p>
+</div>
+
+</section>
+
+</div>
+
+</li><li class="ddoc_member">
+  <div class="ddoc_member_header">
+  <div class="ddoc_header_anchor">
+  <a href="#EnemyType.UseDefaultSprite" id="EnemyType.UseDefaultSprite"><code class="code">UseDefaultSprite</code></a>
+</div>
+</div><div class="ddoc_decl">
+  <section class="section">
+    <div class="declaration">
+      <h4>Declaration</h4>
+      <div class="dlang">
+        <p class="para">
+          <code class="code">
+            <span class="ddoc_anchor" id="EnemyType.UseDefaultSprite"></span>bool <code class="code">UseDefaultSprite</code>();
+
+          </code>
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="ddoc_decl">
+  <section class="section ddoc_sections">
+  <div class="ddoc_summary">
+  <p class="para">
+    Returns <code class="code">true</code> if the enemy should be rendered as a default SDL box
   </p>
 </div>
 

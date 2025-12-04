@@ -29,11 +29,13 @@ import centeredRect;
 import tilemap;
 import scripts.player_script;
 import scripts.camera_script;
+import scripts.enemy_script;
 import factory;
 import crops.crop;
 import crops.croptype;
 import enemies.enemy;
 import enemies.enemytype;
+import components.scripts.example_script;
 
 /// FPS to frame cap our game to.
 const FPS = 60;
@@ -60,6 +62,9 @@ struct GameApplication {
 
     /// True number of FPS, calculated based on how long the previous frame took to run
     int mFps = 0;
+
+    /// Global deltaTime value for frame-independent movement (approx)
+    float mDeltaTime = 0.0;
 
     TileMap mTileMap;
 
@@ -143,26 +148,35 @@ struct GameApplication {
 
         // create game objects
         
-        // TODO: Finish crop/enemy parsing logic so that we have a full list of crops and enemies, then spawn them randomly (or predetermined) here
-        
-        // === Spawn crops using factory ===
-        // foreach (i; 0 .. 10) {  // spawn 10 crops for testing
-        //     int x = uniform(-10, 10, rand);
-        //     int y = uniform(-10, 10, rand);
-        //     auto crop = Factory.SpawnCrop(mScene, mTileMap, x, y);
-        //     mScene.AddGameObject(crop);
-        // }
+        // --- Load CropType data ---
+        CropType[] cropTypes = CropType.LoadCropsFromJSON("./assets/crop_data.json");
 
-        // // === Spawn enemies using factory ===
-        // foreach (i; 0 .. 5) { // spawn 5 enemies for testing
-        //     int x = uniform(-10, 10, rand);
-        //     int y = uniform(-10, 10, rand);
+        // --- Load EnemyType data ---
+        EnemyType[] enemyTypes = EnemyType.LoadEnemiesFromJSON("./assets/enemy_data.json");
 
-        
+        // Spawn 10 random crops
+        foreach(i; 0 .. 10) {
+            int row = uniform(0, mTileMap.mMapHeight, rand);
+            int col = uniform(0, mTileMap.mMapWidth, rand);
 
-        //     auto enemy = Factory.SpawnEnemyAt(mScene, type, x, y);
-        //     mScene.AddGameObject(enemy);
-        // }
+            auto cropType = cropTypes[uniform(0, cropTypes.length, rand)];
+            auto crop = new Crop(cropType, row, col);
+            mScene.AddGameObject(crop);
+        }
+
+        // Spawn 5 random enemies
+        foreach(i; 0 .. 5) {
+            int x = uniform(0, SCREEN_WIDTH, rand);
+            int y = uniform(0, SCREEN_HEIGHT, rand);
+
+            auto enemyType = enemyTypes[uniform(0, enemyTypes.length, rand)];
+            auto enemy = new Enemy(enemyType, x, y); // uses Enemy constructor
+            mScene.AddGameObject(enemy);
+
+            // Optionally, attach an EnemyScript to move the enemy
+            auto scr_enemy = new EnemyScript(enemy, enemy.GetType().GetMobType(), this);  
+            enemy.AddComponent!(ComponentType.SCRIPT)(scr_enemy);
+        }
     }
 
     void LoadSceneB() {
@@ -275,7 +289,7 @@ struct GameApplication {
             if (go !is null) {   
                 auto scripts = go.GetScripts();
                 foreach(ref scr; scripts) {
-                    scr.Update();
+                    scr.Update(mDeltaTime);
                 }
             }
         }
@@ -340,6 +354,9 @@ struct GameApplication {
 
         int endRenderMs = cast(int)SDL_GetTicks();
         int msElapsed = endRenderMs - startFrameMs;
+
+        // Update deltaTime
+        mDeltaTime = cast(float)(msElapsed) / 1000.0f;
 
         int msToSleep = (MS_PER_FRAME - msElapsed);
         msToSleep = msToSleep < 0 ? 0 : msToSleep; // should never be negative

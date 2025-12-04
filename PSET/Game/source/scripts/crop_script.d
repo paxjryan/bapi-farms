@@ -14,7 +14,7 @@ class CropScript : ScriptComponent {
         mCrop = crop;
     }
 
-    override void Update() {
+    override void Update(float deltaTime) {
         // Simple growth update
         mCrop.UpdateGrowth();
 

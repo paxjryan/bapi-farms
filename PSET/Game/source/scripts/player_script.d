@@ -114,7 +114,7 @@ class MovementHelper {
         mDrag = drag;
     }
 
-    void Move(float inputX, float inputY) {
+    void Move(float inputX, float inputY, float deltaTime) {
         float magnitude = sqrt(inputX*inputX + inputY*inputY);
         if (magnitude > 0) {
             inputX = inputX / magnitude * mAccel;
@@ -131,7 +131,10 @@ class MovementHelper {
         }
 
         TransformComponent transform = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
-        transform.SetPosition(transform.mRectangle.x + mVelX, transform.mRectangle.y + mVelY);
+        transform.SetPosition(
+            transform.mRectangle.x + mVelX * deltaTime * 60,
+            transform.mRectangle.y + mVelY * deltaTime * 60
+        );
     }
 
     void ClampPosition(float worldWidth, float worldHeight, float screenWidth, float screenHeight) {
@@ -176,7 +179,7 @@ class RotationHelper {
         mDragRotation = drag;
     }
 
-    void Rotate(float input) {
+    void Rotate(float input, float deltaTime) {
         mVelRotation += input * mAccelRotation;
 
         mVelRotation *= mDragRotation;
@@ -190,7 +193,7 @@ class RotationHelper {
 
         TransformComponent transform = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
         if (transform !is null){
-            transform.RotateBy(mVelRotation);
+            transform.RotateBy(mVelRotation * deltaTime * 60);
         }
     }
 }
@@ -243,6 +246,8 @@ class PlayerScript : ScriptComponent {
     MovementHelper mMovementHelper;
     RotationHelper mRotationHelper;
 
+    private int mHealth = 10;
+
     this(GameObject owner, GameApplication* gameApplication) {
         super(owner);
 
@@ -261,7 +266,7 @@ class PlayerScript : ScriptComponent {
         mRotationHelper = new RotationHelper(owner, 2, 8, .6);
     }
 
-    override void Update() {
+    override void Update(float deltaTime) {
         float inputX = 0;
         float inputY = 0;
         float rotationInput = 0;
@@ -284,9 +289,27 @@ class PlayerScript : ScriptComponent {
                 plant.Execute();
             }
         }
-        mMovementHelper.Move(inputX, inputY);
+        mMovementHelper.Move(inputX, inputY, deltaTime);
         mMovementHelper.ClampPosition(WORLD_WIDTH, WORLD_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
-        mRotationHelper.Rotate(rotationInput);
+        mRotationHelper.Rotate(rotationInput, deltaTime);
 
     }
+
+    /// Reduces player health
+    void TakeDamage(int dmg) {
+        mHealth -= dmg;
+        if (mHealth <= 0) {
+            mHealth = 0;
+            OnDeath();
+        }
+    }
+
+    /// Called when player dies
+    private void OnDeath() {
+        writeln("Player died!");
+        // TODO: respawn, end game, or trigger UI
+    }
+
+    /// Get current health
+    int GetHealth() { return mHealth; }
 }
