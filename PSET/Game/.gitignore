@@ -4,3 +4,4 @@ docs/*
 __dummy.html
 prog_sdl
 docs.json
+*.html

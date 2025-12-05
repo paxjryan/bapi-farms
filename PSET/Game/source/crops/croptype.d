@@ -41,8 +41,8 @@ class CropType {
                 foreach(cropVal; parsed["crops"].array) {
                     crops ~= new CropType(
                         cropVal["name"].str,
-                        cast(int) cropVal["growthTime"].integer,
-                        cast(int) cropVal["yieldAmount"].integer,
+                        cast(int) (cropVal["growthTime"].integer),
+                        cast(int) (cropVal["yieldAmount"].integer),
                         cropVal["spritePath"].str
                     );
                 }

@@ -13,6 +13,7 @@ import std.random;
 import components.transform_component;
 import component;
 import scripts.player_script;
+import std.stdio; // DEBUG
 
 enum float VISION_RADIUS = 10.0;
 
@@ -26,7 +27,7 @@ class EnemyScript : ScriptComponent {
     private GameObject target = null;
 
     this(Enemy enemy, MobType type, GameApplication application) {
-        super(enemy);
+        super(cast(GameObject)enemy);
         mEnemy = enemy;
         mMobType = type;
         app = application;
@@ -105,8 +106,8 @@ class EnemyScript : ScriptComponent {
     }
 
     private void MoveTowardsTarget(GameObject tgt, float deltaTime) {
-        float dx = (cast(TransformComponent)tgt.GetComponent(ComponentType.TRANSFORM)).GetX() - (cast(TransformComponent)mEnemy.GetComponent(ComponentType.TRANSFORM)).GetX();
-        float dy = (cast(TransformComponent)tgt.GetComponent(ComponentType.TRANSFORM)).GetY() - (cast(TransformComponent)mEnemy.GetComponent(ComponentType.TRANSFORM)).GetY();
+        float dx = (cast(TransformComponent)(tgt.GetComponent(ComponentType.TRANSFORM))).GetX() - (cast(TransformComponent)(mEnemy.GetComponent(ComponentType.TRANSFORM))).GetX();
+        float dy = (cast(TransformComponent)(tgt.GetComponent(ComponentType.TRANSFORM))).GetY() - (cast(TransformComponent)(mEnemy.GetComponent(ComponentType.TRANSFORM))).GetY();
         float length = sqrt(dx*dx + dy*dy);
         if(length > 0) {
             dx /= length;

@@ -11,27 +11,23 @@ import enemies.enemytype;
 import components.texture_component;
 import component;
 import std.math;
+import components.transform_component;
 
 /// Represents an enemy instance in the game world
 class Enemy : GameObject {
     private EnemyType mType;   ///< The static enemy type
     private int mHealth;       ///< Current health of this enemy instance
-    private int mX, mY;        ///< World position (tile coordinates or pixels)
 
     alias GetType = GameObject.GetType;
 
     this(EnemyType type, int x, int y) {
         super("enemy"); // all Enemy instances are GameObjects of type "enemy"
         mType = type;
-        mX = x;
-        mY = y;
+        // Set transform component
+        (cast(TransformComponent)(this.GetComponent(ComponentType.TRANSFORM))).SetTransform(cast(float)x, cast(float)y, type.GetWidth(), type.GetHeight());
 
         // Initialize health from the type
         mHealth = type.GetHealth();
-
-        // Optionally, add a script component to handle AI/movement
-        // auto enemyScript = new EnemyScript(this);
-        // AddComponent!(ComponentType.SCRIPT)(enemyScript);
     }
 
     /// @return The EnemyType of this instance
@@ -46,28 +42,27 @@ class Enemy : GameObject {
         }
     }
 
+    int GetHealth() { return mHealth; }
+
     void SetPosition(int x, int y) {
-        mX = x;
-        mY = y;
+        (cast(TransformComponent)(this.GetComponent(ComponentType.TRANSFORM))).SetPosition(cast(float)x, cast(float)y);
     }
 
     float DistanceTo(float x, float y) {
-        float dx = cast(float)(mX) - x;
-        float dy = cast(float)(mY) - y;
-        return sqrt(dx*dx + dy*dy);
+        return (cast(TransformComponent)(this.GetComponent(ComponentType.TRANSFORM))).DistanceTo(x, y);
     }
 
     /// Called when enemy dies
     void Die() {
-        writeln("Enemy ", mType.GetName(), " died at (", mX, ", ", mY, ")");
+        writeln("Enemy ", mType.GetName(), " died at (", GetX(), ", ", GetY(), ")");
         // Optionally, mark object for removal from scene
     }
 
     /// @return X position
-    int GetX() { return mX; }
+    int GetX() { return cast(int) (cast(TransformComponent)(this.GetComponent(ComponentType.TRANSFORM))).GetX(); }
 
     /// @return Y position
-    int GetY() { return mY; }
+    int GetY() { return cast(int) (cast(TransformComponent)(this.GetComponent(ComponentType.TRANSFORM))).GetY(); }
 
     /// @return Height of this enemy (from type)
     float GetHeight() { return mType.GetHeight(); }
@@ -77,7 +72,7 @@ class Enemy : GameObject {
 
     /// Prints debug information
     void DebugPrint() {
-        writeln("Enemy Instance at (", mX, ", ", mY, "), type: ", mType.GetName(),
+        writeln("Enemy Instance at (", GetX(), ", ", GetY(), "), type: ", mType.GetName(),
                 ", health: ", mHealth, "/", mType.GetHealth(),
                 ", mobType: ", mType.GetMobType(),
                 ", size: ", mType.GetWidth(), "x", mType.GetHeight());
@@ -123,8 +118,8 @@ class Enemy : GameObject {
 
         // Fallback: draw a rectangle based on enemy type
         SDL_FRect rect;
-        rect.x = cast(float)mX;
-        rect.y = cast(float)mY;
+        rect.x = cast(float)GetX();
+        rect.y = cast(float)GetY();
         rect.w = GetWidth();
         rect.h = GetHeight();
 

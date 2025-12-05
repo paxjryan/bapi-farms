@@ -156,26 +156,32 @@ struct GameApplication {
 
         // Spawn 10 random crops
         foreach(i; 0 .. 10) {
-            int row = uniform(0, mTileMap.mMapHeight, rand);
-            int col = uniform(0, mTileMap.mMapWidth, rand);
+            int row = uniform(0, mTileMap.mMapHeight);
+            int col = uniform(0, mTileMap.mMapWidth);
 
-            auto cropType = cropTypes[uniform(0, cropTypes.length, rand)];
+            auto cropType = cropTypes[uniform(0, cropTypes.length)];
             auto crop = new Crop(cropType, row, col);
+            // Optionally, add an animation component to the crop
             mScene.AddGameObject(crop);
+            
         }
 
         // Spawn 5 random enemies
         foreach(i; 0 .. 5) {
-            int x = uniform(0, SCREEN_WIDTH, rand);
-            int y = uniform(0, SCREEN_HEIGHT, rand);
+            int x = uniform(0, SCREEN_WIDTH);
+            int y = uniform(0, SCREEN_HEIGHT);
+            writeln("Spawning enemy at (", x, ", ", y, ")");
 
-            auto enemyType = enemyTypes[uniform(0, enemyTypes.length, rand)];
+            auto enemyType = enemyTypes[uniform(0, enemyTypes.length)];
             auto enemy = new Enemy(enemyType, x, y); // uses Enemy constructor
+
+            // auto scr_enemy = new EnemyScript(enemy, enemy.GetType().GetMobType(), this);  
+            // enemy.AddComponent!(ComponentType.SCRIPT)(scr_enemy);
+            // Optionally, add an animation component to the enemy
+
             mScene.AddGameObject(enemy);
 
-            // Optionally, attach an EnemyScript to move the enemy
-            auto scr_enemy = new EnemyScript(enemy, enemy.GetType().GetMobType(), this);  
-            enemy.AddComponent!(ComponentType.SCRIPT)(scr_enemy);
+            
         }
     }
 
@@ -300,9 +306,10 @@ struct GameApplication {
         if (InputManager.IsPressed(SDL_SCANCODE_C)) "pressed c".writeln;
 
         // Various debugging helper function calls
-        mScene.mSceneTree.GetSceneTreeSize.writeln;
-        mScene.mSceneTree.TreeToString.writeln;
+        // mScene.mSceneTree.GetSceneTreeSize.writeln;
+        // mScene.mSceneTree.TreeToString.writeln;
         // mScene.Serialize.writeln;
+
     }
 
     /// Render all visual elements of the scene in order, using the painter's algorithm.
@@ -342,30 +349,55 @@ struct GameApplication {
 
     /// Advance the game one frame at a time, frame capping to FPS. Each frame is one input-udpate-render iteration.
     void AdvanceFrame() {
-        int startFrameMs = cast(int)SDL_GetTicks();
-
-        // TODO: implement deltaTime for movement
-        // TODO: for debug only, take this out when done
+        ulong pre_frame_ticks = SDL_GetTicks();
         SDL_SetWindowTitle(mWindow, ("Frames per second: " ~ mFps.to!string).toStringz);
 
         Input();
         Update();
         Render();
 
-        int endRenderMs = cast(int)SDL_GetTicks();
-        int msElapsed = endRenderMs - startFrameMs;
+        ulong post_frame_ticks = SDL_GetTicks();
 
-        // Update deltaTime
-        mDeltaTime = cast(float)(msElapsed) / 1000.0f;
+        int frameMs = cast(int)(post_frame_ticks - pre_frame_ticks);
+        int msToSleep = MS_PER_FRAME - frameMs;
+        if (msToSleep > 0) SDL_Delay(msToSleep);
 
-        int msToSleep = (MS_PER_FRAME - msElapsed);
-        msToSleep = msToSleep < 0 ? 0 : msToSleep; // should never be negative
-        SDL_Delay(msToSleep);
+        ulong post_frame_ticks_with_sleep = SDL_GetTicks();
+        int totalFrameMs = cast(int)(post_frame_ticks_with_sleep - pre_frame_ticks);
+        float frameTime = cast(float)(totalFrameMs) / 1000.0f;
 
-        int endDelayMs = cast(int)SDL_GetTicks();
-        msElapsed = endDelayMs - startFrameMs;
-        mFps = cast(int)( 1000.0 / msElapsed);
+        mDeltaTime = cast(float)(post_frame_ticks_with_sleep - pre_frame_ticks) / 1000.0f;
+
+        
+
+        mFps = cast(int)( 1.0 / frameTime);
     }
+    // DEBUG
+    // void PrintEnemyDebug()
+    // {
+    //     writeln("\n--- Enemy Debug ---");
+
+    //     auto entities = mScene.mSceneTree.GetGameObjects();
+    //     size_t enemyCount = 0;
+
+    //     foreach (e; entities)
+    //     {
+    //         // however you check if something is an enemy
+    //         if (auto enemy = cast(Enemy)e)
+    //         {
+    //             enemyCount++;
+    //             writeln("Enemy: ", enemy.GetType().GetName(),
+    //                     " | HP=", enemy.GetHealth(),
+    //                     " | Pos=(", enemy.GetX(), ", ",
+    //                                 enemy.GetY(), ")");
+    //         }
+    //     }
+
+    //     if (enemyCount == 0)
+    //         writeln("No enemies currently spawned!");
+
+    //     writeln("-------------------\n");
+    // }
 
     /// Main application loop
     void RunLoop() {

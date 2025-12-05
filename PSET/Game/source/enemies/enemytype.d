@@ -69,10 +69,10 @@ class EnemyType {
             foreach(e; parsed["enemies"].array) {
                 string name = e["name"].str;
                 string mobType = e["type"].str;
-                int health = cast(int) e["health"].integer;
-                float speed = cast(float) e["speed"].floating;
-                float height = cast(float) e["height"].floating;
-                float width = cast(float) e["width"].floating;
+                int health = cast(int) (e["health"].integer);
+                int speed = cast(int) (e["speed"].integer);
+                float height = cast(float) (e["height"].floating);
+                float width = cast(float) (e["width"].floating);
                 string sprite = e["spritePath"].str;
 
                 int plantDamage = 0;
