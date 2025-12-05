@@ -7,10 +7,11 @@ module tileentity;
 
 import bindbc.sdl;
 
-import gameapplication, gameobject;
+import gameobject;
 import component;
 import components;
 import tilemap;
+import scene;
 
 enum EntityType { EMPTY, PLANT, ROCK }
 
@@ -18,23 +19,25 @@ enum EntityType { EMPTY, PLANT, ROCK }
 /// Represents a game object contained within a tile of the garden
 class TileEntity : GameObject {
     EntityType mEntityType;
-    GameApplication* mGameApp;
 
     /// The position of this tile entity in the tile grid
     uint mRow, mCol;
+    TileMap mTileMap;
+    Scene mScene;
 
-    this(string objectType, EntityType entityType, GameApplication* gameApp, int row, int col) {
+    this(string objectType, EntityType entityType, TileMap tileMap, Scene scene, int row, int col) {
         mEntityType = entityType;
-        mGameApp = gameApp;
+        mTileMap = tileMap;
+        mScene = scene;
         mRow = row;
         mCol = col;
 
-        mGameApp.mTileMap.SetTile(Tile(1,1), mRow, mCol);
+        mTileMap.SetTile(Tile(1,1), mRow, mCol);
         super(objectType);
     }
 
     void RemoveTile() {
-        mGameApp.mTileMap.SetTile(Tile(3,3), mRow, mCol);
-        mGameApp.mScene.RemoveGameObject(GetID());
+        mTileMap.SetTile(Tile(3,3), mRow, mCol);
+        mScene.RemoveGameObject(GetID());
     }
 }

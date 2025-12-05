@@ -8,7 +8,8 @@ module resourcemanager;
 import bindbc.sdl;
 import std.stdio;
 
-import gameapplication;
+import engine_config;
+
 import sound;
 
 /// Resource manager struct with static members to handle resource loading.

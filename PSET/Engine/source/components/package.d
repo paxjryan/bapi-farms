@@ -11,8 +11,5 @@ public import components.script_component;
 public import components.texture_component;
 public import components.transform_component;
 
-// TODO: add game object scripts as nec essary
+// TODO: add game object scripts as necessary
 public import components.scripts.example_script;
-public import components.scripts.camera_script;
-public import components.scripts.block_script;
-public import components.scripts.player_script;

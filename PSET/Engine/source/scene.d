@@ -6,7 +6,7 @@
 module scene;
 
 import scenetree;
-import gameapplication, gamestate, gameobject;
+import gamestate, gameobject, engine_config;
 import camera;
 
 import std.stdio, std.json;

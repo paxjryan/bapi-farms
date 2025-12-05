@@ -9,9 +9,10 @@ import bindbc.sdl;
 
 import component;
 import gameobject;
-import gameapplication;
+import engine_config;
 import camera;
 import centeredRect;
+import std.math;
 
 import std.json;
 
@@ -84,8 +85,18 @@ class TransformComponent : IComponent {
         mRotation = angle;
         mRotation %= 360;
     }
+
+    float GetX() { return x; }
+    float GetY() { return y; }
+
+    /// Optional convenience function
+    float DistanceTo(float otherX, float otherY) {
+        float dx = otherX - x;
+        float dy = otherY - y;
+        return sqrt(dx*dx + dy*dy);
+    }
     
-    override void Update(GameApplication* gameApp) { }
+    override void Update() { }
     override void Render() { }
 
     override JSONValue Serialize() {

@@ -10,7 +10,6 @@ import std.json, std.algorithm, std.array;
 
 import bindbc.sdl;
 
-import gameapplication;
 import component;
 import components;
 
