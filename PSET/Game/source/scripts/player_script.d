@@ -32,6 +32,51 @@ class MoveCommand : ICommand {
     }
 }
 
+class ToolGrabberCommand : ICommand {
+    GameObject mPlayer;
+    PlayerScript mPlayerScript;
+    ToolUseCommand mUseToolCommand;
+    GameApplication* mGameApplication;
+
+    this(GameObject player, PlayerScript playerScript, GameApplication* gameApplication) {
+        mPlayer = player;
+        mPlayerScript = playerScript;
+        mUseToolCommand = cast(ToolUseCommand) playerScript.mToolCommand;
+        mGameApplication = gameApplication;
+    }
+
+    override void Execute() {
+        writeln("1. works so far");
+        if (mUseToolCommand.mTool is null) {
+            if (mPlayerScript.mCollidingTool !is null) {
+                writeln("2. works so far");
+                auto tool = mPlayerScript.mCollidingTool;
+
+                mUseToolCommand.mTool = tool;
+                writeln("3. works so far");
+                // mGameApplication.mScene.RemoveGameObject(tool.GetID());
+                writeln("4. works so far");
+                // mGameApplication.mScene.AddGameObject(tool, mPlayer.GetID());
+            }
+
+            return;
+        }
+        writeln("not");
+        auto tool = mUseToolCommand.mTool;
+
+        auto toolT = cast(TransformComponent) tool.GetComponent(ComponentType.TRANSFORM);
+
+        toolT.RotateTo(0);
+
+        // mGameApplication.mScene.RemoveGameObject(tool.GetID());
+        // mGameApplication.mScene.AddGameObject(tool);
+
+        mUseToolCommand.mTool = null;
+        mPlayerScript.mCollidingTool = null;
+
+    }
+}
+
 class RotateCommand : ICommand {
     float mDr;
 
@@ -43,20 +88,22 @@ class RotateCommand : ICommand {
     }
 }
 
-class PlantCommand : ICommand {
+class ToolUseCommand : ICommand {
     GameObject mPlayer;
     int mGridSize;
+    GameObject mTool;
+    float targetX = 0;
+    float targetY = 0;
+    float targetXFloored = 0;
+    float targetYFloored = 0;
 
-    GameApplication* mGameApplication;
-
-    this(GameObject player, int gridSize, GameApplication* gameApplication) {
+    this(GameObject player, int gridSize) {
         mPlayer = player;
         mGridSize = gridSize;
-
-        mGameApplication = gameApplication;
     }
+    void UpdateToolPosition(){
+        if (mTool is null) return;
 
-    override void Execute() {
         TransformComponent transform = cast(TransformComponent) mPlayer.GetComponent(ComponentType.TRANSFORM);
         if (transform is null) return;
 
@@ -65,33 +112,32 @@ class PlantCommand : ICommand {
         double dx = cos(rad) * mGridSize;
         double dy = sin(rad) * mGridSize;
 
+        targetX = transform.mRectangle.x + dx;
+        targetY = transform.mRectangle.y + dy;
 
-        float targetX = transform.mRectangle.x + dx;
-        float targetY = transform.mRectangle.y + dy;
+        targetX = (targetX / mGridSize * mGridSize);
+        targetY = (targetY / mGridSize * mGridSize);
 
-        targetX = (floor(targetX / mGridSize) * mGridSize) + mGridSize/2;
-        targetY = (floor(targetY / mGridSize) * mGridSize) + mGridSize/2;
+        targetXFloored = (floor(targetX / mGridSize) * mGridSize) + mGridSize/2;
+        targetYFloored = (floor(targetY / mGridSize) * mGridSize) + mGridSize/2;
 
-// // Changes the tile
-// //====================================
-//         int[2] tile = mGameApplication.mTileMap.WorldToTile(targetX, targetY);
-//         mGameApplication.mTileMap.SetTile(1, 3, tile[0], tile[1]);
-// //====================================
+        TransformComponent tTransform = cast(TransformComponent) mTool.GetComponent(ComponentType.TRANSFORM);
+        TransformComponent sTransform = cast(TransformComponent) mPlayer.GetComponent(ComponentType.TRANSFORM);
 
-// Adds a game object to the map
-//====================================
-        GameObject plant = new GameObject("plant");
-        TransformComponent plantTransform = new TransformComponent(plant, cast(int) targetX, cast(int) targetY, mGridSize, mGridSize);
-        plant.AddComponent!(ComponentType.TRANSFORM)(plantTransform);
+        tTransform.SetPosition(targetX, targetY);
+        tTransform.RotateTo(sTransform.mRotation);
+    }
 
-        TextureComponent tex = new TextureComponent(plant, mGameApplication.mRenderer, "playerSprite");
-        plant.AddComponent!(ComponentType.TEXTURE)(tex);
-
-        AnimationComponent anim = new AnimationComponent(plant, mGameApplication.mRenderer, mGameApplication.mScene.mCamera, "playerAnimData");
-        plant.AddComponent!(ComponentType.ANIMATION)(anim);
-
-        mGameApplication.mScene.AddGameObject(plant);
-//===================================
+    override void Execute() {
+        foreach (tool; mTool.GetScripts())
+        {
+            auto toolScript = cast(ToolScript) tool;
+            if (toolScript !is null)
+            {
+                toolScript.UseTool(targetXFloored, targetYFloored);
+                break;
+            }
+        }
     }
 }
 
@@ -198,9 +244,11 @@ class RotationHelper {
 class PlayerInputHandler {
     private PlayerScript mPlayer;
 
-    private float mPlantCooldown = 1; 
-    private float mPlantTimer = 0;
+    private float mToolUseCoolDown = 20; 
+    private float mToolUseTimer = 0;
 
+    private float mToolGrabCooldown = 20; 
+    private float mToolGrabTimer = 0;
 
     this(PlayerScript player) {
         mPlayer = player;
@@ -211,8 +259,11 @@ class PlayerInputHandler {
 
         ICommand[] commands;
 
-        if (mPlantTimer > 0)
-            mPlantTimer -= 1;
+        if (mToolUseTimer > 0)
+            mToolUseTimer -= 1;
+        if (mToolGrabTimer > 0)
+            mToolGrabTimer -= 1;
+            
 
         if (InputManager.IsPressed(SDL_SCANCODE_W)) commands ~= mPlayer.mMoveUp;
         if (InputManager.IsPressed(SDL_SCANCODE_S)) commands ~= mPlayer.mMoveDown;
@@ -220,9 +271,13 @@ class PlayerInputHandler {
         if (InputManager.IsPressed(SDL_SCANCODE_D)) commands ~= mPlayer.mMoveRight;
         if (InputManager.IsPressed(SDL_SCANCODE_LEFT)) commands ~= mPlayer.mRotateLeft;
         if (InputManager.IsPressed(SDL_SCANCODE_RIGHT)) commands ~= mPlayer.mRotateRight;
-        if (InputManager.IsPressed(SDL_SCANCODE_SPACE) && mPlantTimer <= 0) {
-            commands ~= mPlayer.mPlantCommand;
-            mPlantTimer = mPlantCooldown;
+        if (InputManager.IsPressed(SDL_SCANCODE_E) && mToolGrabTimer <= 0) {
+            commands ~= mPlayer.mToolGrabberCommand;
+            mToolGrabTimer = mToolGrabCooldown;
+        }
+        if (InputManager.IsPressed(SDL_SCANCODE_SPACE) && mToolUseTimer <= 0) {
+            commands ~= mPlayer.mToolCommand;
+            mToolUseTimer = mToolUseCoolDown;
         }
         return commands;
     }
@@ -237,15 +292,23 @@ class PlayerScript : ScriptComponent {
     ICommand mRotateLeft;
     ICommand mRotateRight;
 
-    ICommand mPlantCommand;
+    ICommand mToolCommand;
+
+    ICommand mToolGrabberCommand;
 
     PlayerInputHandler mInputHandler;
     MovementHelper mMovementHelper;
     RotationHelper mRotationHelper;
 
+<<<<<<< HEAD:PSET/Engine/source/components/scripts/player_script.d
+    GameObject mCollidingTool = null;
+
+    this(GameObject owner) {
+=======
     private int mHealth = 10;
 
     this(GameObject owner, GameApplication* gameApplication) {
+>>>>>>> 75b2a925e19ed0f0160fbbbc0808b67de58e5499:PSET/Game/source/scripts/player_script.d
         super(owner);
 
         mMoveUp = new MoveCommand(owner, 0, 1);
@@ -255,13 +318,25 @@ class PlayerScript : ScriptComponent {
 
         mRotateLeft = new RotateCommand(owner, -1);
         mRotateRight = new RotateCommand(owner, 1);
+        mToolCommand = new ToolUseCommand(mOwner, 64);
+
 
         mInputHandler = new PlayerInputHandler(this);
         mMovementHelper = new MovementHelper(owner, 2, 8, .9);
         mRotationHelper = new RotationHelper(owner, 2, 8, .6);
     }
 
+<<<<<<< HEAD:PSET/Engine/source/components/scripts/player_script.d
+    override void Update(GameApplication* app) {
+        if ((cast(ToolUseCommand) mToolCommand).mTool !is null){
+            (cast(ToolUseCommand) mToolCommand).UpdateToolPosition();
+        }
+        if (mToolGrabberCommand is null){
+            mToolGrabberCommand = new ToolGrabberCommand(mOwner, this, app);
+        }
+=======
     override void Update(float deltaTime) {
+>>>>>>> 75b2a925e19ed0f0160fbbbc0808b67de58e5499:PSET/Game/source/scripts/player_script.d
         float inputX = 0;
         float inputY = 0;
         float rotationInput = 0;
@@ -279,13 +354,47 @@ class PlayerScript : ScriptComponent {
                 rotationInput += rotate.mDr;
             }
 
-            PlantCommand plant = cast(PlantCommand) command;
-            if (plant !is null){
+            ToolUseCommand plant = cast(ToolUseCommand) command;
+            if (plant !is null && plant.mTool !is null){
                 plant.Execute();
             }
+            ToolGrabberCommand grab = cast(ToolGrabberCommand) command;
+            if (grab !is null) {
+                grab.Execute();
+            }
+
         }
         mMovementHelper.Move(inputX, inputY, deltaTime);
         mMovementHelper.ClampPosition(WORLD_WIDTH, WORLD_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
+<<<<<<< HEAD:PSET/Engine/source/components/scripts/player_script.d
+        mRotationHelper.Rotate(rotationInput);
+        if (mCollidingTool !is null) {
+            CheckToolContinuedCollision();
+        }
+    }
+
+    void OnCollision(GameObject* other, GameApplication* app) {
+        if (other.GetType == "tool") {
+            mCollidingTool = *other;
+        }
+    }
+    void CheckToolContinuedCollision(){
+        auto playerComp = cast(CollisionComponent) mOwner.GetComponent(ComponentType.COLLISION);
+        auto toolComp = cast(CollisionComponent) mCollidingTool.GetComponent(ComponentType.COLLISION);
+
+        if (playerComp !is null && toolComp !is null) {
+            SDL_FRect playerBox = playerComp.GetHitbox();
+            SDL_FRect toolBox = toolComp.GetHitbox();
+
+            if (!SDL_HasRectIntersectionFloat(&playerBox, &toolBox)) {
+                mCollidingTool = null;
+            }
+        } else {
+            mCollidingTool = null;
+        }
+    }
+
+=======
         mRotationHelper.Rotate(rotationInput, deltaTime);
 
     }
@@ -307,4 +416,5 @@ class PlayerScript : ScriptComponent {
 
     /// Get current health
     int GetHealth() { return mHealth; }
+>>>>>>> 75b2a925e19ed0f0160fbbbc0808b67de58e5499:PSET/Game/source/scripts/player_script.d
 }

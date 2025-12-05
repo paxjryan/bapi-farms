@@ -26,7 +26,6 @@ class CameraFollowScript : ScriptComponent {
         auto targetTransform = cast(TransformComponent) mTarget.GetComponent(ComponentType.TRANSFORM);
         if (targetTransform is null) return;
         
-        writeln("HERE");
         mCamera.SetCameraX(targetTransform.mRectangle.x);
         mCamera.SetCameraY(targetTransform.mRectangle.y);
     }
