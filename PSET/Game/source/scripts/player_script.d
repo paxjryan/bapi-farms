@@ -157,7 +157,7 @@ class MovementHelper {
         mDrag = drag;
     }
 
-    void Move(float inputX, float inputY) {
+    void Move(float inputX, float inputY, float deltaTime) {
         float magnitude = sqrt(inputX * inputX + inputY * inputY);
         if (magnitude > 0) {
             inputX = inputX / magnitude * mAccel;
