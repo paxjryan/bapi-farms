@@ -8,7 +8,6 @@ module tilemap;
 import bindbc.sdl;
 import std.stdio;
 
-import gameapplication;
 import gameobject;
 import camera;
 import std.math;

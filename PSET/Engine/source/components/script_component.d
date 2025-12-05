@@ -6,7 +6,6 @@
 module components.script_component;
 
 import component;
-import gameapplication;
 import gameobject;
 
 import bindbc.sdl;
@@ -25,7 +24,8 @@ abstract class ScriptComponent : IComponent {
         j["type"] = "script";
         return j;
     }
-
-    override void Update(GameApplication* gameApp) { }
+    // Update method called every frame with deltaTime in seconds
+    abstract void Update(float deltaTime);
+    override void Update() { }
     override void Render() { }
 }

@@ -1,0 +1,10 @@
+{
+    "name": "farming_game",
+    "dependencies": {
+        "prog_sdl": { "path": "../Engine" },
+        "bindbc-sdl": "~>2.2.2"
+    },
+    "targetType": "executable",
+    "sourcePaths": ["source"],
+    "importPaths": ["../Engine/source"]
+}

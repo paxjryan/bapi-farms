@@ -1,0 +1,22 @@
+{
+    "crops": [
+        {
+            "name": "wheat",
+            "growthTime": 10,
+            "yieldAmount": 3,
+            "spritePath": ""
+        },
+        {
+            "name": "carrot",
+            "growthTime": 8,
+            "yieldAmount": 2,
+            "spritePath": ""
+        },
+        {
+            "name": "corn",
+            "growthTime": 14,
+            "yieldAmount": 4,
+            "spritePath": ""
+        }
+    ]
+}

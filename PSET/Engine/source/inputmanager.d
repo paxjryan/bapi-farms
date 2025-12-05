@@ -8,7 +8,6 @@ module inputmanager;
 import bindbc.sdl;
 import std.stdio;
 
-import gameapplication;
 import sound;
 
 /// Resource manager struct with static members to handle resource loading.

@@ -1,0 +1,34 @@
+{
+    "enemies": [
+        {
+            "name": "fly",
+            "type": "bothersome",
+            "health": 3,
+            "speed": 2,
+            "height": 12.0,
+            "width": 12.0,
+            "plant_damage": 1,
+            "spritePath": ""
+        },
+        {
+            "name": "slime",
+            "type": "hostile",
+            "health": 6,
+            "speed": 6,
+            "height": 32.0,
+            "width": 32.0,
+            "plant_damage": 2,
+            "player_damage": 1,
+            "spritePath": ""
+        },
+        {
+            "name": "worm",
+            "type": "friendly",
+            "health": 0,
+            "speed": 1,
+            "height": 6.0,
+            "width": 6.0,
+            "spritePath": ""
+        }
+    ]
+}
