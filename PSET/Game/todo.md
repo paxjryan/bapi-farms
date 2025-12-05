@@ -1,0 +1,6 @@
+- Fix the enemy script causing the SDL window to crash (but the game still "runs" in the background)
+- Get the crops and enemies actually showing up on the screen
+- Import the art assets
+- Clean up the code/file system (.html files, comments, etc.)
+- Any other features to add to the game?
+- Playtesting/bugfixing
