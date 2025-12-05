@@ -16,3 +16,4 @@ public import components.scripts.example_script;
 public import components.scripts.camera_script;
 public import components.scripts.block_script;
 public import components.scripts.player_script;
+public import components.scripts.planting_script;

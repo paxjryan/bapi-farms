@@ -114,6 +114,9 @@ struct GameApplication {
         mScene.AddGameObject(cameraObj);
 
         GameObject obstacle = CreateBlock("obstacle", 288, 288, 64, 64, mRenderer, mScene);
+        GameObject plantingTool = CreatePlantingTool("tool", -100, -100, 32, 32, mRenderer, mScene);
+        GameObject plantingTool2 = CreatePlantingTool("tool", 100, 100, 64, 64, mRenderer, mScene);
+
     }
 
     void LoadSceneB() {
@@ -193,12 +196,38 @@ struct GameApplication {
         auto animation = new AnimationComponent(player, mRenderer, mScene.mCamera, "playerAnimData");
         player.AddComponent!(ComponentType.ANIMATION)(animation);
 
+        collision.SetCollideHandler((other, app) { script.OnCollision(other, app); });
+
         mScene.AddGameObject(player);
 
         return player;
     }
 
 
+    GameObject CreatePlantingTool(string name, int x, int y, int width, int height, SDL_Renderer* mRenderer, Scene mScene){
+        GameObject tool = new GameObject(name);
+
+        auto transform = new TransformComponent(tool, x, y, width, height);
+        tool.AddComponent!(ComponentType.TRANSFORM)(transform);
+
+        auto collision = new CollisionComponent(tool, 0, 0, width, height);
+        tool.AddComponent!(ComponentType.COLLISION)(collision);
+
+        auto texture = new TextureComponent(tool, mRenderer, "playerSprite");
+        tool.AddComponent!(ComponentType.TEXTURE)(texture);
+
+        auto animation = new AnimationComponent(tool, mRenderer, mScene.mCamera, "playerAnimData");
+        tool.AddComponent!(ComponentType.ANIMATION)(animation);
+
+        auto script = new PlantingScript(tool);
+        tool.AddComponent!(ComponentType.SCRIPT)(script);
+
+        // collision.SetCollideHandler((other, app) { script.OnCollision(other, app); });
+
+        mScene.AddGameObject(tool);
+
+        return tool;
+    }
 
     /// Wrapper function for loading and playing a sound with the given name.
     void PlaySound(string soundName) {
@@ -288,8 +317,8 @@ struct GameApplication {
         if (InputManager.IsPressed(SDL_SCANCODE_C)) "pressed c".writeln;
 
         // Various debugging helper function calls
-        mScene.mSceneTree.GetSceneTreeSize.writeln;
-        mScene.mSceneTree.TreeToString.writeln;
+        // mScene.mSceneTree.GetSceneTreeSize.writeln;
+        // mScene.mSceneTree.TreeToString.writeln;
         // mScene.Serialize.writeln;
     }
 
