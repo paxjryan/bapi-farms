@@ -15,6 +15,7 @@ import scene;
 import component;
 import components;
 import engine_config;
+import scripts.planting_script;
 
 interface ICommand {
     void Execute();
@@ -38,11 +39,10 @@ class ToolGrabberCommand : ICommand {
     ToolUseCommand mUseToolCommand;
     GameApplication* mGameApplication;
 
-    this(GameObject player, PlayerScript playerScript, GameApplication* gameApplication) {
+    this(GameObject player, PlayerScript playerScript) {
         mPlayer = player;
         mPlayerScript = playerScript;
         mUseToolCommand = cast(ToolUseCommand) playerScript.mToolCommand;
-        mGameApplication = gameApplication;
     }
 
     override void Execute() {
@@ -300,15 +300,11 @@ class PlayerScript : ScriptComponent {
     MovementHelper mMovementHelper;
     RotationHelper mRotationHelper;
 
-<<<<<<< HEAD:PSET/Engine/source/components/scripts/player_script.d
     GameObject mCollidingTool = null;
 
-    this(GameObject owner) {
-=======
     private int mHealth = 10;
 
-    this(GameObject owner, GameApplication* gameApplication) {
->>>>>>> 75b2a925e19ed0f0160fbbbc0808b67de58e5499:PSET/Game/source/scripts/player_script.d
+    this(GameObject owner) {
         super(owner);
 
         mMoveUp = new MoveCommand(owner, 0, 1);
@@ -326,17 +322,13 @@ class PlayerScript : ScriptComponent {
         mRotationHelper = new RotationHelper(owner, 2, 8, .6);
     }
 
-<<<<<<< HEAD:PSET/Engine/source/components/scripts/player_script.d
-    override void Update(GameApplication* app) {
+    override void Update(float deltaTime) {
         if ((cast(ToolUseCommand) mToolCommand).mTool !is null){
             (cast(ToolUseCommand) mToolCommand).UpdateToolPosition();
         }
         if (mToolGrabberCommand is null){
-            mToolGrabberCommand = new ToolGrabberCommand(mOwner, this, app);
+            mToolGrabberCommand = new ToolGrabberCommand(mOwner, this);
         }
-=======
-    override void Update(float deltaTime) {
->>>>>>> 75b2a925e19ed0f0160fbbbc0808b67de58e5499:PSET/Game/source/scripts/player_script.d
         float inputX = 0;
         float inputY = 0;
         float rotationInput = 0;
@@ -366,14 +358,13 @@ class PlayerScript : ScriptComponent {
         }
         mMovementHelper.Move(inputX, inputY, deltaTime);
         mMovementHelper.ClampPosition(WORLD_WIDTH, WORLD_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
-<<<<<<< HEAD:PSET/Engine/source/components/scripts/player_script.d
-        mRotationHelper.Rotate(rotationInput);
+        mRotationHelper.Rotate(rotationInput, deltaTime);
         if (mCollidingTool !is null) {
             CheckToolContinuedCollision();
         }
     }
 
-    void OnCollision(GameObject* other, GameApplication* app) {
+    void OnCollision(GameObject* other) {
         if (other.GetType == "tool") {
             mCollidingTool = *other;
         }
@@ -394,11 +385,6 @@ class PlayerScript : ScriptComponent {
         }
     }
 
-=======
-        mRotationHelper.Rotate(rotationInput, deltaTime);
-
-    }
-
     /// Reduces player health
     void TakeDamage(int dmg) {
         mHealth -= dmg;
@@ -416,5 +402,5 @@ class PlayerScript : ScriptComponent {
 
     /// Get current health
     int GetHealth() { return mHealth; }
->>>>>>> 75b2a925e19ed0f0160fbbbc0808b67de58e5499:PSET/Game/source/scripts/player_script.d
+
 }

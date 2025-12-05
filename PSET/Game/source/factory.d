@@ -92,7 +92,7 @@ struct Factory
         player.AddComponent!(ComponentType.ANIMATION)(anim);
 
         // Script
-        auto script = new PlayerScript(player, app);
+        auto script = new PlayerScript(player);
         player.AddComponent!(ComponentType.SCRIPT)(script);
 
         scene.AddGameObject(player);

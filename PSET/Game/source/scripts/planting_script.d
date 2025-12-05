@@ -1,4 +1,4 @@
-module components.scripts.planting_script;
+module scripts.planting_script;
 
 import std.stdio, std.math, std.algorithm;
 
@@ -20,11 +20,7 @@ class ToolScript : ScriptComponent {
         mGridSize = gridSize;
     }
 
-    override void Update(GameApplication* gameApp) {
-        if (mGameApp is null) {
-            mGameApp = gameApp;
-        }
-    }
+    override void Update(float deltaTime) {}
 
     void UseTool(float targetX, float targetY) {
     }

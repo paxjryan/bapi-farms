@@ -1,4 +1,4 @@
-module components.scripts.block_script;
+module scripts.block_script;
 
 
 import std.stdio, std.math, std.algorithm;
@@ -19,7 +19,7 @@ class BlockScript : ScriptComponent {
         super(owner);
         mTransform = cast(TransformComponent)owner.GetComponent(ComponentType.TRANSFORM);
     }
-    override void Update() {
+    override void Update(float deltaTime) {
     }
 
     void OnCollision(GameObject* other) {

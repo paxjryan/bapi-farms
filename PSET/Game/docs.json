@@ -1323,159 +1323,6 @@
   ]
  },
  {
-  "name" : "components.scripts.block_script",
-  "kind" : "module",
-  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\components\\scripts\\block_script.d",
-  "members" : [
-   {
-    "name" : "std.stdio",
-    "kind" : "import",
-    "line" : 4,
-    "char" : 8,
-    "protection" : "private"
-   },
-   {
-    "name" : "std.math",
-    "kind" : "import",
-    "line" : 4,
-    "char" : 19,
-    "protection" : "private"
-   },
-   {
-    "name" : "std.algorithm",
-    "kind" : "import",
-    "line" : 4,
-    "char" : 29,
-    "protection" : "private"
-   },
-   {
-    "name" : "bindbc.sdl",
-    "kind" : "import",
-    "line" : 6,
-    "char" : 8,
-    "protection" : "private"
-   },
-   {
-    "name" : "gameobject",
-    "kind" : "import",
-    "line" : 8,
-    "char" : 8,
-    "protection" : "private"
-   },
-   {
-    "name" : "inputmanager",
-    "kind" : "import",
-    "line" : 8,
-    "char" : 20,
-    "protection" : "private"
-   },
-   {
-    "name" : "scene",
-    "kind" : "import",
-    "line" : 9,
-    "char" : 8,
-    "protection" : "private"
-   },
-   {
-    "name" : "component",
-    "kind" : "import",
-    "line" : 10,
-    "char" : 8,
-    "protection" : "private"
-   },
-   {
-    "name" : "components",
-    "kind" : "import",
-    "line" : 11,
-    "char" : 8,
-    "protection" : "private"
-   },
-   {
-    "name" : "camera",
-    "kind" : "import",
-    "line" : 12,
-    "char" : 8,
-    "protection" : "private"
-   },
-   {
-    "name" : "centeredRect",
-    "kind" : "import",
-    "line" : 13,
-    "char" : 8,
-    "protection" : "private"
-   },
-   {
-    "name" : "BlockScript",
-    "kind" : "class",
-    "protection" : "public",
-    "line" : 15,
-    "char" : 1,
-    "base" : "components.script_component.ScriptComponent",
-    "members" : [
-     {
-      "name" : "mTransform",
-      "kind" : "variable",
-      "protection" : "public",
-      "line" : 16,
-      "char" : 24,
-      "deco" : "C10components19transform_component18TransformComponent",
-      "originalType" : "TransformComponent",
-      "offset" : 24
-     },
-     {
-      "name" : "this",
-      "kind" : "constructor",
-      "protection" : "public",
-      "line" : 18,
-      "char" : 5,
-      "deco" : "FC10gameobject10GameObjectZC10components7scripts12block_script11BlockScript",
-      "originalType" : "(GameObject owner)",
-      "parameters" : [
-       {
-        "name" : "owner",
-        "deco" : "C10gameobject10GameObject"
-       }
-      ],
-      "endline" : 21,
-      "endchar" : 5
-     },
-     {
-      "name" : "Update",
-      "kind" : "function",
-      "protection" : "public",
-      "line" : 22,
-      "char" : 19,
-      "storageClass" : [
-       "override"
-      ],
-      "deco" : "FZv",
-      "endline" : 23,
-      "endchar" : 5,
-      "overrides" : [
-       "components.script_component.ScriptComponent.Update"
-      ]
-     },
-     {
-      "name" : "OnCollision",
-      "kind" : "function",
-      "protection" : "public",
-      "line" : 25,
-      "char" : 10,
-      "deco" : "FPC10gameobject10GameObjectZv",
-      "parameters" : [
-       {
-        "name" : "other",
-        "deco" : "PC10gameobject10GameObject"
-       }
-      ],
-      "endline" : 54,
-      "endchar" : 5
-     }
-    ]
-   }
-  ]
- },
- {
   "name" : "components.scripts.example_script",
   "kind" : "module",
   "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\components\\scripts\\example_script.d",
@@ -1633,6 +1480,12 @@
     ]
    }
   ]
+ },
+ {
+  "name" : "components.scripts.player_script_backup",
+  "kind" : "module",
+  "file" : "C:\\Users\\Cooper R\\Desktop\\Junior Classes\\CPSC 4791\\finalproject-bapi\\PSET\\Engine\\source\\components\\scripts\\player_script_backup.d",
+  "members" : []
  },
  {
   "name" : "components.texture_component",
@@ -3476,21 +3329,21 @@
      "static"
     ],
     "deco" : "FZv",
-    "endline" : 111,
+    "endline" : 110,
     "endchar" : 1
    },
    {
-    "name" : "_sharedStaticDtor_L115_C1",
+    "name" : "_sharedStaticDtor_L114_C1",
     "kind" : "shared static destructor",
     "protection" : "public",
     "comment" : "At the module level, when we terminate, we make sure to\nterminate SDL, which is initialized at the start of the application.\n",
-    "line" : 115,
+    "line" : 114,
     "char" : 1,
     "storageClass" : [
      "static"
     ],
     "deco" : "FZv",
-    "endline" : 119,
+    "endline" : 118,
     "endchar" : 1
    }
   ]

@@ -23,19 +23,20 @@ import gamestate, scene, scenetree;
 import gameobject, tileentity;
 import component, components;
 import resourcemanager, inputmanager, sound, camera;
+import scripts.camera_script;
+import scripts.player_script;
+import scripts.block_script;
+import scripts.planting_script;
+import enemies.enemy;
+import enemies.enemytype;
+import factory;
+import crops.crop;
+import crops.croptype;
+import engine_config;
+
+
 import centeredRect;
 import tilemap;
-
-// Global constants
-/// Width of the window in which to display the game
-static int SCREEN_WIDTH = 1280;
-/// Height of the window in which to display the game
-static int SCREEN_HEIGHT = 960;
-
-/// Width of the game world
-const float WORLD_WIDTH = 1920;
-/// Height of the game world
-const float WORLD_HEIGHT = 1920; 
 
 /// FPS to frame cap our game to.
 const FPS = 60;
@@ -209,7 +210,7 @@ struct GameApplication {
         auto script = new BlockScript(block);
         block.AddComponent!(ComponentType.SCRIPT)(script);
 
-        collision.SetCollideHandler((other, app) { script.OnCollision(other, app); });
+        collision.SetCollideHandler((other, _) { script.OnCollision(other); });
         
         mScene.AddGameObject(block);
 
@@ -235,7 +236,7 @@ struct GameApplication {
         auto animation = new AnimationComponent(player, mRenderer, mScene.mCamera, "playerAnimData");
         player.AddComponent!(ComponentType.ANIMATION)(animation);
 
-        collision.SetCollideHandler((other, app) { script.OnCollision(other, app); });
+        collision.SetCollideHandler((other, _) { script.OnCollision(other); });
 
         mScene.AddGameObject(player);
 
@@ -334,7 +335,7 @@ struct GameApplication {
                 if (go !is null) {
                     auto comp = go.GetComponent(compType);
                     if(comp !is null){
-                        comp.Update(&this);
+                        comp.Update();
                     }
                 }
             }
@@ -345,7 +346,7 @@ struct GameApplication {
             if (go !is null) {   
                 auto scripts = go.GetScripts();
                 foreach(ref scr; scripts) {
-                    scr.Update(&this);
+                    scr.Update(mDeltaTime);
                 }
             }
         }
