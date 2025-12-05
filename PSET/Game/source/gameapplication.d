@@ -175,6 +175,8 @@ struct GameApplication {
             auto enemyType = enemyTypes[uniform(0, enemyTypes.length)];
             auto enemy = new Enemy(enemyType, x, y); // uses Enemy constructor
 
+            // TODO: Investigate why creating an enemy script causes the SDL window to crash
+
             // auto scr_enemy = new EnemyScript(enemy, enemy.GetType().GetMobType(), this);  
             // enemy.AddComponent!(ComponentType.SCRIPT)(scr_enemy);
             // Optionally, add an animation component to the enemy
