@@ -259,7 +259,7 @@ struct GameApplication {
         auto animation = new AnimationComponent(tool, mRenderer, mScene.mCamera, "playerAnimData");
         tool.AddComponent!(ComponentType.ANIMATION)(animation);
 
-        auto script = new PlantingScript(tool);
+        auto script = new PlantingScript(tool, &this);
         tool.AddComponent!(ComponentType.SCRIPT)(script);
 
         // collision.SetCollideHandler((other, app) { script.OnCollision(other, app); });

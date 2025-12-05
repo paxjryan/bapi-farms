@@ -1,19 +1,11 @@
-<<<<<<< HEAD
 module scripts.block_script;
-=======
-module components.scripts.block_script;
->>>>>>> 7285bf7f867d828cb9f8b01b70bdc1297091b72c
 
 
 import std.stdio, std.math, std.algorithm;
 
 import bindbc.sdl;
 
-<<<<<<< HEAD
 import gameobject, inputmanager;
-=======
-import gameapplication, gameobject, inputmanager;
->>>>>>> 7285bf7f867d828cb9f8b01b70bdc1297091b72c
 import scene;
 import component;
 import components;

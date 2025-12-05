@@ -134,7 +134,9 @@ class ToolUseCommand : ICommand {
             auto toolScript = cast(ToolScript) tool;
             if (toolScript !is null)
             {
+                writeln("does it break here?");
                 toolScript.UseTool(targetXFloored, targetYFloored);
+                writeln("does it break here?");
                 break;
             }
         }

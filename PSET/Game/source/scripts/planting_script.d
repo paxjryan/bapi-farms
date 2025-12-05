@@ -15,8 +15,9 @@ class ToolScript : ScriptComponent {
     GameApplication* mGameApp;
     int mGridSize;
 
-    this(GameObject owner, int gridSize = 64) {
+    this(GameObject owner, GameApplication* gameApp, int gridSize = 64) {
         super(owner);
+        mGameApp = gameApp;
         mGridSize = gridSize;
     }
 
@@ -30,8 +31,8 @@ class ToolScript : ScriptComponent {
 }
 
 class PlantingScript : ToolScript {
-    this(GameObject owner, int gridSize = 64) {
-        super(owner, gridSize);
+    this(GameObject owner, GameApplication* gameApp, int gridSize = 64) {
+        super(owner, gameApp, gridSize);
     }
 
     override void UseTool(float targetX, float targetY){
@@ -42,17 +43,23 @@ class PlantingScript : ToolScript {
 
         // Adds a game object to the map
         //====================================
+        writeln("1breakHere?");
         GameObject plant = new GameObject("plant");
         TransformComponent plantTransform = new TransformComponent(plant, cast(int) targetX, cast(int) targetY, mGridSize, mGridSize);
         plant.AddComponent!(ComponentType.TRANSFORM)(plantTransform);
+        writeln("2breakHere?");
 
         TextureComponent tex = new TextureComponent(plant, mGameApp.mRenderer, "playerSprite");
         plant.AddComponent!(ComponentType.TEXTURE)(tex);
+        writeln("3breakHere?");
 
         AnimationComponent anim = new AnimationComponent(plant, mGameApp.mRenderer, mGameApp.mScene.mCamera, "playerAnimData");
         plant.AddComponent!(ComponentType.ANIMATION)(anim);
+        writeln("4breakHere?");
 
         mGameApp.mScene.AddGameObject(plant);
+        writeln("5breakHere?");
+
     }
 
     override void OnCollision(GameObject* other, GameApplication* app){
