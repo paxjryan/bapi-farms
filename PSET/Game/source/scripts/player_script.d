@@ -78,7 +78,6 @@ class PlantCommand : ICommand {
 //         mGameApplication.mTileMap.SetTile(1, 3, tile[0], tile[1]);
 // //====================================
 
-
 // Adds a game object to the map
 //====================================
         GameObject plant = new GameObject("plant");
@@ -94,9 +93,7 @@ class PlantCommand : ICommand {
         mGameApplication.mScene.AddGameObject(plant);
 //===================================
     }
-
 }
-
 
 class MovementHelper {
     private GameObject mOwner;
@@ -114,8 +111,8 @@ class MovementHelper {
         mDrag = drag;
     }
 
-    void Move(float inputX, float inputY, float deltaTime) {
-        float magnitude = sqrt(inputX*inputX + inputY*inputY);
+    void Move(float inputX, float inputY) {
+        float magnitude = sqrt(inputX * inputX + inputY * inputY);
         if (magnitude > 0) {
             inputX = inputX / magnitude * mAccel;
             inputY = inputY / magnitude * mAccel;
@@ -124,7 +121,7 @@ class MovementHelper {
         mVelX = (mVelX + inputX) * mDrag;
         mVelY = (mVelY + inputY) * mDrag;
 
-        float speed = sqrt(mVelX*mVelX + mVelY*mVelY);
+        float speed = sqrt(mVelX * mVelX + mVelY * mVelY);
         if (speed > mMaxSpeed) {
             mVelX = (mVelX / speed) * mMaxSpeed;
             mVelY = (mVelY / speed) * mMaxSpeed;
@@ -201,7 +198,7 @@ class RotationHelper {
 class PlayerInputHandler {
     private PlayerScript mPlayer;
 
-    private float mPlantCooldown = 11; 
+    private float mPlantCooldown = 1; 
     private float mPlantTimer = 0;
 
 
@@ -259,10 +256,8 @@ class PlayerScript : ScriptComponent {
         mRotateLeft = new RotateCommand(owner, -1);
         mRotateRight = new RotateCommand(owner, 1);
 
-        mPlantCommand = new PlantCommand(owner, 64, gameApplication);
-
         mInputHandler = new PlayerInputHandler(this);
-        mMovementHelper = new MovementHelper(owner, 2, 12, .8);
+        mMovementHelper = new MovementHelper(owner, 2, 8, .9);
         mRotationHelper = new RotationHelper(owner, 2, 8, .6);
     }
 

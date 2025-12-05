@@ -23,7 +23,7 @@ shared static this(){
 		// NOTE: Windows folks I've defaulted into SDL3, but
 		// 			 will fallback to try to find SDL2 otherwise.
 		ret = loadSDL("SDL3.dll");
-		if(ret != LoadMsg.success){
+		if(ret != sdlSupport){
 			writeln("Falling back on Windows to find SDL2.dll");
 			ret = loadSDL("SDL2.dll");
 		}
@@ -71,33 +71,39 @@ shared static this(){
 		writeln("SDL_Init errors:", fromStringz(SDL_GetError()));
 	}
 
-	// should be the same no matter whether windows, mac, or linux??
+	// Load SDL TTF library
 	version(Windows){
-		writeln("Searching for SDL TTF on Windows");
 		ret = loadSDLTTF("SDL3_ttf.dll");
 		if(ret != LoadMsg.success){
 			writeln("Falling back on Windows to find SDL2_ttf.dll");
 			ret = loadSDLTTF("SDL2_ttf.dll");
 		}
 	}
-	else{
-		writeln("Searching for SDL TTF on Unix-like OS");
+	version(OSX){
+		ret = loadSDLTTF();
+	}
+	version(linux){ 
 		ret = loadSDLTTF("./libSDL3_ttf.so");
-		if(ret != LoadMsg.success){
-			writeln("error loading SDL TTF");    
-			foreach( info; loader.errors){
-				writeln(info.error,':', info.message);
-			}
-		}
-		if(ret == LoadMsg.noLibrary){
-			writeln("error no TTF library found");    
-		}
-		if(ret == LoadMsg.badLibrary){
-			writeln("Eror badLibrary when trying to load TTF library");
-		}
+	}
 
+	// Error handling for SDL TTF loading
+	if(ret != LoadMsg.success){
+		writeln("error loading SDL TTF");    
+		foreach( info; loader.errors){
+			writeln(info.error,':', info.message);
+		}
+	}
+	if(ret == LoadMsg.noLibrary){
+		writeln("error no TTF library found");    
+	}
+	if(ret == LoadMsg.badLibrary){
+		writeln("Error badLibrary when trying to load TTF library");
+	}
+
+	// Initialize TTF if successfully loaded
+	if(ret == LoadMsg.success){
 		if(TTF_Init() != -1){
-			writeln("TTF initialized with flags: ",flags);
+			writeln("TTF initialized successfully");
 		}else{
 			writeln("TTF_Init errors:", fromStringz(SDL_GetError()));
 		}
