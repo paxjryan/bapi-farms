@@ -11,14 +11,11 @@ import components;
 import camera;
 import centeredRect;
 
-class ToolScript : ScriptComponent {
-    GameApplication* mGameApp;
-    int mGridSize;
+import factory;
 
-    this(GameObject owner, GameApplication* gameApp, int gridSize = 64) {
+abstract class ToolScript : ScriptComponent {
+    this(GameObject owner) {
         super(owner);
-        mGameApp = gameApp;
-        mGridSize = gridSize;
     }
 
     override void Update(float deltaTime) {}
@@ -26,13 +23,12 @@ class ToolScript : ScriptComponent {
     void UseTool() {
     }
 
-    void OnCollision(GameObject* other, GameApplication* app) {
-    }
+    void OnCollision(GameObject* other, GameApplication* app) {}
 }
 
 class PlantingScript : ToolScript {
-    this(GameObject owner, GameApplication* gameApp, int gridSize = 64) {
-        super(owner, gameApp, gridSize);
+    this(GameObject owner) {
+        super(owner);
     }
 
     override void UseTool(){
@@ -44,23 +40,24 @@ class PlantingScript : ToolScript {
         // Adds a game object to the map
         //====================================
 
-        TransformComponent mTrans = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
-        float snapX = (floor(mTrans.mRectangle.x / mGridSize) * mGridSize) + mGridSize/2;
-        float snapY = (floor(mTrans.mRectangle.y / mGridSize) * mGridSize) + mGridSize/2;
+        // TransformComponent mTrans = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
+        // float snapX = (floor(mTrans.mRectangle.x / mGridSize) * mGridSize) + mGridSize/2;
+        // float snapY = (floor(mTrans.mRectangle.y / mGridSize) * mGridSize) + mGridSize/2;
 
         
-        GameObject plant = new GameObject("plant");
-        TransformComponent plantTransform = new TransformComponent(plant, cast(int) snapX, cast(int) snapY, mGridSize, mGridSize);
-        plant.AddComponent!(ComponentType.TRANSFORM)(plantTransform);
+        // GameObject plant = new GameObject("plant");
+        // TransformComponent plantTransform = new TransformComponent(plant, cast(int) snapX, cast(int) snapY, mGridSize, mGridSize);
+        // plant.AddComponent!(ComponentType.TRANSFORM)(plantTransform);
 
-        TextureComponent tex = new TextureComponent(plant, mGameApp.mRenderer, "playerSprite");
-        plant.AddComponent!(ComponentType.TEXTURE)(tex);
+        // TextureComponent tex = new TextureComponent(plant, mGameApp.mRenderer, "playerSprite");
+        // plant.AddComponent!(ComponentType.TEXTURE)(tex);
 
-        AnimationComponent anim = new AnimationComponent(plant, mGameApp.mRenderer, mGameApp.mScene.mCamera, "playerAnimData");
-        plant.AddComponent!(ComponentType.ANIMATION)(anim);
+        // AnimationComponent anim = new AnimationComponent(plant, mGameApp.mRenderer, mGameApp.mScene.mCamera, "playerAnimData");
+        // plant.AddComponent!(ComponentType.ANIMATION)(anim);
 
-        mGameApp.mScene.AddGameObject(plant);
+        // mGameApp.mScene.AddGameObject(plant);
 
+        Factory.CreateCrop(2, 2);
     }
 
 

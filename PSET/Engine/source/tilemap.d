@@ -6,11 +6,10 @@
 module tilemap;
 
 import bindbc.sdl;
-import std.stdio;
+import std.stdio, std.json, std.math;
 
 import gameobject;
 import camera;
-import std.math;
 
 const int MAP_WIDTH = 20;
 const int MAP_HEIGHT = 20;
@@ -72,7 +71,6 @@ struct TileSet {
 }
 
 /// Struct for managing an instance of a tile map
-// TODO: should this extend GameObject? It has a render method
 struct TileMap {
     /// The tile set associated with this tile map
     TileSet mTileSet;
@@ -134,6 +132,12 @@ struct TileMap {
                 mTileSet.RenderTile(renderer, mMap[x][y], worldX, worldY);
             }
         }
+    }
+
+    JSONValue Serialize() {
+        JSONValue j = JSONValue.init;
+        // j["cameraRect"] = JSONValue(["x": x, "y": y, "w": w, "h": h]);
+        return j;
     }
 
 }

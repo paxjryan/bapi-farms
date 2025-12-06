@@ -23,20 +23,8 @@ import gamestate, scene, scenetree;
 import gameobject, tileentity;
 import component, components;
 import resourcemanager, inputmanager, sound, camera;
-import scripts.camera_follow_script;
-import scripts.player_script;
-import scripts.block_script;
-import scripts.planting_script;
-import enemies.enemy;
-import enemies.enemytype;
-import factory;
-import crops.crop;
-import crops.croptype;
 import engine_config;
-
-
 import centeredRect;
-import tilemap;
 
 /// FPS to frame cap our game to.
 const FPS = 60;
@@ -69,8 +57,6 @@ struct GameApplication {
     /// Global deltaTime value for frame-independent movement (approx)
     float mDeltaTime = 0.0;
 
-    TileMap mTileMap;
-
     /// Constructor, taking the game title as a parameter.
     this(string title) {
         mTitle = title;
@@ -86,9 +72,6 @@ struct GameApplication {
 
         // Create a hardware accelerated mRenderer
         mRenderer = SDL_CreateRenderer(mWindow,null);
-
-        // Intialize first Scene. LoadAssetsFromJson() must be called before this so that correct screen dimensions for mCamera are available
-        LoadSceneA();
     }
 
     /// Destructor
@@ -99,164 +82,8 @@ struct GameApplication {
         SDL_DestroyWindow(mWindow);
     }
 
-    void LoadSceneA() {
-        mScene = new Scene("sceneA"); 
-        
-        TileSet tileSet = TileSet(mRenderer, mScene.mCamera, "./assets/sprites/tiles.bmp", 4, 4, 16, 16, 4);
-        mTileMap = TileMap(tileSet);
-
-        GameObject player = CreatePlayer("player", mRenderer, mScene, 0, 0, 64, 64, 270);
-
-        auto cameraScript = new CameraFollowScript(player, mScene.mCamera);
-        player.AddComponent!(ComponentType.SCRIPT)(cameraScript);
-
-        GameObject obstacle = CreateBlock("obstacle", 288, 288, 64, 64, mRenderer, mScene);
-        GameObject plantingTool = CreatePlantingTool("tool", -100, -100, 32, 32, mRenderer, mScene);
-        GameObject plantingTool2 = CreatePlantingTool("tool", 100, 100, 64, 64, mRenderer, mScene);
-
-        // --- Load CropType data ---
-        CropType[] cropTypes = CropType.LoadCropsFromJSON("./assets/crop_data.json");
-
-        // --- Load EnemyType data ---
-        EnemyType[] enemyTypes = EnemyType.LoadEnemiesFromJSON("./assets/enemy_data.json");
-
-        // Spawn 10 random crops
-        foreach(i; 0 .. 10) {
-            int row = uniform(0, mTileMap.mMapHeight);
-            int col = uniform(0, mTileMap.mMapWidth);
-
-            auto cropType = cropTypes[uniform(0, cropTypes.length)];
-            auto crop = new Crop(cropType, row, col);
-            // Optionally, add an animation component to the crop
-            mScene.AddGameObject(crop);
-            
-        }
-
-        // Spawn 5 random enemies
-        foreach(i; 0 .. 5) {
-            int x = uniform(0, SCREEN_WIDTH);
-            int y = uniform(0, SCREEN_HEIGHT);
-            writeln("Spawning enemy at (", x, ", ", y, ")");
-
-            auto enemyType = enemyTypes[uniform(0, enemyTypes.length)];
-            auto enemy = new Enemy(enemyType, x, y); // uses Enemy constructor
-
-            // auto scr_enemy = new EnemyScript(enemy, enemy.GetType().GetMobType(), this);  
-            // enemy.AddComponent!(ComponentType.SCRIPT)(scr_enemy);
-            // Optionally, add an animation component to the enemy
-
-            mScene.AddGameObject(enemy);
-
-            
-        }
-
-    }
-
-    void LoadSceneB() {
-        mScene = new Scene("sceneB");
-        
-        // load fonts, music and other resources
-
-        // create game objects
-
-    }
-
-    /// Example of how to create a game object and add components.
-    /// TODO: replace this with a game object factory
-    GameObject CreateGameObject() {
-        GameObject go = new GameObject("goName");
-        auto transform = cast(TransformComponent)(go.GetComponent(ComponentType.TRANSFORM));
-        transform.SetTransform(0, 0, 60, 256, 0, -96);
-
-        auto col = new CollisionComponent(go, 0, 0, 0, 0);
-        go.AddComponent!(ComponentType.COLLISION)(col);
-        
-        auto tex = new TextureComponent(go, mRenderer, "goNameSprite");
-        go.AddComponent!(ComponentType.TEXTURE)(tex);
-        
-        auto anim = new AnimationComponent(go, mRenderer, mScene.mCamera, "goNameAnimData");
-        go.AddComponent!(ComponentType.ANIMATION)(anim);
-        
-        mScene.AddGameObject(go);
-
-        return go;
-    }
-
-    GameObject CreateBlock(string name, int x, int y, int width, int height, SDL_Renderer* mRenderer, Scene mScene){
-        GameObject block = new GameObject(name);
-
-        auto transform = new TransformComponent(block, x, y, width, height);
-        block.AddComponent!(ComponentType.TRANSFORM)(transform);
-
-        auto collision = new CollisionComponent(block, 0, 0, width, height);
-        block.AddComponent!(ComponentType.COLLISION)(collision);
-
-        auto texture = new TextureComponent(block, mRenderer, "playerSprite");
-        block.AddComponent!(ComponentType.TEXTURE)(texture);
-
-        auto animation = new AnimationComponent(block, mRenderer, mScene.mCamera, "playerAnimData");
-        block.AddComponent!(ComponentType.ANIMATION)(animation);
-
-        auto script = new BlockScript(block);
-        block.AddComponent!(ComponentType.SCRIPT)(script);
-
-        collision.SetCollideHandler((other, _) { script.OnCollision(other); });
-        
-        mScene.AddGameObject(block);
-
-        return block;
-    }
-
-    GameObject CreatePlayer(string name, SDL_Renderer* mRenderer, Scene mScene, int x = 0, int y = 0, int width = 64, int height = 64, float rotation = 270){
-        GameObject player = new GameObject(name);
-
-        auto script = new PlayerScript(player);
-        player.AddComponent!(ComponentType.SCRIPT)(script);
-
-        auto transform = new TransformComponent(player, x, y, width, height);
-        player.AddComponent!(ComponentType.TRANSFORM)(transform);
-        transform.RotateTo(rotation);
-
-        auto collision = new CollisionComponent(player, 0, 0, width, height);
-        player.AddComponent!(ComponentType.COLLISION)(collision);
-
-        auto texture = new TextureComponent(player, mRenderer, "playerSprite");
-        player.AddComponent!(ComponentType.TEXTURE)(texture);
-
-        auto animation = new AnimationComponent(player, mRenderer, mScene.mCamera, "playerAnimData");
-        player.AddComponent!(ComponentType.ANIMATION)(animation);
-
-        collision.SetCollideHandler((other, _) { script.OnCollision(other); });
-
-        mScene.AddGameObject(player);
-
-        return player;
-    }
-
-
-    GameObject CreatePlantingTool(string name, int x, int y, int width, int height, SDL_Renderer* mRenderer, Scene mScene){
-        GameObject tool = new GameObject(name);
-
-        auto transform = new TransformComponent(tool, x, y, width, height);
-        tool.AddComponent!(ComponentType.TRANSFORM)(transform);
-
-        auto collision = new CollisionComponent(tool, 0, 0, width, height);
-        tool.AddComponent!(ComponentType.COLLISION)(collision);
-
-        auto texture = new TextureComponent(tool, mRenderer, "playerSprite");
-        tool.AddComponent!(ComponentType.TEXTURE)(texture);
-
-        auto animation = new AnimationComponent(tool, mRenderer, mScene.mCamera, "playerAnimData");
-        tool.AddComponent!(ComponentType.ANIMATION)(animation);
-
-        auto script = new PlantingScript(tool, &this);
-        tool.AddComponent!(ComponentType.SCRIPT)(script);
-
-        // collision.SetCollideHandler((other, app) { script.OnCollision(other, app); });
-
-        mScene.AddGameObject(tool);
-
-        return tool;
+    void SetActiveScene(Scene scene) {
+        mScene = scene;
     }
 
     /// Wrapper function for loading and playing a sound with the given name.
@@ -301,7 +128,6 @@ struct GameApplication {
             }
             
             // Handle keyboard events
-            // keyInputs = SDL_GetKeyboardState(null);
             InputManager.UpdateInputState();
 
             // Example of switching scenes based on a key press
@@ -343,9 +169,6 @@ struct GameApplication {
 
         CheckCollisions();
 
-        // example of how to get inputs
-        if (InputManager.IsPressed(SDL_SCANCODE_C)) "pressed c".writeln;
-
         // Various debugging helper function calls
         // mScene.mSceneTree.GetSceneTreeSize.writeln;
         // mScene.mSceneTree.TreeToString.writeln;
@@ -365,7 +188,7 @@ struct GameApplication {
         // SDL_FRect dstRect = SDL_FRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
         // SDL_RenderTexture(mRenderer, mBackgroundTexture, &srcRect, &dstRect);
 
-        mTileMap.Render(mRenderer);
+        mScene.mTileMap.Render(mRenderer);
 
         // Call render methods on object components
         // Modified from BuildingGameEngines/dlang/06_gameobject/full_component_with_factory/gameapplication.d
