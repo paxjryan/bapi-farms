@@ -1,6 +1,5 @@
 module scripts.block_script;
 
-
 import std.stdio, std.math, std.algorithm;
 
 import bindbc.sdl;
