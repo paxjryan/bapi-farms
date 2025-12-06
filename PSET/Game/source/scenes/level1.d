@@ -13,6 +13,7 @@ import scene;
 import tilemap;
 import gameobject;
 import engine_config;
+import ui_element;
 
 import scripts.block_script;
 import scripts.planting_script;
@@ -69,6 +70,10 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer) {
 
         s.AddGameObject(enemy); 
     }
+
+    // add some GUI elements for testing
+    UIElement* uie = new UIElement(renderer, SDL_Color(0, 0, 0, 100), SDL_FRect(10, 10, 240, 30));
+    s.mUIElements ~= uie;
 
     return s;
 }
