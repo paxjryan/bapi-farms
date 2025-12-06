@@ -96,8 +96,8 @@ struct GameApplication {
     void LoadSceneA() {
         mScene = new Scene("sceneA"); 
         
-        TileSet tileSet = TileSet(mRenderer, mScene.mCamera, "./assets/sprites/tiles.bmp", 4, 4, 16, 16, 4);
-        mTileMap = TileMap(tileSet);
+        TileSet tileSet = TileSet(mRenderer, mScene.mCamera, "./assets/sprites/Tiles/Grass/Grass_fourth.bmp", 4, 4, 16, 16, 4);
+        mTileMap = TileMap(tileSet, "./assets/maps/default_map.json");
 
         GameObject player = CreatePlayer("player", mRenderer, mScene, 0, 0, 64, 64, 270);
 

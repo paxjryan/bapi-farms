@@ -68,25 +68,33 @@ class TileEditCommand : ICommand {
         
         // Use venv Python interpreter to run tile_editor.py
         // This ensures PyQt6 and other dependencies from the venv are used
-        import std.file : exists;
+        import std.file : exists, getcwd;
+        import std.path : buildPath;
+        import std.process : spawnProcess;
         
-        // Try to find the venv Python executable
-        // On macOS/Linux: venv/bin/python
-        // On Windows: venv\Scripts\python.exe
+        // Build paths relative to current working directory (Game/)
+        string cwd = getcwd();
+        string engineDir = buildPath(cwd, "..", "Engine");
+        
+        // Build venv Python path (platform-specific)
         string venvPython;
-        
         version(Windows) {
-            venvPython = "venv\\Scripts\\python.exe";
+            venvPython = buildPath(engineDir, "venv", "Scripts", "python.exe");
         } else {
-            venvPython = "venv/bin/python";
+            venvPython = buildPath(engineDir, "venv", "bin", "python");
         }
         
-        // Check if venv Python exists, fallback to system python3 if not
+        // tile_editor.py is in Game/ directory, assets are in Game/assets/
+        string tileEditorPath = buildPath(cwd, "tile_editor.py");
+        string mapFilePath = buildPath(cwd, "assets", "maps", "default_map.json");
+        
+        // Use venv Python if available, otherwise fall back to system python3
+        // No need to change working directory - game already runs from Game/
         if (exists(venvPython)) {
-            sTileEditorPid = spawnProcess([venvPython, "tile_editor.py", "assets/maps/default_map.json"]);
+            sTileEditorPid = spawnProcess([venvPython, tileEditorPath, mapFilePath]);
         } else {
             writeln("Warning: venv Python not found at ", venvPython, ", using system python3");
-            sTileEditorPid = spawnProcess(["python3", "tile_editor.py", "assets/maps/default_map.json"]);
+            sTileEditorPid = spawnProcess(["python3", tileEditorPath, mapFilePath]);
         }
         
         sIsEditorRunning = true;
@@ -447,6 +455,11 @@ class PlayerScript : ScriptComponent {
             ToolGrabberCommand grab = cast(ToolGrabberCommand) command;
             if (grab !is null) {
                 grab.Execute();
+            }
+
+            TileEditCommand tileEdit = cast(TileEditCommand) command;
+            if (tileEdit !is null){
+                tileEdit.Execute();
             }
 
         }
