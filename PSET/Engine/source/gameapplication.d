@@ -206,7 +206,7 @@ struct GameApplication {
         
         // Render GUI elements like text or HUD last so they appear on top
         foreach(elt; mScene.mUIElements) {
-            elt.Render(mRenderer);
+            elt.Render();
         }
 
         // Final step is to present what we have copied into video memory

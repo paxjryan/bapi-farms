@@ -21,7 +21,7 @@
         "music": "./assets/audio/somethingLikeThat.wav"
     },
     "Fonts": {
-        "score": "./assets/fonts/deadpack.ttf",
+        "score": "./assets/fonts/bodoni.ttf",
         "tutorial": "./assets/fonts/bodoni.ttf"
     }
 }
