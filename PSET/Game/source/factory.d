@@ -159,7 +159,7 @@ struct Factory
         auto animation = new AnimationComponent(tool, renderer, mScene.mCamera, "playerAnimData");
         tool.AddComponent!(ComponentType.ANIMATION)(animation);
 
-        auto script = new PlantingScript(tool);
+        auto script = new PlantingScript(tool, &mScene.mTileMap);
         tool.AddComponent!(ComponentType.SCRIPT)(script);
 
         // collision.SetCollideHandler((other, app) { script.OnCollision(other, app); });

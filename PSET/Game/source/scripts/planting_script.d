@@ -10,25 +10,29 @@ import component;
 import components;
 import camera;
 import centeredRect;
+import tilemap;
 
 import factory;
 
 abstract class ToolScript : ScriptComponent {
-    this(GameObject owner) {
+    /// Tilemap which this tool can be used on
+    TileMap* mTileMap;
+
+    this(GameObject owner, TileMap* t) {
         super(owner);
+        mTileMap = t;
     }
 
     override void Update(float deltaTime) {}
     
-    void UseTool() {
-    }
+    void UseTool() { }
 
     void OnCollision(GameObject* other, GameApplication* app) {}
 }
 
 class PlantingScript : ToolScript {
-    this(GameObject owner) {
-        super(owner);
+    this(GameObject owner, TileMap* t) {
+        super(owner, t);
     }
 
     override void UseTool(){
@@ -40,7 +44,9 @@ class PlantingScript : ToolScript {
         // Adds a game object to the map
         //====================================
 
-        // TransformComponent mTrans = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
+        TransformComponent trans = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
+        int[] snapCoords = mTileMap.WorldToTile(trans.mRectangle.x, trans.mRectangle.y);
+        
         // float snapX = (floor(mTrans.mRectangle.x / mGridSize) * mGridSize) + mGridSize/2;
         // float snapY = (floor(mTrans.mRectangle.y / mGridSize) * mGridSize) + mGridSize/2;
 
@@ -57,7 +63,7 @@ class PlantingScript : ToolScript {
 
         // mGameApp.mScene.AddGameObject(plant);
 
-        Factory.CreateCrop(2, 2);
+        Factory.CreateCrop(snapCoords[0], snapCoords[1]);
     }
 
 
