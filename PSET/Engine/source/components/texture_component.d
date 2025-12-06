@@ -8,7 +8,6 @@ module components.texture_component;
 import std.stdio, std.json;
 import bindbc.sdl;
 
-import gameapplication;
 import gameobject;
 import resourcemanager;
 import component;
@@ -42,6 +41,6 @@ class TextureComponent : IComponent {
         return j;
     }
 
-    override void Update(GameApplication* gameApp) { }
+    override void Update() { }
     override void Render() { }
 }

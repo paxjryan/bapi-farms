@@ -1,11 +1,11 @@
-module components.scripts.block_script;
+module scripts.block_script;
 
 
 import std.stdio, std.math, std.algorithm;
 
 import bindbc.sdl;
 
-import gameapplication, gameobject, inputmanager;
+import gameobject, inputmanager;
 import scene;
 import component;
 import components;
@@ -19,10 +19,10 @@ class BlockScript : ScriptComponent {
         super(owner);
         mTransform = cast(TransformComponent)owner.GetComponent(ComponentType.TRANSFORM);
     }
-    override void Update(GameApplication* gameApp) {
+    override void Update(float deltaTime) {
     }
 
-    void OnCollision(GameObject* other, GameApplication* app) {
+    void OnCollision(GameObject* other) {
         TransformComponent oTransform = cast(TransformComponent)other.GetComponent(ComponentType.TRANSFORM);
         
         if (oTransform is null) return;

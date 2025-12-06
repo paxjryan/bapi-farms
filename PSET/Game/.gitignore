@@ -1,0 +1,10 @@
+docs/*
+!docs/styles/
+!docs/styles/**
+__dummy.html
+prog_sdl
+docs.json
+*.html
+farming_game
+farming_game.json
+docs.json

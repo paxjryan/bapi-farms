@@ -11,7 +11,6 @@ import std.json;
 import std.file;
 import std.string;
 
-import gameapplication;
 import gameobject;
 import camera;
 import std.math;

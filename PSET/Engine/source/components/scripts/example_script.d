@@ -9,7 +9,7 @@ import std.stdio, std.math;
 
 import bindbc.sdl;
 
-import gameapplication, gameobject;
+import gameobject;
 import scene;
 import state;
 import component;
@@ -18,10 +18,10 @@ import components;
 class ExampleScript : ScriptComponent {
     this(GameObject owner) {
         super(owner);
-        mState = new StateIdle(owner, this);
+        mState = new StateIdle(owner);
     }
     
-    override void Update(GameApplication* gameApp) {
+    override void Update(float deltaTime) {
         // Example implementation
         // TransformComponent transform = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
 
@@ -42,7 +42,7 @@ class ExampleScript : ScriptComponent {
         mState = s;
     }
 
-    void CollideHandler(GameObject* other, GameApplication* gameApp) {
+    void CollideHandler(GameObject* other, void* gameApp) {
         // Example implementation
         // if (other.GetType == "fruit") {
         //     // increment score

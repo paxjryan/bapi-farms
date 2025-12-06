@@ -85,7 +85,6 @@ shared static this(){
 	version(linux){ 
 		ret = loadSDLTTF("./libSDL3_ttf.so");
 	}
-
 	// Error handling for SDL TTF loading
 	if(ret != LoadMsg.success){
 		writeln("error loading SDL TTF");    
