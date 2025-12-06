@@ -72,7 +72,12 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer) {
     }
 
     // add some GUI elements for testing
-    UIElement* uie = new UIElement(renderer, SDL_Color(0, 0, 0, 100), SDL_FRect(10, 10, 240, 30));
+    UIElement* uie = new UIElement(
+        renderer, 
+        SDL_Color(0, 0, 0, 100), 
+        SDL_FRect(10, 10, 120, 120)
+    );
+    uie.SetUIElementTexture("uiTestSprite", SDL_FRect(13, 12, 22, 22));
     s.mUIElements ~= uie;
 
     return s;

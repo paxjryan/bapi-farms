@@ -11,25 +11,32 @@ import resourcemanager;
 
 /// Struct for storing and rendering a UI element (textbox, button, hotbar).
 struct UIElement {
-    /// Texture containing the ui element sprite to be rendered (if any)
-    SDL_Texture* mTexture;
-    /// Reference to camera
+    /// Reference to gameapplication's renderer, for later adding textures or text to the UI element
+    SDL_Renderer* mRenderer;
+    /// Background color to draw behind text/texture/etc
     SDL_Color mBackgroundColor;
     /// Position (in screen space) and dimensions of UI element
-    SDL_FRect mRect;
+    SDL_FRect mScreenRect;
 
-    /// Constructor (UI element with bmp image)
-    this(SDL_Renderer* renderer, string resourceName, SDL_Color backgroundColor, SDL_FRect screenRect) {
-        mTexture = ResourceManager.LoadTextureResource(resourceName, renderer);
-        mBackgroundColor = backgroundColor;
-        mRect = screenRect;
-    }
+    /// Texture containing the ui element sprite to be rendered (if any)
+    SDL_Texture* mTexture;
+    /// Positions and dimensions of UI element within mTexture sprite asset
+    SDL_FRect mSrcRect;
 
     /// Constructor (no bmp image, background is solid color)
     this(SDL_Renderer* renderer, SDL_Color backgroundColor, SDL_FRect screenRect) {
-        mTexture = null;
+        mRenderer = renderer;
         mBackgroundColor = backgroundColor;
-        mRect = screenRect;
+        mScreenRect = screenRect;
+    }
+
+    void SetUIElementTexture(string resourceName, SDL_FRect srcRect) {
+        mTexture = ResourceManager.LoadTextureResource(resourceName, mRenderer);
+        mSrcRect = srcRect;
+    }
+
+    void SetUIElementText() { 
+        
     }
 
     /// Render the UI element using its position and dimensions
@@ -38,11 +45,10 @@ struct UIElement {
         SDL_SetRenderDrawColor(renderer, mBackgroundColor.r, mBackgroundColor.g, mBackgroundColor.b, mBackgroundColor.a);
 
         // mRect is already in screen space; render solid background rectangle
-        SDL_RenderFillRect(renderer, &mRect);
+        SDL_RenderFillRect(renderer, &mScreenRect);
 
         if (mTexture) {
-            SDL_FRect srcRect = SDL_FRect(0, 0, 240, 240);
-            SDL_RenderTexture(renderer, mTexture, &srcRect, &mRect);
+            SDL_RenderTexture(renderer, mTexture, &mSrcRect, &mScreenRect);
         }
     }
 }
