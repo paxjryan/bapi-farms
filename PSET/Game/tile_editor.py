@@ -37,7 +37,7 @@ MAP_WIDTH = 20
 MAP_HEIGHT = 20
 TILE_SIZE = 32
 TILESHEET_TILE_SIZE = 16  # Size of each tile in the tilesheet
-GRASS_TILESHEET_PATH = "assets/sprites/Tiles/Grass/Grass_fourth.png"
+GRASS_TILESHEET_PATH = "assets/sprites/Tiles/Grass/Grass_complete.png"
 
 
 # ============================================================================
