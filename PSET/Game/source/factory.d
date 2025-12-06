@@ -17,6 +17,7 @@ import component;
 import components;
 import resourcemanager;
 import camera;
+import engine_config;
 
 import scripts.player_script;
 import scripts.camera_follow_script;
@@ -112,7 +113,10 @@ struct Factory
         collision.SetCollideHandler((other, _) { script.OnCollision(other); });
 
         // Camera follow script
-        auto cameraFollowScript = new CameraFollowScript(player, mScene.mCamera);
+        import std.stdio;
+        writeln(WORLD_WIDTH, WORLD_HEIGHT);
+        writeln(SCREEN_WIDTH, SCREEN_HEIGHT);
+        auto cameraFollowScript = new CameraFollowScript(player, mScene.mCamera, [SCREEN_WIDTH, SCREEN_HEIGHT], [WORLD_WIDTH, WORLD_HEIGHT]);
         player.AddComponent!(ComponentType.SCRIPT)(cameraFollowScript);
 
         mScene.AddGameObject(player);

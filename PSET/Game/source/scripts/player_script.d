@@ -184,19 +184,22 @@ class MovementHelper {
         float x = transform.mRectangle.x;
         float y = transform.mRectangle.y;
 
-        if (x < -camXBound){
-            x = -camXBound;
+        float w = transform.mRectangle.w;
+        float h = transform.mRectangle.h;
+
+        if (x - w/2 < -camXBound){
+            x = -camXBound + w/2;
         }
         
-        else if(x > camXBound){
-            x = camXBound;
+        else if(x + w/2 > camXBound){
+            x = camXBound - w/2;
         }
 
-        if (y < -camYBound){
-            y = -camYBound;
+        if (y - h/2 < -camYBound){
+            y = -camYBound + h/2;
         }
-        else if (y > camYBound){
-            y = camYBound;
+        else if (y + h/2 > camYBound){
+            y = camYBound - h/2;
         }
 
         transform.SetPosition(x, y);
