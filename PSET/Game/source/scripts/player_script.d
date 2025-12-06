@@ -175,8 +175,11 @@ class MovementHelper {
     void ClampPosition(float worldWidth, float worldHeight, float screenWidth, float screenHeight) {
         TransformComponent transform = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
 
-        float camXBound = worldWidth/2 - screenWidth/2;
-        float camYBound = worldHeight/2 - screenHeight/2;
+        // float camXBound = worldWidth/2 - screenWidth/2;
+        // float camYBound = worldHeight/2 - screenHeight/2;
+
+        float camXBound = worldWidth/2;
+        float camYBound = worldHeight/2;
 
         float x = transform.mRectangle.x;
         float y = transform.mRectangle.y;

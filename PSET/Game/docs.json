@@ -1177,12 +1177,6 @@
     "kind" : "import",
     "line" : 12,
     "char" : 15
-   },
-   {
-    "name" : "components.scripts.example_script",
-    "kind" : "import",
-    "line" : 15,
-    "char" : 15
    }
   ]
  },
@@ -3654,32 +3648,28 @@
       "protection" : "public",
       "line" : 25,
       "char" : 2,
-      "deco" : "FC10gameobject10GameObjectC10components7scripts14example_script13ExampleScriptZC5state9StateIdle",
-      "originalType" : "(GameObject owner, ExampleScript ownerScript)",
+      "deco" : "FC10gameobject10GameObjectZC5state9StateIdle",
+      "originalType" : "(GameObject owner)",
       "parameters" : [
        {
         "name" : "owner",
         "deco" : "C10gameobject10GameObject"
-       },
-       {
-        "name" : "ownerScript",
-        "deco" : "C10components7scripts14example_script13ExampleScript"
        }
       ],
-      "endline" : 30,
+      "endline" : 29,
       "endchar" : 2
      },
      {
       "name" : "Input",
       "kind" : "function",
       "protection" : "public",
-      "line" : 32,
+      "line" : 31,
       "char" : 16,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZv",
-      "endline" : 32,
+      "endline" : 31,
       "endchar" : 26,
       "overrides" : [
        "state.IState.Input"
@@ -3689,27 +3679,17 @@
       "name" : "Update",
       "kind" : "function",
       "protection" : "public",
-      "line" : 33,
+      "line" : 32,
       "char" : 16,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZv",
-      "endline" : 45,
+      "endline" : 44,
       "endchar" : 5,
       "overrides" : [
        "state.IState.Update"
       ]
-     },
-     {
-      "name" : "mOwnerScript",
-      "kind" : "variable",
-      "protection" : "private",
-      "line" : 48,
-      "char" : 19,
-      "deco" : "C10components7scripts14example_script13ExampleScript",
-      "originalType" : "ExampleScript",
-      "offset" : 48
      }
     ]
    }

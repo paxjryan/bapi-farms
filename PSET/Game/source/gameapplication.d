@@ -107,7 +107,7 @@ struct GameApplication {
 
         GameObject player = CreatePlayer("player", mRenderer, mScene, 0, 0, 64, 64, 270);
 
-        auto cameraScript = new CameraFollowScript(player, mScene.mCamera);
+        auto cameraScript = new CameraFollowScript(player, mScene.mCamera, [WORLD_WIDTH, WORLD_HEIGHT], [SCREEN_WIDTH, SCREEN_HEIGHT]);
         player.AddComponent!(ComponentType.SCRIPT)(cameraScript);
 
         GameObject obstacle = CreateBlock("obstacle", 288, 288, 64, 64, mRenderer, mScene);
