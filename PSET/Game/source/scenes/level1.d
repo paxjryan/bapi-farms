@@ -13,6 +13,8 @@ import scene;
 import tilemap;
 import gameobject;
 import engine_config;
+import ui_element;
+import resourcemanager;
 
 import scripts.block_script;
 import scripts.planting_script;
@@ -69,6 +71,18 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer) {
 
         s.AddGameObject(enemy); 
     }
+
+    // add some GUI elements for testing
+    uint screenX = 100;
+    uint screenY = 10;
+    UIElement* uie = new UIElement(
+        renderer, 
+        SDL_Color(0, 0, 0, 100), 
+        SDL_FRect(screenX, screenY, 120, 120)
+    );
+    uie.SetUIElementTexture("uiTestSprite", SDL_FRect(13, 12, 22, 22));
+    uie.SetUIElementText("hello!", SDL_Color(0, 0, 0, 255), ResourceManager.LoadFontResource("scoreFont", 72), SDL_FRect(screenX+10, screenY+20, 120, 72));
+    s.mUIElements ~= uie;
 
     return s;
 }

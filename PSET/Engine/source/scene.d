@@ -9,6 +9,7 @@ import scenetree;
 import gamestate, gameobject, engine_config;
 import camera;
 import tilemap;
+import ui_element;
 
 import std.stdio, std.json;
 
@@ -51,6 +52,8 @@ class Scene {
     GameState* mGameState;
     /// The camera for the currently active scene.
     Camera* mCamera;
-    /// The tilemap for the scene (if any)
+    /// The tilemap for the currently active scene (if any).
     TileMap mTileMap;
+    /// The UI elements to be displayed for the currently active scene.
+    UIElement*[] mUIElements;
 }

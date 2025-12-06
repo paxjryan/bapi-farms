@@ -1,10 +1,26 @@
 {
-    "name": "farming_game",
-    "dependencies": {
+	"authors": [
+		"Aya Kasim",
+		"Isai Melendez",
+		"Pax Ryan",
+		"Bradley Rodriguez"
+	],
+	"copyright": "Copyright © 2025",
+	"dependencies": {
         "prog_sdl": { "path": "../Engine" },
-        "bindbc-sdl": "~>2.2.2"
-    },
+		"bindbc-sdl": "~>2.2.2"
+	},
+	"description": "Farming sim developed as final project for CPSC 4791",
+	"name": "farming_game",
     "targetType": "executable",
     "sourcePaths": ["source"],
-    "importPaths": ["../Engine/source"]
+    "importPaths": ["../Engine/source"],
+	"versions": [
+		"SDL_TTF_3_2"
+	],
+	"dflags": [
+		"-D",
+        "-X",
+        "-Xfdocs.json" 
+	]
 }

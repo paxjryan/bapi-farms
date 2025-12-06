@@ -1,6 +1,7 @@
 {
     "WindowSize": [960, 720],
     "Sprites": {
+        "uiTest": "./assets/sprites/inventory_ui/Buttons.bmp",
         "background": "./assets/sprites/bg_space_seamless.bmp",
         "draco": "./assets/sprites/draco.bmp",
         "fruit": "./assets/sprites/fruit.bmp",
@@ -20,7 +21,7 @@
         "music": "./assets/audio/somethingLikeThat.wav"
     },
     "Fonts": {
-        "score": "./assets/fonts/deadpack.ttf",
+        "score": "./assets/fonts/bodoni.ttf",
         "tutorial": "./assets/fonts/bodoni.ttf"
     }
 }

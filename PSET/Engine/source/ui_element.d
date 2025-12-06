@@ -7,45 +7,85 @@
 module ui_element;
 
 import bindbc.sdl;
-import centeredRect;
-
+import resourcemanager;
 
 /// Struct for storing and rendering a UI element (textbox, button, hotbar).
 struct UIElement {
-    /// Texture containing the ui element sprite to be rendered (if any)
-    SDL_Texture* mTexture;
-    /// Reference to camera
+    /// Reference to gameapplication's renderer, for later adding textures or text to the UI element
+    SDL_Renderer* mRenderer;
+    /// Background color to draw behind text/texture/etc
     SDL_Color mBackgroundColor;
     /// Position (in screen space) and dimensions of UI element
-    SDL_FRect mRect;
+    SDL_FRect mScreenRect;
 
-    /// Constructor (UI element with bmp image)
-    this(SDL_Renderer* renderer, string filepath, SDL_Color backgroundColor, CenteredRect screenRect) {
-        SDL_Surface* image = SDL_LoadBMP(filepath.ptr);
-        mTexture = SDL_CreateTextureFromSurface(renderer, image);
-        SDL_DestroySurface(image);
+    /// Texture containing the ui element sprite to be rendered (if any)
+    SDL_Texture* mSpriteTexture;
+    /// Positions and dimensions of UI element within mSpriteTexture sprite asset
+    SDL_FRect mSpriteRectInSrc;
 
+    /// Texture containing the text to be rendered (if any)
+    SDL_Texture* mTextTexture;
+    /// Position (in screen space) and dimensions of UI text
+    SDL_FRect mTextRect;
+    /// Text string
+    string mText;
+    /// UI text color
+    SDL_Color mTextColor;
+    /// UI text font
+    TTF_Font* mFont;
+
+    /// Construct a UI element that is a rectangle with a solid background color. For transparent background rectangle, use backgroundColor with alpha of 0.
+    this(SDL_Renderer* renderer, SDL_Color backgroundColor, SDL_FRect screenRect) {
+        mRenderer = renderer;
         mBackgroundColor = backgroundColor;
-        mRect = screenRect;
+        mScreenRect = screenRect;
     }
 
-    /// Constructor (no bmp image, background is solid color)
-    this(SDL_Renderer* renderer, SDL_Color backgroundColor, CenteredRect screenRect) {
-        mTexture = null;
-        mBackgroundColor = backgroundColor;
-        mRect = screenRect;
+    /// Destructor (free textures)
+    ~this() {
+        SDL_DestroyTexture(mSpriteTexture);
+        SDL_DestroyTexture(mTextTexture);
+    }
+
+    void SetUIElementTexture(string resourceName, SDL_FRect srcRect) {
+        mSpriteTexture = ResourceManager.LoadTextureResource(resourceName, mRenderer);
+        mSpriteRectInSrc = srcRect;
+    }
+
+    void SetUIElementText(string text, SDL_Color textColor, TTF_Font* font, SDL_FRect screenTextRect) { 
+        mText = text;
+        mTextColor = textColor;
+        mFont = font;
+        mTextRect = screenTextRect;
+
+        // free old surface
+        SDL_DestroyTexture(mTextTexture);
+
+        // create new surface using current score
+        import std.algorithm;
+        SDL_Surface* surfaceText = TTF_RenderText_Solid(mFont, 
+                                                        cast(const char*)mText, 
+                                                        mText.length, 
+                                                        mTextColor);
+        mTextTexture = SDL_CreateTextureFromSurface(mRenderer, surfaceText);
+        SDL_DestroySurface(surfaceText);
     }
 
     /// Render the UI element using its position and dimensions
-    void Render(SDL_Renderer* renderer) {
-        SDL_SetRenderDrawColor(renderer, mBackgroundColor.r, mBackgroundColor.g, mBackgroundColor.b, mBackgroundColor.a);
+    void Render() {
+        SDL_SetRenderDrawBlendMode(mRenderer, SDL_BLENDMODE_BLEND);
+        SDL_SetRenderDrawColor(mRenderer, mBackgroundColor.r, mBackgroundColor.g, mBackgroundColor.b, mBackgroundColor.a);
 
         // mRect is already in screen space; render solid background rectangle
-        SDL_RenderRect(renderer, &mRect);
+        SDL_RenderFillRect(mRenderer, &mScreenRect);
 
-        // if (mTexture) {
-        //     SDL_FRect src = 
-        //     SDL_RenderTexture(renderer, mTexture, &srcRect, &mRect);
-        // }
+        if (mSpriteTexture) {
+            SDL_RenderTexture(mRenderer, mSpriteTexture, &mSpriteRectInSrc, &mScreenRect);
+        }
+
+        if (mTextTexture) {
+            import std.stdio;
+            SDL_RenderTexture(mRenderer, mTextTexture, null, &mTextRect);
+        }
     }
 }
