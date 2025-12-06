@@ -22,10 +22,11 @@ from dataclasses import dataclass
 from PyQt6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, 
     QHBoxLayout, QPushButton, QGridLayout, QLabel,
-    QFileDialog, QMessageBox, QGroupBox, QScrollArea
+    QFileDialog, QMessageBox, QGroupBox, QScrollArea,
+    QFrame
 )
 from PyQt6.QtCore import Qt, QSize, QRect
-from PyQt6.QtGui import QPainter, QColor, QPen, QBrush, QPixmap, QMouseEvent, QImage
+from PyQt6.QtGui import QPainter, QColor, QPen, QBrush, QPixmap, QMouseEvent, QImage, QFont, QIcon
 from PIL import Image
 
 # ============================================================================
@@ -242,6 +243,78 @@ class TilesheetManager:
     def clear_cache(cls):
         """Clear the tilesheet cache (useful for testing or reloading)"""
         cls._cache = None
+
+
+class IconManager:
+    """Manages icon extraction from Icons.png spritesheet"""
+    
+    _iconsheet_cache: Optional[QPixmap] = None
+    ICON_SIZE = 16  # Size of each icon in the spritesheet (adjust if needed)
+    ICONS_PER_ROW = 6  # Number of icons per row in the spritesheet
+    
+    @classmethod
+    def load_iconsheet(cls, filepath: Path) -> Optional[QPixmap]:
+        """Load the icons spritesheet, using cache if available"""
+        if cls._iconsheet_cache is not None:
+            return cls._iconsheet_cache
+        
+        try:
+            if not filepath.exists():
+                print(f"Warning: Icons spritesheet not found at {filepath}")
+                return None
+            
+            # Load with PIL first to handle different formats
+            img = Image.open(filepath)
+            if img.mode != 'RGBA':
+                img = img.convert('RGBA')
+            
+            # Convert to QPixmap
+            img_bytes = img.tobytes('raw', 'RGBA')
+            q_image = QImage(img_bytes, img.width, img.height, QImage.Format.Format_RGBA8888)
+            cls._iconsheet_cache = QPixmap.fromImage(q_image)
+            return cls._iconsheet_cache
+            
+        except Exception as e:
+            print(f"Error loading iconsheet: {e}")
+            return None
+    
+    @classmethod
+    def get_icon(cls, filepath: Path, row: int, col: int, size: int = 24) -> Optional[QPixmap]:
+        """
+        Extract an icon from the spritesheet at the given row and column.
+        
+        Args:
+            filepath: Path to Icons.png
+            row: Row index (0-based)
+            col: Column index (0-based)
+            size: Desired size of the icon in pixels (will be scaled)
+        
+        Returns:
+            QPixmap of the extracted icon, or None if not found
+        """
+        iconsheet = cls.load_iconsheet(filepath)
+        if iconsheet is None or iconsheet.isNull():
+            return None
+        
+        # Calculate source rectangle
+        src_x = col * cls.ICON_SIZE
+        src_y = row * cls.ICON_SIZE
+        src_rect = QRect(src_x, src_y, cls.ICON_SIZE, cls.ICON_SIZE)
+        
+        # Extract the icon region
+        icon = iconsheet.copy(src_rect)
+        
+        # Scale to desired size
+        if size != cls.ICON_SIZE:
+            icon = icon.scaled(size, size, Qt.AspectRatioMode.KeepAspectRatio, 
+                              Qt.TransformationMode.SmoothTransformation)
+        
+        return icon
+    
+    @classmethod
+    def clear_cache(cls):
+        """Clear the iconsheet cache"""
+        cls._iconsheet_cache = None
 
 
 # ============================================================================
@@ -461,7 +534,12 @@ class TileWidget(QWidget):
         self.editor = editor
         self.tile_data: Optional[TileData] = None
         self.setFixedSize(TILE_SIZE, TILE_SIZE)
-        self.setStyleSheet("border: 1px solid #888; background-color: #333;")
+        self.setStyleSheet("""
+            QWidget {
+                border: 1px solid #5a4a3a;
+                background-color: #8b7355;
+            }
+        """)
     
     def set_tile_data(self, tile_data: Optional[TileData]):
         """Set the tile data and update display"""
@@ -478,9 +556,10 @@ class TileWidget(QWidget):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         
-        # Draw background
+        # Draw background with earth tone
         if not self.is_grass:
-            painter.fillRect(self.rect(), QColor(100, 100, 100))
+            # Earth/dirt color for empty tiles
+            painter.fillRect(self.rect(), QColor(139, 115, 85))  # Brown earth tone
         else:
             # Draw the actual tile from the tilesheet
             tilesheet_path = Path(__file__).parent / GRASS_TILESHEET_PATH
@@ -498,8 +577,8 @@ class TileWidget(QWidget):
                 # Fallback to green tint if tilesheet not loaded
                 painter.fillRect(self.rect(), QColor(50, 150, 50))
         
-        # Draw grid border
-        pen = QPen(QColor(150, 150, 150), 1)
+        # Draw subtle grid border
+        pen = QPen(QColor(90, 74, 58), 1)
         painter.setPen(pen)
         painter.drawRect(0, 0, self.width() - 1, self.height() - 1)
 
@@ -514,8 +593,29 @@ class TileEditorWindow(QMainWindow):
         self.model = TileMapModel()
         self.map_file: Optional[Path] = Path(map_file) if map_file else None
         
-        self.setWindowTitle("Tile Editor")
-        self.setGeometry(100, 100, 1000, 800)
+        self.setWindowTitle("🌾 Farm Tile Editor")
+        self.setGeometry(100, 100, 1100, 850)
+        
+        # Set application-wide style
+        self.setStyleSheet("""
+            QMainWindow {
+                background-color: #f5f0e8;
+            }
+            QGroupBox {
+                font-weight: bold;
+                border: 2px solid #8b7355;
+                border-radius: 8px;
+                margin-top: 10px;
+                padding-top: 15px;
+                background-color: #fff8f0;
+            }
+            QGroupBox::title {
+                subcontrol-origin: margin;
+                left: 10px;
+                padding: 0 5px;
+                color: #5a4a3a;
+            }
+        """)
         
         self._setup_ui()
         
@@ -546,29 +646,83 @@ class TileEditorWindow(QMainWindow):
         outer_container = QWidget()
         layout = QVBoxLayout()
         outer_container.setLayout(layout)
+        layout.setSpacing(10)
+        layout.setContentsMargins(15, 15, 15, 15)
         
-        # Title
-        title = QLabel("Tile Map")
+        # Calculate exact grid size (used for banner width too)
+        grid_size = MAP_WIDTH * TILE_SIZE  # 20 * 32 = 640
+        
+        # Title with farm theme - width matches grid
+        title_frame = QFrame()
+        title_frame.setFixedWidth(grid_size + 6)  # Match grid width + border (same as scroll area)
+        title_frame.setMaximumHeight(50)  # Limit the height to make it thinner
+        title_frame.setStyleSheet("""
+            QFrame {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #098b40, stop:1 #098b40);
+                border: 3px solid #8b7355;
+                border-radius: 10px;
+                padding: 3px;
+            }
+        """)
+        title_layout = QVBoxLayout()
+        title_layout.setSpacing(0)  # No spacing between title and subtitle
+        title_layout.setContentsMargins(3, 3, 3, 3)  # Minimal margins
+        title_frame.setLayout(title_layout)
+        
+        title = QLabel("🌾 Farm Map Editor")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        title.setStyleSheet("font-size: 16px; font-weight: bold; padding: 10px;")
-        layout.addWidget(title)
+        title.setStyleSheet("""
+            QLabel {
+                font-size: 18px;
+                font-weight: bold;
+                color: white;
+                padding: 2px;
+                border: none;
+                background: transparent;
+            }
+        """)
+        title_layout.addWidget(title)
         
-        # Scroll area for grid
+        layout.addWidget(title_frame)
+        
+        # Scroll area for grid - size to match grid exactly (plus 6px for 3px border on each side)
         scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setMinimumSize(700, 700)
+        scroll.setWidgetResizable(False)  # Don't resize, we want exact size
+        scroll.setFixedSize(grid_size + 6, grid_size + 6)
+        scroll.setStyleSheet("""
+            QScrollArea {
+                border: 3px solid #8b7355;
+                border-radius: 8px;
+                background-color: #d4c5b9;
+            }
+            QScrollBar:vertical {
+                background-color: #c4b5a9;
+                width: 15px;
+                border-radius: 7px;
+            }
+            QScrollBar::handle:vertical {
+                background-color: #8b7355;
+                border-radius: 7px;
+                min-height: 30px;
+            }
+            QScrollBar::handle:vertical:hover {
+                background-color: #6b5a4a;
+            }
+        """)
         
-        # Create container widget that handles mouse events
+        # Create container widget that handles mouse events - exact grid size
         tilemap_container = TileMapContainer(self)
-        tilemap_container.setFixedSize(MAP_WIDTH * TILE_SIZE, MAP_HEIGHT * TILE_SIZE)
+        tilemap_container.setFixedSize(grid_size, grid_size)
         
-        # Grid widget for layout
+        # Grid widget for layout - fill the container
         grid_widget = QWidget(tilemap_container)
         grid_layout = QGridLayout()
         grid_widget.setLayout(grid_layout)
         grid_layout.setSpacing(0)
         grid_layout.setContentsMargins(0, 0, 0, 0)
-        grid_widget.setGeometry(0, 0, MAP_WIDTH * TILE_SIZE, MAP_HEIGHT * TILE_SIZE)
+        grid_widget.setFixedSize(grid_size, grid_size)
+        grid_widget.move(0, 0)
         
         # Create 20x20 grid of tiles
         for y in range(MAP_HEIGHT):
@@ -585,56 +739,106 @@ class TileEditorWindow(QMainWindow):
     def _create_right_panel(self) -> QWidget:
         """Create the right panel with tools and buttons"""
         panel = QWidget()
-        panel.setFixedWidth(250)
+        panel.setFixedWidth(280)
+        panel.setStyleSheet("""
+            QWidget {
+                background-color: #f5f0e8;
+            }
+        """)
         layout = QVBoxLayout()
+        layout.setSpacing(15)
+        layout.setContentsMargins(15, 15, 15, 15)
         panel.setLayout(layout)
         
-        # Title
-        title = QLabel("Tools")
-        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        title.setStyleSheet("font-size: 16px; font-weight: bold; padding: 10px;")
-        layout.addWidget(title)
-        
         # Tool selection group
-        tool_group = QGroupBox("Select Tool")
+        tool_group = QGroupBox("Tools")
         tool_layout = QVBoxLayout()
+        tool_layout.setSpacing(12)
         tool_group.setLayout(tool_layout)
         
-        # Grass tool button
-        self.grass_btn = QPushButton("Grass")
+        # Grass tool button with farm theme
+        self.grass_btn = QPushButton("Plant Grass")
         self.grass_btn.setCheckable(True)
         self.grass_btn.setChecked(True)
         self.grass_btn.clicked.connect(lambda: self._set_tool(Tool.GRASS))
+        self.grass_btn.setMinimumHeight(50)
+        
+        # Try to load icon from Icons.png
+        # Icon options: row=5, col=4 (two green leaves) or row=13, col=1 (three larger leaves) or row=15, col=4 (stylized plant)
+        icons_path = Path(__file__).parent / "assets" / "sprites" / "inventory_ui" / "Icons.png"
+        grass_icon_pixmap = IconManager.get_icon(icons_path, row=5, col=4, size=28)
+        if grass_icon_pixmap and not grass_icon_pixmap.isNull():
+            grass_icon = QIcon(grass_icon_pixmap)
+            self.grass_btn.setIcon(grass_icon)
+            self.grass_btn.setIconSize(QSize(28, 28))
+        
         self.grass_btn.setStyleSheet("""
             QPushButton {
-                background-color: #4CAF50;
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #6b8e23, stop:1 #556b2f);
                 color: white;
                 font-weight: bold;
-                padding: 10px;
-                border: 2px solid #45a049;
+                font-size: 14px;
+                padding: 12px;
+                padding-left: 45px;
+                border: 3px solid #4a5a1f;
+                border-radius: 8px;
+                text-align: left;
+            }
+            QPushButton:hover {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #7a9e33, stop:1 #657b3f);
             }
             QPushButton:checked {
-                background-color: #45a049;
-                border: 3px solid #2e7d32;
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #556b2f, stop:1 #4a5a1f);
+                border: 4px solid #3a4a0f;
+            }
+            QPushButton:pressed {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #4a5a1f, stop:1 #3a4a0f);
             }
         """)
         tool_layout.addWidget(self.grass_btn)
         
-        # Erase tool button
-        self.erase_btn = QPushButton("Erase")
+        # Erase tool button with farm theme
+        self.erase_btn = QPushButton("Clear Tile")
         self.erase_btn.setCheckable(True)
         self.erase_btn.clicked.connect(lambda: self._set_tool(Tool.ERASE))
+        self.erase_btn.setMinimumHeight(50)
+        
+        # Load X icon from Icons.png (17th tile = row 2, col 4)
+        erase_icon_pixmap = IconManager.get_icon(icons_path, row=2, col=4, size=28)
+        if erase_icon_pixmap and not erase_icon_pixmap.isNull():
+            erase_icon = QIcon(erase_icon_pixmap)
+            self.erase_btn.setIcon(erase_icon)
+            self.erase_btn.setIconSize(QSize(28, 28))
+        
         self.erase_btn.setStyleSheet("""
             QPushButton {
-                background-color: #f44336;
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #cd853f, stop:1 #a0522d);
                 color: white;
                 font-weight: bold;
-                padding: 10px;
-                border: 2px solid #da190b;
+                font-size: 14px;
+                padding: 12px;
+                padding-left: 45px;
+                border: 3px solid #8b4513;
+                border-radius: 8px;
+                text-align: left;
+            }
+            QPushButton:hover {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #dd954f, stop:1 #b0623d);
             }
             QPushButton:checked {
-                background-color: #da190b;
-                border: 3px solid #c62828;
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #a0522d, stop:1 #8b4513);
+                border: 4px solid #6b3413;
+            }
+            QPushButton:pressed {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #8b4513, stop:1 #6b3413);
             }
         """)
         tool_layout.addWidget(self.erase_btn)
@@ -644,36 +848,106 @@ class TileEditorWindow(QMainWindow):
         # File operations group
         file_group = QGroupBox("File Operations")
         file_layout = QVBoxLayout()
+        file_layout.setSpacing(10)
         file_group.setLayout(file_layout)
         
         # Load button
         load_btn = QPushButton("Load Map")
+        load_btn.setMinimumHeight(40)
         load_btn.clicked.connect(self._load_map_dialog)
+        load_btn.setStyleSheet("""
+            QPushButton {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #cd853f, stop:1 #a0522d);
+                color: white;
+                font-weight: bold;
+                border: 2px solid #3572a5;
+                border-radius: 6px;
+            }
+            QPushButton:hover {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #97deeb, stop:1 #5682c4);
+            }
+            QPushButton:pressed {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #6798c4, stop:1 #3572a5);
+            }
+        """)
         file_layout.addWidget(load_btn)
         
         # Save button
         save_btn = QPushButton("Save Map")
+        save_btn.setMinimumHeight(40)
         save_btn.clicked.connect(self._save_map_dialog)
+        save_btn.setStyleSheet("""
+            QPushButton {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #cd853f, stop:1 #a0522d);
+                color: white;
+                font-weight: bold;
+                border: 2px solid #228b22;
+                border-radius: 6px;
+            }
+            QPushButton:hover {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #cd853f, stop:1 #a0522d);
+            }
+            QPushButton:pressed {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #70ce70, stop:1 #228b22);
+            }
+        """)
         file_layout.addWidget(save_btn)
         
         # Save As button
         save_as_btn = QPushButton("Save As...")
+        save_as_btn.setMinimumHeight(40)
         save_as_btn.clicked.connect(self._save_as_map_dialog)
+        save_as_btn.setStyleSheet("""
+            QPushButton {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #cd853f, stop:1 #a0522d);
+                color: white;
+                font-weight: bold;
+                border: 2px solid #9932cc;
+                border-radius: 6px;
+            }
+            QPushButton:hover {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #eda0ed, stop:1 #ca65e3);
+            }
+            QPushButton:pressed {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #bd80bd, stop:1 #9932cc);
+            }
+        """)
         file_layout.addWidget(save_as_btn)
         
         layout.addWidget(file_group)
         
-        # Instructions
+        # Instructions with farm theme
+        instructions_group = QGroupBox("Instructions")
+        instructions_layout = QVBoxLayout()
+        instructions_group.setLayout(instructions_layout)
+        
         instructions = QLabel(
-            "Instructions:\n\n"
-            "1. Select a tool (Grass or Erase)\n"
-            "2. Click on tiles in the grid to edit\n"
-            "3. Grass tiles will autotile based on neighbors\n"
-            "4. Save your map to JSON format"
+            "1. Select a tool<br>"
+            "2. Click and drag on tiles to paint<br>"
+            "3. Save your farm map when done!"
         )
         instructions.setWordWrap(True)
-        instructions.setStyleSheet("padding: 10px; background-color: #f0f0f0; border-radius: 5px;")
-        layout.addWidget(instructions)
+        instructions.setStyleSheet("""
+            QLabel {
+                padding: 12px;
+                background-color: #fff8f0;
+                border-radius: 6px;
+                color: #5a4a3a;
+                font-size: 12px;
+                line-height: 1.6;
+            }
+        """)
+        instructions_layout.addWidget(instructions)
+        layout.addWidget(instructions_group)
         
         layout.addStretch()
         
