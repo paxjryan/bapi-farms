@@ -8,6 +8,8 @@ module scene;
 import scenetree;
 import gamestate, gameobject, engine_config;
 import camera;
+import tilemap;
+import ui_element;
 
 import std.stdio, std.json;
 
@@ -33,11 +35,16 @@ class Scene {
 
     JSONValue Serialize() {
         JSONValue j = JSONValue.init;
+        j["name"] = mName;
         j["camera"] = mCamera.Serialize;
         j["gameState"] = mGameState.Serialize;
         j["sceneTree"] = mSceneTree.Serialize;
+        j["tileMap"] = mTileMap.Serialize;
         return j;
     }
+
+    /// The scene's name (e.g. "level1", "tutorial", "menu", etc.)
+    string mName;
 
     /// The scene tree for this scene, containing all of the game objects.
     SceneTree* mSceneTree;
@@ -45,6 +52,8 @@ class Scene {
     GameState* mGameState;
     /// The camera for the currently active scene.
     Camera* mCamera;
-    /// The scene's name (e.g. "level1", "tutorial", "menu", etc.)
-    string mName;
+    /// The tilemap for the currently active scene (if any).
+    TileMap mTileMap;
+    /// The UI elements to be displayed for the currently active scene.
+    UIElement*[] mUIElements;
 }
