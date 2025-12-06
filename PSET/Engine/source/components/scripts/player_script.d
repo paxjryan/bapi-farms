@@ -21,8 +21,47 @@ interface ICommand {
 }
 
 class TileEditCommand : ICommand {
+    // Static variable to track if tile editor is already running
+    static Pid sTileEditorPid;
+    static bool sIsEditorRunning = false;
 
     override void Execute() {
+        // Check if tile editor is already running
+        if (sIsEditorRunning) {
+            // Check if the process is still alive
+            version(Windows) {
+                // On Windows, check if process is still running
+                import core.sys.windows.windows;
+                import core.sys.windows.process;
+                DWORD exitCode;
+                HANDLE hProcess = OpenProcess(PROCESS_QUERY_INFORMATION, false, cast(DWORD)sTileEditorPid.processID);
+                if (hProcess != null) {
+                    if (GetExitCodeProcess(hProcess, &exitCode) != 0) {
+                        if (exitCode == STILL_ACTIVE) {
+                            CloseHandle(hProcess);
+                            writeln("Tile editor is already running");
+                            return;
+                        }
+                    }
+                    CloseHandle(hProcess);
+                }
+                // Process has ended or doesn't exist, allow new one to spawn
+                sIsEditorRunning = false;
+            } else {
+                // On Unix, send signal 0 to check if process exists
+                import core.sys.posix.signal;
+                import core.sys.posix.sys.types;
+                // Access the underlying process ID from the Pid struct
+                pid_t pid = cast(pid_t)sTileEditorPid.processID;
+                if (kill(pid, 0) == 0) {
+                    writeln("Tile editor is already running");
+                    return;
+                }
+                // Process has ended (errno == ESRCH) or doesn't exist, allow new one to spawn
+                sIsEditorRunning = false;
+            }
+        }
+        
         writeln("TileEditCommand executing");
         
         // Use venv Python interpreter to run tile_editor.py
@@ -42,13 +81,17 @@ class TileEditCommand : ICommand {
         
         // Check if venv Python exists, fallback to system python3 if not
         if (exists(venvPython)) {
-            execute([venvPython, "tile_editor.py"]);
+            sTileEditorPid = spawnProcess([venvPython, "tile_editor.py", "assets/maps/default_map.json"]);
         } else {
             writeln("Warning: venv Python not found at ", venvPython, ", using system python3");
-            execute(["python3", "tile_editor.py"]);
+            sTileEditorPid = spawnProcess(["python3", "tile_editor.py", "assets/maps/default_map.json"]);
         }
+        
+        sIsEditorRunning = true;
     }
 }
+
+
 
 class MoveCommand : ICommand {
     float mDx, mDy;
@@ -228,6 +271,10 @@ class PlayerInputHandler {
     private float mPlantCooldown = 1; 
     private float mPlantTimer = 0;
 
+    private float mTileEditCooldown = 0.5; 
+    private float mTileEditTimer = 0;
+    private bool mEscapeWasPressed = false;
+
 
     this(PlayerScript player) {
         mPlayer = player;
@@ -241,13 +288,24 @@ class PlayerInputHandler {
         if (mPlantTimer > 0)
             mPlantTimer -= 1;
 
+        if (mTileEditTimer > 0)
+            mTileEditTimer -= 1;
+
         if (InputManager.IsPressed(SDL_SCANCODE_W)) commands ~= mPlayer.mMoveUp;
         if (InputManager.IsPressed(SDL_SCANCODE_S)) commands ~= mPlayer.mMoveDown;
         if (InputManager.IsPressed(SDL_SCANCODE_A)) commands ~= mPlayer.mMoveLeft;
         if (InputManager.IsPressed(SDL_SCANCODE_D)) commands ~= mPlayer.mMoveRight;
         if (InputManager.IsPressed(SDL_SCANCODE_LEFT)) commands ~= mPlayer.mRotateLeft;
         if (InputManager.IsPressed(SDL_SCANCODE_RIGHT)) commands ~= mPlayer.mRotateRight;
-        if (InputManager.IsPressed(SDL_SCANCODE_ESCAPE)) commands ~= mPlayer.mTileEditCommand;
+        
+        // Only trigger tile editor on key press (edge-triggered), not while held
+        bool escapeIsPressed = InputManager.IsPressed(SDL_SCANCODE_ESCAPE);
+        if (escapeIsPressed && !mEscapeWasPressed && mTileEditTimer <= 0) {
+            commands ~= mPlayer.mTileEditCommand;
+            mTileEditTimer = mTileEditCooldown;
+        }
+        mEscapeWasPressed = escapeIsPressed;
+        
         if (InputManager.IsPressed(SDL_SCANCODE_SPACE) && mPlantTimer <= 0) {
             commands ~= mPlayer.mPlantCommand;
             mPlantTimer = mPlantCooldown;
