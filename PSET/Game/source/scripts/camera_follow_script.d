@@ -1,4 +1,4 @@
-module scripts.camera_script;
+module scripts.camera_follow_script;
 
 import std.stdio, std.math;
 
@@ -12,18 +12,18 @@ import camera;
 
 class CameraFollowScript : ScriptComponent {
     private Camera* mCamera;
-    private GameObject mTarget;
+    private GameObject mOwner;
 
-    this(GameObject owner, Camera* camera, GameObject target) {
+    this(GameObject owner, Camera* camera) {
         super(owner);
         mCamera = camera;
-        mTarget = target;
+        mOwner = owner;
     }
 
     override void Update(float deltaTime) {
-        if (mTarget is null || mCamera is null) return;
+        if (mOwner is null || mCamera is null) return;
 
-        auto targetTransform = cast(TransformComponent) mTarget.GetComponent(ComponentType.TRANSFORM);
+        auto targetTransform = cast(TransformComponent) mOwner.GetComponent(ComponentType.TRANSFORM);
         if (targetTransform is null) return;
         
         mCamera.SetCameraX(targetTransform.mRectangle.x);

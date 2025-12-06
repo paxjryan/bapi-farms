@@ -18,7 +18,7 @@ import components;
 class ExampleScript : ScriptComponent {
     this(GameObject owner) {
         super(owner);
-        mState = new StateIdle(owner, this);
+        mState = new StateIdle(owner);
     }
     
     override void Update(float deltaTime) {
