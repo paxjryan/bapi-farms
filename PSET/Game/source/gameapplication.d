@@ -23,7 +23,7 @@ import gamestate, scene, scenetree;
 import gameobject, tileentity;
 import component, components;
 import resourcemanager, inputmanager, sound, camera;
-import scripts.camera_script;
+import scripts.camera_follow_script;
 import scripts.player_script;
 import scripts.block_script;
 import scripts.planting_script;
@@ -59,9 +59,6 @@ struct GameApplication {
 
     /// Whether the game is running. If ever set to false, the program will quit on the next frame.
     bool mGameIsRunning = true;
-
-    /// A mapping of key names to booleans specifying if a given key is being pressed this frame.
-    // const(bool)* keyInputs;
 
     /// The active scene being played
     Scene mScene;
@@ -105,17 +102,13 @@ struct GameApplication {
     void LoadSceneA() {
         mScene = new Scene("sceneA"); 
         
-        // load fonts, music and other resources
         TileSet tileSet = TileSet(mRenderer, mScene.mCamera, "./assets/sprites/tiles.bmp", 4, 4, 16, 16, 4);
         mTileMap = TileMap(tileSet);
 
-
         GameObject player = CreatePlayer("player", mRenderer, mScene, 0, 0, 64, 64, 270);
 
-        GameObject cameraObj = new GameObject("camera");
-        auto cameraScript = new CameraFollowScript(cameraObj, mScene.mCamera, player);
-        cameraObj.AddComponent!(ComponentType.SCRIPT)(cameraScript);
-        mScene.AddGameObject(cameraObj);
+        auto cameraScript = new CameraFollowScript(player, mScene.mCamera);
+        player.AddComponent!(ComponentType.SCRIPT)(cameraScript);
 
         GameObject obstacle = CreateBlock("obstacle", 288, 288, 64, 64, mRenderer, mScene);
         GameObject plantingTool = CreatePlantingTool("tool", -100, -100, 32, 32, mRenderer, mScene);
@@ -183,9 +176,6 @@ struct GameApplication {
         
         auto anim = new AnimationComponent(go, mRenderer, mScene.mCamera, "goNameAnimData");
         go.AddComponent!(ComponentType.ANIMATION)(anim);
-
-        auto scr = new ExampleScript(go);
-        go.AddComponent!(ComponentType.SCRIPT)(scr);
         
         mScene.AddGameObject(go);
 
@@ -259,7 +249,7 @@ struct GameApplication {
         auto animation = new AnimationComponent(tool, mRenderer, mScene.mCamera, "playerAnimData");
         tool.AddComponent!(ComponentType.ANIMATION)(animation);
 
-        auto script = new PlantingScript(tool);
+        auto script = new PlantingScript(tool, &this);
         tool.AddComponent!(ComponentType.SCRIPT)(script);
 
         // collision.SetCollideHandler((other, app) { script.OnCollision(other, app); });

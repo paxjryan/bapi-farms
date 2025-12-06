@@ -22,9 +22,8 @@ abstract class IState {
 }
 
 class StateIdle : IState {
-	this(GameObject owner, ExampleScript ownerScript) {
+	this(GameObject owner) {
 		mOwner = owner;
-        mOwnerScript = ownerScript;
         mAnimationName = "idle";
         mStateName = State.IDLE;
 	}
@@ -43,7 +42,4 @@ class StateIdle : IState {
         auto anim = cast(AnimationComponent)mOwner.GetComponent(ComponentType.ANIMATION);
         anim.PlayAnimSequence(mAnimationName);
     }
-
-    private:
-    ExampleScript mOwnerScript;
 }

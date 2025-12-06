@@ -14,7 +14,6 @@ import components;
 import resourcemanager;
 import camera;
 import scripts.player_script;
-import scripts.camera_script;
 import tilemap;
 
 struct Factory
@@ -97,17 +96,5 @@ struct Factory
 
         scene.AddGameObject(player);
         return player;
-    }
-
-
-    /// Camera factory methods
-    static GameObject CreateCamera(Scene scene, GameObject player)
-    {
-        GameObject camObj = new GameObject("camera");
-        auto script = new CameraFollowScript(camObj, scene.mCamera, player);
-        camObj.AddComponent!(ComponentType.SCRIPT)(script);
-
-        scene.AddGameObject(camObj);
-        return camObj;
     }
 }

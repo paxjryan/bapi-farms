@@ -10,6 +10,3 @@ public import components.collision_component;
 public import components.script_component;
 public import components.texture_component;
 public import components.transform_component;
-
-// TODO: add game object scripts as necessary
-public import components.scripts.example_script;
