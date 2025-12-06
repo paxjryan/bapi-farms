@@ -22,8 +22,8 @@ class ToolScript : ScriptComponent {
     }
 
     override void Update(float deltaTime) {}
-
-    void UseTool(float targetX, float targetY) {
+    
+    void UseTool() {
     }
 
     void OnCollision(GameObject* other, GameApplication* app) {
@@ -35,7 +35,7 @@ class PlantingScript : ToolScript {
         super(owner, gameApp, gridSize);
     }
 
-    override void UseTool(float targetX, float targetY){
+    override void UseTool(){
         // // Changes the tile
         // //====================================
         //         int[2] tile = mGameApp.mTileMap.WorldToTile(targetX, targetY);
@@ -43,24 +43,26 @@ class PlantingScript : ToolScript {
 
         // Adds a game object to the map
         //====================================
-        writeln("1breakHere?");
+
+        TransformComponent mTrans = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
+        float snapX = (floor(mTrans.mRectangle.x / mGridSize) * mGridSize) + mGridSize/2;
+        float snapY = (floor(mTrans.mRectangle.y / mGridSize) * mGridSize) + mGridSize/2;
+
+        
         GameObject plant = new GameObject("plant");
-        TransformComponent plantTransform = new TransformComponent(plant, cast(int) targetX, cast(int) targetY, mGridSize, mGridSize);
+        TransformComponent plantTransform = new TransformComponent(plant, cast(int) snapX, cast(int) snapY, mGridSize, mGridSize);
         plant.AddComponent!(ComponentType.TRANSFORM)(plantTransform);
-        writeln("2breakHere?");
 
         TextureComponent tex = new TextureComponent(plant, mGameApp.mRenderer, "playerSprite");
         plant.AddComponent!(ComponentType.TEXTURE)(tex);
-        writeln("3breakHere?");
 
         AnimationComponent anim = new AnimationComponent(plant, mGameApp.mRenderer, mGameApp.mScene.mCamera, "playerAnimData");
         plant.AddComponent!(ComponentType.ANIMATION)(anim);
-        writeln("4breakHere?");
 
         mGameApp.mScene.AddGameObject(plant);
-        writeln("5breakHere?");
 
     }
+
 
     override void OnCollision(GameObject* other, GameApplication* app){
         if (other.GetType() == "player"){

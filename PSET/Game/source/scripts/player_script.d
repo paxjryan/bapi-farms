@@ -92,10 +92,6 @@ class ToolUseCommand : ICommand {
     GameObject mPlayer;
     int mGridSize;
     GameObject mTool;
-    float targetX = 0;
-    float targetY = 0;
-    float targetXFloored = 0;
-    float targetYFloored = 0;
 
     this(GameObject player, int gridSize) {
         mPlayer = player;
@@ -112,14 +108,8 @@ class ToolUseCommand : ICommand {
         double dx = cos(rad) * mGridSize;
         double dy = sin(rad) * mGridSize;
 
-        targetX = transform.mRectangle.x + dx;
-        targetY = transform.mRectangle.y + dy;
-
-        targetX = (targetX / mGridSize * mGridSize);
-        targetY = (targetY / mGridSize * mGridSize);
-
-        targetXFloored = (floor(targetX / mGridSize) * mGridSize) + mGridSize/2;
-        targetYFloored = (floor(targetY / mGridSize) * mGridSize) + mGridSize/2;
+        float targetX = (transform.mRectangle.x + dx) / mGridSize * mGridSize;
+        float targetY = (transform.mRectangle.y + dy) / mGridSize * mGridSize;
 
         TransformComponent tTransform = cast(TransformComponent) mTool.GetComponent(ComponentType.TRANSFORM);
         TransformComponent sTransform = cast(TransformComponent) mPlayer.GetComponent(ComponentType.TRANSFORM);
@@ -135,7 +125,7 @@ class ToolUseCommand : ICommand {
             if (toolScript !is null)
             {
                 writeln("does it break here?");
-                toolScript.UseTool(targetXFloored, targetYFloored);
+                toolScript.UseTool();
                 writeln("does it break here?");
                 break;
             }
@@ -306,6 +296,8 @@ class PlayerScript : ScriptComponent {
 
     private int mHealth = 10;
 
+    GameObject[] inventory;
+
     this(GameObject owner) {
         super(owner);
 
@@ -370,6 +362,7 @@ class PlayerScript : ScriptComponent {
         if (other.GetType == "tool") {
             mCollidingTool = *other;
         }
+
     }
     void CheckToolContinuedCollision(){
         auto playerComp = cast(CollisionComponent) mOwner.GetComponent(ComponentType.COLLISION);
