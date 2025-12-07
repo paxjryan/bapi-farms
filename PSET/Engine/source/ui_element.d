@@ -34,6 +34,9 @@ struct UIElement {
     /// UI text font
     TTF_Font* mFont;
 
+    /// Delegate to be called when this UI element is mouse clicked by the user
+    void delegate(void* gameApp) mOnClickHandler;
+
     /// Construct a UI element that is a rectangle with a solid background color. For transparent background rectangle, use backgroundColor with alpha of 0.
     this(SDL_Renderer* renderer, SDL_Color backgroundColor, SDL_FRect screenRect) {
         mRenderer = renderer;
@@ -87,5 +90,17 @@ struct UIElement {
             import std.stdio;
             SDL_RenderTexture(mRenderer, mTextTexture, null, &mTextRect);
         }
+    }
+
+    /// Set the handler to be called when this element is clicked
+    void SetOnClickHandler(void delegate(void*) f) {
+        mOnClickHandler = f;
+    }
+
+    /// Call the click handler function
+    void OnClick(void* gameApp) {
+        import std.stdio;
+        "good beans".writeln;
+        if (mOnClickHandler !is null) mOnClickHandler(gameApp);
     }
 }
