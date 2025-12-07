@@ -3,20 +3,17 @@
         {
             "name": "wheat",
             "growthTime": 10,
-            "yieldAmount": 3,
-            "spritePath": ""
+            "yieldAmount": 3
         },
         {
             "name": "carrot",
             "growthTime": 8,
-            "yieldAmount": 2,
-            "spritePath": ""
+            "yieldAmount": 2
         },
         {
-            "name": "corn",
+            "name": "tomato",
             "growthTime": 14,
-            "yieldAmount": 4,
-            "spritePath": ""
+            "yieldAmount": 4
         }
     ]
 }

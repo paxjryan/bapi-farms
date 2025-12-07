@@ -13,7 +13,7 @@ import components;
 import tilemap;
 import scene;
 
-enum EntityType { EMPTY, PLANT, ROCK }
+enum EntityType { EMPTY, PLANT, CROP, ROCK }
 
 /// TODO: THIS SHOULD BE A SCRIPT NOT A SUBCLASS
 /// Represents a game object contained within a tile of the garden

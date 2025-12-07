@@ -4,31 +4,28 @@
             "name": "fly",
             "type": "bothersome",
             "health": 3,
-            "speed": 2,
-            "height": 12.0,
-            "width": 12.0,
-            "plant_damage": 1,
-            "spritePath": ""
+            "speed": 120.0,
+            "height": 12,
+            "width": 12,
+            "plant_damage": 1
         },
         {
             "name": "slime",
             "type": "hostile",
             "health": 6,
-            "speed": 6,
-            "height": 32.0,
-            "width": 32.0,
+            "speed": 120.0,
+            "height": 32,
+            "width": 32,
             "plant_damage": 2,
-            "player_damage": 1,
-            "spritePath": ""
+            "player_damage": 1
         },
         {
             "name": "worm",
             "type": "friendly",
             "health": 0,
-            "speed": 1,
-            "height": 6.0,
-            "width": 6.0,
-            "spritePath": ""
+            "speed": 20.0,
+            "height": 6,
+            "width": 6
         }
     ]
 }
