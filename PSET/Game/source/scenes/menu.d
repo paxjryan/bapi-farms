@@ -33,16 +33,16 @@ Scene MakeMenuScene(SDL_Renderer* renderer) {
     // Initialize factory
     Factory.mScene = s;
 
-    // add some GUI elements for testing
-    UIElement startGameBut = new UIButton(renderer, SDL_FRect(300, 100, 300, 100), "Start Game");
+    // GUI elements
+    UIElement startGameBut = new UIButton(renderer, SDL_FRect(300, 100, 300, 100), "Start Game", 72);
     startGameBut.SetOnClickHandler(&GotoLevel1);
     s.mUIElements ~= startGameBut;
     
-    UIElement levelEditBut = new UIButton(renderer, SDL_FRect(300, 300, 300, 100), "Level Editor");
+    UIElement levelEditBut = new UIButton(renderer, SDL_FRect(300, 300, 300, 100), "Level Editor", 72);
     levelEditBut.SetOnClickHandler(&GotoLevelEditor);
     s.mUIElements ~= levelEditBut;
     
-    UIElement quitGameBut = new UIButton(renderer, SDL_FRect(300, 500, 300, 100), "Quit Game");
+    UIElement quitGameBut = new UIButton(renderer, SDL_FRect(300, 500, 300, 100), "Quit Game", 72);
     quitGameBut.SetOnClickHandler(&QuitGame);
     s.mUIElements ~= quitGameBut;
 

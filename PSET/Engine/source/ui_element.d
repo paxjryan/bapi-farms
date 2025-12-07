@@ -104,14 +104,14 @@ class UIElement {
 }
 
 class UIButton : UIElement {
-    this(SDL_Renderer* renderer, SDL_FRect screenRect, string text) {
+    this(SDL_Renderer* renderer, SDL_FRect screenRect, string text, int fontSize) {
         super(renderer, SDL_Color(0, 0, 0, 150), screenRect);
 
         SetUIElementText(
             text, 
             SDL_Color(255, 255, 255, 255), 
-            ResourceManager.LoadFontResource("scoreFont", 72), 
-            SDL_FRect(screenRect.x+10, screenRect.y+20, screenRect.w-10, screenRect.h-10)
+            ResourceManager.LoadFontResource("scoreFont", fontSize), 
+            SDL_FRect(screenRect.x+10, screenRect.y+(fontSize/4), screenRect.w-10, screenRect.h-(fontSize/4))
         );
     }
 }

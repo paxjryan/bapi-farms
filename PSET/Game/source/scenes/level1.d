@@ -9,6 +9,7 @@ module scenes.level1;
 import bindbc.sdl;
 import std.random, std.stdio;
 
+import gameapplication;
 import scene;
 import tilemap;
 import gameobject;
@@ -24,6 +25,8 @@ import enemies.enemytype;
 import factory;
 import crops.crop;
 import crops.croptype;
+
+import scenes.menu;
 
 Scene MakeLevel1Scene(SDL_Renderer* renderer) {
     Scene s = new Scene("level1"); 
@@ -55,17 +58,16 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer) {
         Factory.CreateRandomEnemy(renderer, enemyTypes[uniform(0, enemyTypes.length)], player);
     }
 
-    // add some GUI elements for testing
-    // uint screenX = 100;
-    // uint screenY = 10;
-    // UIElement uie = new UIElement(
-    //     renderer, 
-    //     SDL_Color(0, 0, 0, 100), 
-    //     SDL_FRect(screenX, screenY, 120, 120)
-    // );
-    // uie.SetUIElementTexture("uiTestSprite", SDL_FRect(13, 12, 22, 22));
-    // uie.SetUIElementText("hello!", SDL_Color(0, 0, 0, 255), ResourceManager.LoadFontResource("scoreFont", 72), SDL_FRect(screenX+10, screenY+20, 120, 72));
-    // s.mUIElements ~= uie;
+    // GUI elements
+    UIElement menuBut = new UIButton(renderer, SDL_FRect(850, 10, 100, 50), "Menu", 36);
+    menuBut.SetOnClickHandler(&GotoMenu);
+    s.mUIElements ~= menuBut;
 
     return s;
+}
+
+void GotoMenu(void* app) {
+    GameApplication* gameApp = cast(GameApplication*) app;
+	Scene menu = MakeMenuScene(gameApp.mRenderer);
+	gameApp.SetActiveScene(menu);
 }
