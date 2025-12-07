@@ -22,10 +22,10 @@ class TileEntity : GameObject {
 
     /// The position of this tile entity in the tile grid
     uint mRow, mCol;
-    TileMap mTileMap;
+    TileMap* mTileMap;
     Scene mScene;
 
-    this(string objectType, EntityType entityType, TileMap tileMap, Scene scene, int row, int col) {
+    this(string objectType, EntityType entityType, TileMap* tileMap, Scene scene, int row, int col) {
         mEntityType = entityType;
         mTileMap = tileMap;
         mScene = scene;
