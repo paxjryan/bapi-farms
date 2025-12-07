@@ -22,33 +22,31 @@ class BlockScript : ScriptComponent {
     }
 
     void OnCollision(GameObject* other) {
-        TransformComponent oTransform = cast(TransformComponent)other.GetComponent(ComponentType.TRANSFORM);
-        
-        if (oTransform is null) return;
+        auto otherTransform = cast(TransformComponent)other.GetComponent(ComponentType.TRANSFORM);
+        if (otherTransform is null) return;
 
-        auto oRect = oTransform.mRectangle;
-        auto mRect = mTransform.mRectangle;
-        float overlapX = (mRect.w / 2 + oRect.w / 2) - abs(mRect.x - oRect.x);
-        float overlapY = (mRect.h / 2 + oRect.h / 2) - abs(mRect.y - oRect.y);
+        auto ownerColl = cast(CollisionComponent)mOwner.GetComponent(ComponentType.COLLISION);
+        auto otherColl = cast(CollisionComponent)other.GetComponent(ComponentType.COLLISION);
+        if (ownerColl is null || otherColl is null) return;
 
-        if (overlapX < overlapY)
-        {
-            if (oRect.x > mRect.x){
-                oTransform.SetXPosition(mRect.x + mRect.w/2 + oRect.w/2);
+        auto ownerHit = ownerColl.GetHitbox();
+        auto otherHit = otherColl.GetHitbox();
+
+        float overlapX = (ownerHit.w / 2 + otherHit.w / 2) - abs(ownerHit.x - otherHit.x);
+        float overlapY = (ownerHit.h / 2 + otherHit.h / 2) - abs(ownerHit.y - otherHit.y);
+
+        if (overlapX < overlapY) {
+            if (otherHit.x > ownerHit.x) {
+                otherTransform.SetXPosition(ownerHit.x + ownerHit.w / 2 + otherHit.w / 2);
+            } else {
+                otherTransform.SetXPosition(ownerHit.x - ownerHit.w / 2 - otherHit.w / 2);
             }
-            else{
-                oTransform.SetXPosition(mRect.x - mRect.w/2 - oRect.w/2);
+        } else {
+            if (otherHit.y > ownerHit.y) {
+                otherTransform.SetYPosition(ownerHit.y + ownerHit.h / 2 + otherHit.h / 2);
+            } else {
+                otherTransform.SetYPosition(ownerHit.y - ownerHit.h / 2 - otherHit.h / 2);
             }
         }
-        else
-        {
-            if (oRect.y > mRect.y){
-                oTransform.SetYPosition(mRect.y + mRect.h/2 + oRect.h/2);
-            }
-            else{
-                oTransform.SetYPosition(mRect.y - mRect.h/2 - oRect.h/2);
-            }
-        }
-        
     }
 }

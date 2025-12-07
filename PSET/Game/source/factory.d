@@ -92,8 +92,8 @@ struct Factory
 
         // Transform
         auto transform = cast(TransformComponent) player.GetComponent(ComponentType.TRANSFORM);
-        transform.SetTransform(0, 0, 64, 64, 0, 0);
-        transform.RotateTo(270);
+        transform.SetTransform(0, 0, 160, 160, 0, 0);
+        transform.RotateTo(0);
         
         // Player script
         auto script = new PlayerScript(player);
