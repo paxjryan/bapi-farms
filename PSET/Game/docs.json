@@ -828,10 +828,17 @@
     "protection" : "private"
    },
    {
+    "name" : "std.conv",
+    "kind" : "import",
+    "line" : 16,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
     "name" : "MobType",
     "kind" : "enum",
     "protection" : "public",
-    "line" : 17,
+    "line" : 18,
     "char" : 1,
     "baseDeco" : "i",
     "members" : [
@@ -840,7 +847,7 @@
       "kind" : "enum member",
       "protection" : "public",
       "value" : "0",
-      "line" : 18,
+      "line" : 19,
       "char" : 5
      },
      {
@@ -848,7 +855,7 @@
       "kind" : "enum member",
       "protection" : "public",
       "value" : "1",
-      "line" : 19,
+      "line" : 20,
       "char" : 5
      },
      {
@@ -856,7 +863,7 @@
       "kind" : "enum member",
       "protection" : "public",
       "value" : "2",
-      "line" : 20,
+      "line" : 21,
       "char" : 5
      }
     ]
@@ -866,7 +873,7 @@
     "kind" : "class",
     "protection" : "public",
     "comment" : "Represents a static enemy type\n",
-    "line" : 24,
+    "line" : 25,
     "char" : 1,
     "members" : [
      {
@@ -874,7 +881,7 @@
       "kind" : "variable",
       "protection" : "private",
       "comment" : "< Enemy name\n",
-      "line" : 25,
+      "line" : 26,
       "char" : 20,
       "deco" : "Aya",
       "offset" : 16
@@ -884,7 +891,7 @@
       "kind" : "variable",
       "protection" : "private",
       "comment" : "< Enemy type: \"bothersome\" | \"hostile\" | \"friendly\"\n",
-      "line" : 26,
+      "line" : 27,
       "char" : 21,
       "deco" : "E7enemies9enemytype7MobType",
       "offset" : 32
@@ -894,7 +901,7 @@
       "kind" : "variable",
       "protection" : "private",
       "comment" : "< Health points; 0 = cannot be attacked\n",
-      "line" : 27,
+      "line" : 28,
       "char" : 17,
       "deco" : "i",
       "offset" : 36
@@ -904,7 +911,7 @@
       "kind" : "variable",
       "protection" : "private",
       "comment" : "< Movement speed\n",
-      "line" : 28,
+      "line" : 29,
       "char" : 19,
       "deco" : "f",
       "offset" : 40
@@ -914,7 +921,7 @@
       "kind" : "variable",
       "protection" : "private",
       "comment" : "< Damage dealt to plants (if applicable)\n",
-      "line" : 29,
+      "line" : 30,
       "char" : 17,
       "deco" : "i",
       "offset" : 44
@@ -924,19 +931,37 @@
       "kind" : "variable",
       "protection" : "private",
       "comment" : "< Damage dealt to player (if applicable)\n",
-      "line" : 30,
+      "line" : 31,
       "char" : 17,
       "deco" : "i",
       "offset" : 48
      },
      {
+      "name" : "mTransZoom",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 32,
+      "char" : 19,
+      "deco" : "f",
+      "offset" : 52
+     },
+     {
+      "name" : "mCollZoom",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 33,
+      "char" : 19,
+      "deco" : "f",
+      "offset" : 56
+     },
+     {
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 32,
+      "line" : 35,
       "char" : 5,
-      "deco" : "FAyaE7enemies9enemytype7MobTypeifiiZCQBgQBb9EnemyType",
-      "originalType" : "(string name, MobType mobType, int health, float speed, int plantDamage = 0, int playerDamage = 0)",
+      "deco" : "FAyaE7enemies9enemytype7MobTypeifiiffZCQBiQBd9EnemyType",
+      "originalType" : "(string name, MobType mobType, int health, float speed, int plantDamage = 0, int playerDamage = 0, float tZoom = 1, float cZoom = 1)",
       "parameters" : [
        {
         "name" : "name",
@@ -963,9 +988,19 @@
         "name" : "playerDamage",
         "deco" : "i",
         "default" : "0"
+       },
+       {
+        "name" : "tZoom",
+        "deco" : "f",
+        "default" : "1.0F"
+       },
+       {
+        "name" : "cZoom",
+        "deco" : "f",
+        "default" : "1.0F"
        }
       ],
-      "endline" : 40,
+      "endline" : 45,
       "endchar" : 5
      },
      {
@@ -973,67 +1008,87 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "@name Getters\n",
-      "line" : 43,
+      "line" : 48,
       "char" : 12,
       "deco" : "FZAya",
-      "endline" : 43,
+      "endline" : 48,
       "endchar" : 45
      },
      {
       "name" : "GetMobType",
       "kind" : "function",
       "protection" : "public",
-      "line" : 44,
+      "line" : 49,
       "char" : 13,
       "deco" : "FZE7enemies9enemytype7MobType",
-      "endline" : 44,
+      "endline" : 49,
       "endchar" : 49
      },
      {
       "name" : "GetHealth",
       "kind" : "function",
       "protection" : "public",
-      "line" : 45,
+      "line" : 50,
       "char" : 9,
       "deco" : "FZi",
-      "endline" : 45,
+      "endline" : 50,
       "endchar" : 47
      },
      {
       "name" : "GetSpeed",
       "kind" : "function",
       "protection" : "public",
-      "line" : 46,
+      "line" : 51,
       "char" : 11,
       "deco" : "FZf",
-      "endline" : 46,
+      "endline" : 51,
       "endchar" : 46
      },
      {
       "name" : "GetPlantDamage",
       "kind" : "function",
       "protection" : "public",
-      "line" : 47,
+      "line" : 52,
       "char" : 9,
       "deco" : "FZi",
-      "endline" : 47,
+      "endline" : 52,
       "endchar" : 52
      },
      {
       "name" : "GetPlayerDamage",
       "kind" : "function",
       "protection" : "public",
-      "line" : 48,
+      "line" : 53,
       "char" : 9,
       "deco" : "FZi",
-      "endline" : 48,
+      "endline" : 53,
       "endchar" : 53
+     },
+     {
+      "name" : "GetTransZoom",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 54,
+      "char" : 11,
+      "deco" : "FZf",
+      "endline" : 54,
+      "endchar" : 49
+     },
+     {
+      "name" : "GetCollZoom",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 55,
+      "char" : 11,
+      "deco" : "FZf",
+      "endline" : 55,
+      "endchar" : 47
      },
      {
       "name" : "LoadEnemiesFromJSON",
       "kind" : "function",
       "protection" : "public",
-      "line" : 50,
+      "line" : 57,
       "char" : 24,
       "storageClass" : [
        "static"
@@ -1045,7 +1100,7 @@
         "deco" : "Aya"
        }
       ],
-      "endline" : 109,
+      "endline" : 119,
       "endchar" : 5
      },
      {
@@ -1053,10 +1108,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Prints debug information about this enemy type\n",
-      "line" : 112,
+      "line" : 122,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 119,
+      "endline" : 129,
       "endchar" : 5
      }
     ]
@@ -1263,14 +1318,14 @@
         "deco" : "C5crops8croptype8CropType"
        }
       ],
-      "endline" : 56,
+      "endline" : 57,
       "endchar" : 5
      },
      {
       "name" : "CreateCropAt",
       "kind" : "function",
       "protection" : "public",
-      "line" : 58,
+      "line" : 59,
       "char" : 17,
       "storageClass" : [
        "static"
@@ -1294,14 +1349,14 @@
         "deco" : "C5crops8croptype8CropType"
        }
       ],
-      "endline" : 71,
+      "endline" : 72,
       "endchar" : 5
      },
      {
       "name" : "CreateRandomCrop",
       "kind" : "function",
       "protection" : "public",
-      "line" : 73,
+      "line" : 74,
       "char" : 17,
       "storageClass" : [
        "static"
@@ -1317,7 +1372,7 @@
         "deco" : "C5crops8croptype8CropType"
        }
       ],
-      "endline" : 79,
+      "endline" : 80,
       "endchar" : 5
      },
      {
@@ -1325,7 +1380,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Enemy Factory Methods\n",
-      "line" : 82,
+      "line" : 83,
       "char" : 18,
       "storageClass" : [
        "static"
@@ -1341,14 +1396,14 @@
         "deco" : "C7enemies9enemytype9EnemyType"
        }
       ],
-      "endline" : 116,
+      "endline" : 118,
       "endchar" : 5
      },
      {
       "name" : "CreateEnemyAt",
       "kind" : "function",
       "protection" : "public",
-      "line" : 118,
+      "line" : 120,
       "char" : 18,
       "storageClass" : [
        "static"
@@ -1372,14 +1427,14 @@
         "deco" : "C7enemies9enemytype9EnemyType"
        }
       ],
-      "endline" : 124,
+      "endline" : 127,
       "endchar" : 5
      },
      {
       "name" : "CreateRandomEnemy",
       "kind" : "function",
       "protection" : "public",
-      "line" : 126,
+      "line" : 129,
       "char" : 18,
       "storageClass" : [
        "static"
@@ -1399,7 +1454,7 @@
         "deco" : "C10gameobject10GameObject"
        }
       ],
-      "endline" : 140,
+      "endline" : 143,
       "endchar" : 5
      },
      {
@@ -1407,7 +1462,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Player factory methods\n",
-      "line" : 143,
+      "line" : 146,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1419,14 +1474,14 @@
         "deco" : "PS3sdl6render12SDL_Renderer"
        }
       ],
-      "endline" : 175,
+      "endline" : 177,
       "endchar" : 5
      },
      {
       "name" : "CreateBlock",
       "kind" : "function",
       "protection" : "public",
-      "line" : 177,
+      "line" : 179,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1454,14 +1509,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 200,
+      "endline" : 202,
       "endchar" : 5
      },
      {
       "name" : "CreatePlantingTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 202,
+      "line" : 204,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1493,7 +1548,7 @@
         "deco" : "i"
        }
       ],
-      "endline" : 225,
+      "endline" : 227,
       "endchar" : 5
      }
     ]
@@ -2065,93 +2120,107 @@
   "comment" : "@file: scripts/enemyscript.d\n",
   "members" : [
    {
-    "name" : "components.script_component",
+    "name" : "bindbc.sdl",
     "kind" : "import",
-    "line" : 4,
+    "line" : 3,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "enemies.enemy",
+    "name" : "components.script_component",
     "kind" : "import",
     "line" : 5,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "enemies.enemytype",
+    "name" : "enemies.enemy",
     "kind" : "import",
     "line" : 6,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "crops.crop",
+    "name" : "enemies.enemytype",
     "kind" : "import",
     "line" : 7,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "crops.croptype",
+    "name" : "crops.crop",
     "kind" : "import",
     "line" : 8,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "gameobject",
+    "name" : "crops.croptype",
     "kind" : "import",
     "line" : 9,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "std.math",
+    "name" : "gameobject",
     "kind" : "import",
     "line" : 10,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "std.random",
+    "name" : "std.math",
     "kind" : "import",
     "line" : 11,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "components.transform_component",
+    "name" : "std.random",
     "kind" : "import",
     "line" : 12,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "component",
+    "name" : "components.transform_component",
     "kind" : "import",
     "line" : 13,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "scripts.player_script",
+    "name" : "components.animation_component",
+    "kind" : "import",
+    "line" : 13,
+    "char" : 40,
+    "protection" : "private"
+   },
+   {
+    "name" : "component",
     "kind" : "import",
     "line" : 14,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "std.stdio",
+    "name" : "scripts.player_script",
     "kind" : "import",
     "line" : 15,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "scene",
+    "name" : "std.stdio",
     "kind" : "import",
     "line" : 16,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scene",
+    "kind" : "import",
+    "line" : 17,
     "char" : 8,
     "protection" : "private"
    },
@@ -2159,7 +2228,7 @@
     "name" : "VISION_RADIUS",
     "kind" : "variable",
     "protection" : "public",
-    "line" : 18,
+    "line" : 19,
     "char" : 12,
     "storageClass" : [
      "enum"
@@ -2171,7 +2240,7 @@
     "name" : "EnemyScript",
     "kind" : "class",
     "protection" : "public",
-    "line" : 20,
+    "line" : 21,
     "char" : 1,
     "base" : "components.script_component.ScriptComponent",
     "members" : [
@@ -2179,7 +2248,7 @@
       "name" : "mEnemy",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 21,
+      "line" : 22,
       "char" : 19,
       "deco" : "C7enemies5enemy5Enemy",
       "originalType" : "Enemy",
@@ -2189,7 +2258,7 @@
       "name" : "mScene",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 22,
+      "line" : 23,
       "char" : 19,
       "deco" : "C5scene5Scene",
       "originalType" : "Scene",
@@ -2199,7 +2268,7 @@
       "name" : "wanderTimer",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 23,
+      "line" : 24,
       "char" : 20,
       "deco" : "d",
       "init" : "0.0",
@@ -2209,7 +2278,7 @@
       "name" : "wanderDuration",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 24,
+      "line" : 25,
       "char" : 20,
       "deco" : "d",
       "init" : "0.0",
@@ -2219,7 +2288,7 @@
       "name" : "dirX",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 25,
+      "line" : 26,
       "char" : 19,
       "deco" : "f",
       "init" : "0.0F",
@@ -2229,7 +2298,7 @@
       "name" : "dirY",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 25,
+      "line" : 26,
       "char" : 29,
       "deco" : "f",
       "init" : "0.0F",
@@ -2239,7 +2308,7 @@
       "name" : "target",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 26,
+      "line" : 27,
       "char" : 24,
       "deco" : "C10gameobject10GameObject",
       "originalType" : "GameObject",
@@ -2250,7 +2319,7 @@
       "name" : "retargetTimer",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 27,
+      "line" : 28,
       "char" : 19,
       "deco" : "f",
       "init" : "0.0F",
@@ -2260,7 +2329,7 @@
       "name" : "attackTimer",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 28,
+      "line" : 29,
       "char" : 19,
       "deco" : "f",
       "init" : "0.0F",
@@ -2270,7 +2339,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 30,
+      "line" : 31,
       "char" : 5,
       "deco" : "FC7enemies5enemy5EnemyC5scene5SceneZC7scripts12enemy_script11EnemyScript",
       "originalType" : "(Enemy enemy, Scene scene)",
@@ -2284,14 +2353,14 @@
         "deco" : "C5scene5Scene"
        }
       ],
-      "endline" : 34,
+      "endline" : 35,
       "endchar" : 5
      },
      {
       "name" : "Update",
       "kind" : "function",
       "protection" : "public",
-      "line" : 37,
+      "line" : 38,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -2303,7 +2372,7 @@
         "deco" : "f"
        }
       ],
-      "endline" : 59,
+      "endline" : 60,
       "endchar" : 5,
       "overrides" : [
        "components.script_component.ScriptComponent.Update"
@@ -2313,7 +2382,7 @@
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 61,
+      "line" : 62,
       "char" : 10,
       "deco" : "FPC10gameobject10GameObjectZv",
       "parameters" : [
@@ -2322,14 +2391,14 @@
         "deco" : "PC10gameobject10GameObject"
        }
       ],
-      "endline" : 76,
+      "endline" : 77,
       "endchar" : 5
      },
      {
       "name" : "Wander",
       "kind" : "function",
       "protection" : "private",
-      "line" : 78,
+      "line" : 79,
       "char" : 18,
       "deco" : "FfZv",
       "parameters" : [
@@ -2338,24 +2407,24 @@
         "deco" : "f"
        }
       ],
-      "endline" : 94,
+      "endline" : 109,
       "endchar" : 5
      },
      {
       "name" : "FindClosestTarget",
       "kind" : "function",
       "protection" : "private",
-      "line" : 96,
+      "line" : 112,
       "char" : 24,
       "deco" : "FZC10gameobject10GameObject",
-      "endline" : 129,
+      "endline" : 145,
       "endchar" : 5
      },
      {
       "name" : "MoveTowardsTarget",
       "kind" : "function",
       "protection" : "private",
-      "line" : 131,
+      "line" : 147,
       "char" : 18,
       "deco" : "FC10gameobject10GameObjectfZv",
       "parameters" : [
@@ -2368,14 +2437,14 @@
         "deco" : "f"
        }
       ],
-      "endline" : 147,
+      "endline" : 170,
       "endchar" : 5
      },
      {
       "name" : "AttackTarget",
       "kind" : "function",
       "protection" : "private",
-      "line" : 149,
+      "line" : 173,
       "char" : 18,
       "deco" : "FC10gameobject10GameObjectZv",
       "parameters" : [
@@ -2384,7 +2453,51 @@
         "deco" : "C10gameobject10GameObject"
        }
       ],
-      "endline" : 169,
+      "endline" : 206,
+      "endchar" : 5
+     },
+     {
+      "name" : "GetDirectionAnimName",
+      "kind" : "function",
+      "protection" : "private",
+      "line" : 208,
+      "char" : 20,
+      "deco" : "FAyaffZQg",
+      "parameters" : [
+       {
+        "name" : "baseName",
+        "deco" : "Aya"
+       },
+       {
+        "name" : "dx",
+        "deco" : "f"
+       },
+       {
+        "name" : "dy",
+        "deco" : "f"
+       }
+      ],
+      "endline" : 228,
+      "endchar" : 5
+     },
+     {
+      "name" : "ApplyFlip",
+      "kind" : "function",
+      "protection" : "private",
+      "line" : 229,
+      "char" : 18,
+      "deco" : "FC10components19animation_component18AnimationComponentfZv",
+      "parameters" : [
+       {
+        "name" : "anim",
+        "deco" : "C10components19animation_component18AnimationComponent"
+       },
+       {
+        "name" : "dx",
+        "deco" : "f"
+       }
+      ],
+      "endline" : 234,
       "endchar" : 5
      }
     ]

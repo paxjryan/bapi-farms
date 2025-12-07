@@ -1,5 +1,6 @@
 /// @file: scripts/enemyscript.d
 module scripts.enemy_script;
+import bindbc.sdl;
 
 import components.script_component;
 import enemies.enemy;
@@ -9,7 +10,7 @@ import crops.croptype;
 import gameobject;
 import std.math;
 import std.random;
-import components.transform_component;
+import components.transform_component, components.animation_component;
 import component;
 import scripts.player_script;
 import std.stdio; // DEBUG
@@ -78,20 +79,35 @@ class EnemyScript : ScriptComponent {
     private void Wander(float deltaTime) {
         wanderTimer -= deltaTime;
         if(wanderTimer <= 0) {
-            // Pick new direction
             dirX = uniform(-1.0, 1.0);
             dirY = uniform(-1.0, 1.0);
             double length = sqrt(dirX*dirX + dirY*dirY);
-            if(length > 0) { dirX /= length; dirY /= length; } // normalize
+
+            if(length > 0) {
+                dirX /= length;
+                dirY /= length;
+            }
+
             wanderDuration = uniform(2.0, 10.0);
             wanderTimer = wanderDuration;
         }
 
-        // Move by speed * direction * dt
         float speed = mEnemy.GetType().GetSpeed();
-        TransformComponent tc = cast(TransformComponent)(mEnemy.GetComponent(ComponentType.TRANSFORM));
-        tc.SetPosition(tc.GetX() + cast(int)(dirX*speed*deltaTime), tc.GetY() + cast(int)(dirY*speed*deltaTime));
+        auto tc = cast(TransformComponent)mEnemy.GetComponent(ComponentType.TRANSFORM);
+
+        float oldX = tc.GetX();
+        float oldY = tc.GetY();
+
+        tc.SetPosition(oldX + dirX * speed * deltaTime,
+                    oldY + dirY * speed * deltaTime);
+
+        auto anim = cast(AnimationComponent)mEnemy.GetComponent(ComponentType.ANIMATION);
+
+        string animName = GetDirectionAnimName("idle", dirX, dirY);
+        ApplyFlip(anim, dirX);
+        anim.PlayAnimSequence(animName);
     }
+
 
     private GameObject FindClosestTarget() {
         GameObject closest = null;
@@ -129,11 +145,13 @@ class EnemyScript : ScriptComponent {
     }
 
     private void MoveTowardsTarget(GameObject tgt, float deltaTime) {
-        TransformComponent eTC = cast(TransformComponent)(mEnemy.GetComponent(ComponentType.TRANSFORM));
-        TransformComponent tTC = cast(TransformComponent)(tgt.GetComponent(ComponentType.TRANSFORM));
+        auto eTC = cast(TransformComponent)mEnemy.GetComponent(ComponentType.TRANSFORM);
+        auto tTC = cast(TransformComponent)tgt.GetComponent(ComponentType.TRANSFORM);
+
         float dx = tTC.GetX() - eTC.GetX();
         float dy = tTC.GetY() - eTC.GetY();
         float length = sqrt(dx*dx + dy*dy);
+
         if(length > 0) {
             dx /= length;
             dy /= length;
@@ -141,30 +159,77 @@ class EnemyScript : ScriptComponent {
 
         float speed = mEnemy.GetType().GetSpeed();
         eTC.SetPosition(
-            eTC.GetX() + cast(int)(dx*speed*deltaTime),
-            eTC.GetY() + cast(int)(dy*speed*deltaTime)
+            eTC.GetX() + dx * speed * deltaTime,
+            eTC.GetY() + dy * speed * deltaTime
         );
+
+        auto anim = cast(AnimationComponent)mEnemy.GetComponent(ComponentType.ANIMATION);
+        string animName = GetDirectionAnimName("moving", dx, dy);
+        ApplyFlip(anim, dirX);
+        anim.PlayAnimSequence(animName);
     }
 
+
     private void AttackTarget(GameObject tgt) {
-        // Check type of target
-        if(is(tgt : Crop)) {
+        auto eTC = cast(TransformComponent)mEnemy.GetComponent(ComponentType.TRANSFORM);
+        auto tTC = cast(TransformComponent)tgt.GetComponent(ComponentType.TRANSFORM);
+
+        float dx = tTC.GetX() - eTC.GetX();
+        float dy = tTC.GetY() - eTC.GetY();
+
+        float length = sqrt(dx*dx + dy*dy);
+        if (length > 0) {
+            dx /= length;
+            dy /= length;
+        }
+
+        auto anim = cast(AnimationComponent)mEnemy.GetComponent(ComponentType.ANIMATION);
+        ApplyFlip(anim, dirX);
+        anim.PlayAnimSequence(GetDirectionAnimName("attack", dx, dy));
+
+        if (is(tgt : Crop)) {
             auto crop = cast(Crop)tgt;
             int dmg = mEnemy.GetType().GetPlantDamage();
-            if(dmg > 0) {
-                // Reduce crop growth or "health"
+            if (dmg > 0) {
                 crop.Damage(dmg);
             }
-            return;
-        } 
-        if(tgt.GetType() == "player") {
+        }
+        else if (tgt.GetType() == "player") {
             int dmg = mEnemy.GetType().GetPlayerDamage();
-            if(dmg > 0) {
+            if (dmg > 0) {
                 auto script = cast(PlayerScript)(tgt.GetComponent(ComponentType.SCRIPT));
                 if (script !is null) {
                     script.TakeDamage(dmg);
                 }
             }
         }
+    }
+
+    private string GetDirectionAnimName(string baseName, float dx, float dy){
+
+        bool horizontal = fabs(dx) > fabs(dy);
+
+        string suffix;
+        
+        if (horizontal)
+        {
+            suffix = "_side";
+        }
+        else if (dy > 0)
+        {
+            suffix = "_up";
+        }
+        else
+        {
+            suffix = "_down";
+        }
+
+        return baseName ~ suffix;
+    }
+    private void ApplyFlip(AnimationComponent anim, float dx){
+        if (dx < 0)
+            anim.SetFlipMode(SDL_FLIP_HORIZONTAL);
+        else
+            anim.SetFlipMode(SDL_FLIP_NONE);
     }
 }

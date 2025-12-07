@@ -12,7 +12,9 @@
         "tomato": "./assets/sprites/Crops.bmp",
         "fly": "./assets/sprites/fly.bmp",
         "slime": "./assets/sprites/slime.bmp",
-        "worm": "./assets/sprites/worm.bmp"
+        "worm": "./assets/sprites/worm.bmp",
+        "shroom": "./assets/sprites/shroom.bmp",
+        "cow": "./assets/sprites/cow.bmp"
     },
     "AnimationData": {
         "background": "./assets/sprites/background.json",
@@ -25,7 +27,9 @@
         "tomato": "./assets/sprites/crops.json",
         "fly": "./assets/sprites/fly.json",
         "slime": "./assets/sprites/slime.json",
-        "worm": "./assets/sprites/worm.json"
+        "worm": "./assets/sprites/worm.json",
+        "shroom": "./assets/sprites/shroom.json",
+        "cow": "./assets/sprites/cow.json"
     },
     "Sounds": {
         "chomp": "./assets/audio/chomp.wav",

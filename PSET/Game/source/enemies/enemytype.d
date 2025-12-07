@@ -13,6 +13,7 @@ import std.json;
 import std.file;
 import std.array;
 import std.algorithm; // DEBUG
+import std.conv;
 
 enum MobType {
     Passive,
@@ -28,8 +29,10 @@ class EnemyType {
     private float mSpeed;          ///< Movement speed
     private int mPlantDamage;      ///< Damage dealt to plants (if applicable)
     private int mPlayerDamage;     ///< Damage dealt to player (if applicable)
+    private float mTransZoom;
+    private float mCollZoom;
 
-    this(string name, MobType mobType, int health, float speed, int plantDamage = 0, int playerDamage = 0) 
+    this(string name, MobType mobType, int health, float speed, int plantDamage = 0, int playerDamage = 0, float tZoom = 1, float cZoom = 1) 
     {
         mName = name;
         mMobType = mobType;
@@ -37,6 +40,8 @@ class EnemyType {
         mSpeed = speed;
         mPlantDamage = plantDamage;
         mPlayerDamage = playerDamage;
+        mTransZoom = tZoom;
+        mCollZoom = cZoom;
     }
 
     /// @name Getters
@@ -46,6 +51,8 @@ class EnemyType {
     float GetSpeed()        { return mSpeed; }
     int GetPlantDamage()    { return mPlantDamage; }
     int GetPlayerDamage()   { return mPlayerDamage; }
+    float GetTransZoom()   { return mTransZoom; }
+    float GetCollZoom()   { return mCollZoom; }
 
     static EnemyType[] LoadEnemiesFromJSON(string jsonPath) {
         EnemyType[] enemies;
@@ -59,6 +66,9 @@ class EnemyType {
                 string mobType = e["type"].str;
                 int health = cast(int) (e["health"].integer);
                 float speed = cast(float) (e["speed"].floating);
+                float tZoom = e["transZoom"].str.to!float;
+                float cZoom = e["collZoom"].str.to!float;
+
 
                 // Validate fields based on mob type
                 MobType mob;
@@ -99,7 +109,7 @@ class EnemyType {
                     player = cast(int)e["player_damage"].integer;
 
 
-                enemies ~= new EnemyType(name, mob, health, speed, plant, player);
+                enemies ~= new EnemyType(name, mob, health, speed, plant, player, tZoom, cZoom);
             }
         } catch (Exception ex) {
             writeln("Error loading enemies from JSON: ", ex.msg);

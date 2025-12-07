@@ -48,6 +48,7 @@ struct Factory
         // Animation component
         auto anim = new AnimationComponent(crop, renderer, mScene.mCamera, type.GetName() ~ "AnimData");
         crop.AddComponent!(ComponentType.ANIMATION)(anim);
+        anim.mCurrentAnimationName = (type.GetName() ~ "_seed");
 
         // Optionally, can add a collision component if needed for rendering/etc.
 
@@ -91,8 +92,9 @@ struct Factory
         auto anim = new AnimationComponent(enemy, renderer, mScene.mCamera, type.GetName() ~ "AnimData");
         enemy.AddComponent!(ComponentType.ANIMATION)(anim);
 
+        float zoom = enemy.GetType().GetCollZoom();
         // Collision component
-        auto collision = new CollisionComponent(enemy, 0, 0, 64, 64); // TODO: adjust size based on enemy type
+        auto collision = new CollisionComponent(enemy, 0, 0, cast (int) (64 * zoom), cast (int) (64 * zoom)); // TODO: adjust size based on enemy type
         enemy.AddComponent!(ComponentType.COLLISION)(collision);
         // TODO: Figure out why collisions cause a seg fault.
         foreach (script; enemy.GetScripts()) {
@@ -102,15 +104,15 @@ struct Factory
                 break;
             }
         }
-        // collision.SetCollideHandler((other, _) {
-        //     foreach (script; enemy.GetScripts()) {
-        //         auto enemyScript = cast(EnemyScript) script;
-        //         if (enemyScript !is null) {
-        //             enemyScript.OnCollision(other);
-        //             break;
-        //         }
-        //     }
-        // });        
+        collision.SetCollideHandler((other, _) {
+            foreach (script; enemy.GetScripts()) {
+                auto enemyScript = cast(EnemyScript) script;
+                if (enemyScript !is null) {
+                    enemyScript.OnCollision(other);
+                    break;
+                }
+            }
+        });        
         mScene.AddGameObject(enemy);
         return enemy;
     }
@@ -119,7 +121,8 @@ struct Factory
     {
         auto enemy = CreateEnemy(renderer, type);
         auto transform = cast(TransformComponent) enemy.GetComponent(ComponentType.TRANSFORM);
-        transform.SetTransform(cast(float)x - (WORLD_WIDTH / 2), cast(float)y - (WORLD_HEIGHT / 2), 64, 64); // TODO: adjust size based on enemy type
+        float zoom = enemy.GetType().GetTransZoom();
+        transform.SetTransform(cast(float)x - (WORLD_WIDTH / 2), cast(float)y - (WORLD_HEIGHT / 2), cast (int) 64 * zoom, cast (int) 64 * zoom); // TODO: adjust size based on enemy type
         return enemy;
     }
 
@@ -145,10 +148,9 @@ struct Factory
         GameObject player = new GameObject("player");
 
         // Transform
-        auto transform = cast(TransformComponent) player.GetComponent(ComponentType.TRANSFORM);
-        transform.SetTransform(0, 0, 160, 160, 0, 0);
-        transform.RotateTo(0);
-        
+        auto transform = new TransformComponent(player, 0, 0, 160, 160);
+        player.AddComponent!(ComponentType.TRANSFORM)(transform);
+
         // Player script
         auto script = new PlayerScript(player);
         player.AddComponent!(ComponentType.SCRIPT)(script);

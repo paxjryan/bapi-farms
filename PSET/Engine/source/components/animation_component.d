@@ -104,13 +104,8 @@ class AnimationComponent : IComponent{
 	/// Play the next frame in the sequence called animName, or switch to the first frame of that sequence if it was not already playing.
 	void PlayAnimSequence(string animName) {
 		if (animName != mCurrentAnimationName) {
-			writeln();
-			writeln(animName);
-			writeln(mOwner.GetType());
 			mCurrentAnimationName = animName;
-			writeln(mFrameNumbers);
 			mCurrentFramePlaying = mFrameNumbers[mCurrentAnimationName][0];
-
 		}
 	}
 

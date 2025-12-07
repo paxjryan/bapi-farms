@@ -46,7 +46,7 @@ class Crop : TileEntity {
     void UpdateGrowth(float deltaTime) {
         // Enforce growth to accumulate every second
         growthTimer += deltaTime;
-        if (growthTimer < 1.0f) return;
+        if (growthTimer < 2.0f) return;
         growthTimer = 0.0f;
         mCurrentGrowth++;
 
