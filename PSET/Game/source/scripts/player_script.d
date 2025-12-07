@@ -151,15 +151,16 @@ class MovementHelper {
 
     void ClampPosition(float worldWidth, float worldHeight) {
         TransformComponent transform = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
+        auto collisionBox = (cast(CollisionComponent)mOwner.GetComponent(ComponentType.COLLISION)).GetHitbox;
 
         float camXBound = worldWidth/2;
         float camYBound = worldHeight/2;
 
-        float x = transform.mRectangle.x;
-        float y = transform.mRectangle.y;
+        float x = collisionBox.x;
+        float y = collisionBox.y;
 
-        float w = transform.mRectangle.w;
-        float h = transform.mRectangle.h;
+        float w = collisionBox.w;
+        float h = collisionBox.h;
 
         if (x - w/2 < -camXBound){
             x = -camXBound + w/2;

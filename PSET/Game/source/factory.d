@@ -95,8 +95,22 @@ struct Factory
         auto collision = new CollisionComponent(enemy, 0, 0, 64, 64); // TODO: adjust size based on enemy type
         enemy.AddComponent!(ComponentType.COLLISION)(collision);
         // TODO: Figure out why collisions cause a seg fault.
-        // collision.SetCollideHandler((other, _) { (cast(EnemyScript)(enemy.GetComponent(ComponentType.SCRIPT))).OnCollision(other); });
-        
+        foreach (script; enemy.GetScripts()) {
+            auto enemyScript = cast(EnemyScript) script;
+            if (enemyScript !is null) {
+                collision.SetCollideHandler((other, _) { enemyScript.OnCollision(other); });
+                break;
+            }
+        }
+        // collision.SetCollideHandler((other, _) {
+        //     foreach (script; enemy.GetScripts()) {
+        //         auto enemyScript = cast(EnemyScript) script;
+        //         if (enemyScript !is null) {
+        //             enemyScript.OnCollision(other);
+        //             break;
+        //         }
+        //     }
+        // });        
         mScene.AddGameObject(enemy);
         return enemy;
     }

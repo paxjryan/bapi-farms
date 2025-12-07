@@ -10,7 +10,7 @@ import scripts.crop_script;
 import component;
 import std.json;
 import bindbc.sdl;
-import components.texture_component;
+import components.texture_component, components.animation_component;
 
 enum GrowthStage {
     Seed,
@@ -30,6 +30,7 @@ class Crop : TileEntity {
     this(CropType type, TileMap tilemap, Scene scene, int x, int y) {
         super(type.GetName(), EntityType.CROP, tilemap, scene, x, y);
         mType = type;
+        writeln(type.GetName());
         mHealth = type.GetHealth();
 
         mCurrentGrowth = 0;
@@ -51,12 +52,23 @@ class Crop : TileEntity {
 
         float ratio = cast(float)mCurrentGrowth / mType.GetGrowthTime();
 
+        auto anim = cast(AnimationComponent)this.GetComponent(ComponentType.ANIMATION);
+        if (anim is null) return;
+
         if      (ratio < 0.25) mStage = GrowthStage.Seed;
-        else if (ratio < 0.5) mStage = GrowthStage.Sprout;
+        else if (ratio < 0.5)  mStage = GrowthStage.Sprout;
         else if (ratio < 0.75) mStage = GrowthStage.Baby;
         else                   mStage = GrowthStage.Mature;
-    }
 
+        string stageName;
+        final switch (mStage) {
+            case GrowthStage.Seed:   stageName = "seed"; break;
+            case GrowthStage.Sprout: stageName = "sprout"; break;
+            case GrowthStage.Baby:   stageName = "baby"; break;
+            case GrowthStage.Mature: stageName = "mature"; break;
+        }
+        anim.PlayAnimSequence(mType.GetName()~"_"~stageName);
+    }
     int Harvest() {
         if (mStage == GrowthStage.Mature) {
             int yield = mType.GetYieldAmount();
