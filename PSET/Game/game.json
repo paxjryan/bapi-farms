@@ -6,14 +6,26 @@
         "draco": "./assets/sprites/draco.bmp",
         "fruit": "./assets/sprites/fruit.bmp",
         "fireball": "./assets/sprites/fireball.bmp",
-        "player": "./assets/sprites/Farmer_Bob.bmp"
+        "player": "./assets/sprites/Farmer_Bob.bmp",
+        "wheat": "./assets/sprites/wheat.bmp",
+        "carrot": "./assets/sprites/carrot.bmp",
+        "tomato": "./assets/sprites/tomato.bmp",
+        "fly": "./assets/sprites/fly.bmp",
+        "slime": "./assets/sprites/slime.bmp",
+        "worm": "./assets/sprites/worm.bmp"
     },
     "AnimationData": {
         "background": "./assets/sprites/background.json",
         "draco": "./assets/sprites/draco.json",
         "fruit": "./assets/sprites/fruit.json",
         "fireball": "./assets/sprites/fireball.json",
-        "player": "./assets/sprites/player.json"
+        "player": "./assets/sprites/player.json",
+        "wheat": "./assets/sprites/wheat.json",
+        "carrot": "./assets/sprites/carrot.json",
+        "tomato": "./assets/sprites/tomato.json",
+        "fly": "./assets/sprites/fly.json",
+        "slime": "./assets/sprites/slime.json",
+        "worm": "./assets/sprites/worm.json"
     },
     "Sounds": {
         "chomp": "./assets/audio/chomp.wav",

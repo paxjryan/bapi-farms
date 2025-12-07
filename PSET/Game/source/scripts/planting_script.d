@@ -63,7 +63,9 @@ class PlantingScript : ToolScript {
 
         // mGameApp.mScene.AddGameObject(plant);
 
-        Factory.CreateCrop(snapCoords[0], snapCoords[1]);
+
+        // Note: Commented out because factory method changed. Must also pass the renderer and the crop type.
+        // Factory.CreateCropAt(snapCoords[0], snapCoords[1]);
     }
 
 

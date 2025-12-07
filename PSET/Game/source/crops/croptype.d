@@ -12,14 +12,12 @@ class CropType {
         int mGrowthTime;
         int mYieldAmount;
         int mHealth;
-        string mSpritePath;
 
     public:
-        this(string name, int growthTime, int yieldAmount, string spritePath) {
+        this(string name, int growthTime, int yieldAmount) {
             mName = name;
             mGrowthTime = growthTime;
             mYieldAmount = yieldAmount;
-            mSpritePath = spritePath;
             mHealth = 100; // optional default
         }
 
@@ -28,7 +26,6 @@ class CropType {
         int GetGrowthTime()     { return mGrowthTime; }
         int GetYieldAmount()    { return mYieldAmount; }
         int GetHealth()         { return mHealth; }
-        string GetSpritePath()  { return mSpritePath; }
 
         /// Load CropTypes from JSON
         static CropType[] LoadCropsFromJSON(string jsonPath) {
@@ -42,8 +39,7 @@ class CropType {
                     crops ~= new CropType(
                         cropVal["name"].str,
                         cast(int) (cropVal["growthTime"].integer),
-                        cast(int) (cropVal["yieldAmount"].integer),
-                        cropVal["spritePath"].str
+                        cast(int) (cropVal["yieldAmount"].integer)
                     );
                 }
             } catch (Exception e) {
@@ -56,7 +52,6 @@ class CropType {
         void DebugPrint() {
             writeln("CropType: ", mName, 
                     ", growthTime: ", mGrowthTime,
-                    ", yieldAmount: ", mYieldAmount,
-                    ", sprite: ", mSpritePath);
+                    ", yieldAmount: ", mYieldAmount);
         }
 }

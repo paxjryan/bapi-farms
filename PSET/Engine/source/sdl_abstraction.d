@@ -27,6 +27,12 @@ shared static this(){
 			writeln("Falling back on Windows to find SDL2.dll");
 			ret = loadSDL("SDL2.dll");
 		}
+
+		// Alternate
+		// if(ret != LoadMsg.success){
+		// 	writeln("Falling back on Windows to find SDL2.dll");
+		// 	ret = loadSDL("SDL2.dll");
+		// }
 	}
 	version(OSX){
 		writeln("Searching for SDL on Mac");

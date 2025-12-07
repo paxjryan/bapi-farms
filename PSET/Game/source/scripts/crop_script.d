@@ -16,8 +16,6 @@ class CropScript : ScriptComponent {
 
     override void Update(float deltaTime) {
         // Simple growth update
-        mCrop.UpdateGrowth();
-
-        // Optionally: handle animation update here
+        mCrop.UpdateGrowth(deltaTime);
     }
 }

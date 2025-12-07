@@ -22,30 +22,21 @@ enum MobType {
 
 /// Represents a static enemy type
 class EnemyType {
-    
     private string mName;          ///< Enemy name
     private MobType mMobType;       ///< Enemy type: "bothersome" | "hostile" | "friendly"
     private int mHealth;           ///< Health points; 0 = cannot be attacked
     private float mSpeed;          ///< Movement speed
-    private float mHeight;         ///< Height in game units
-    private float mWidth;          ///< Width in game units
     private int mPlantDamage;      ///< Damage dealt to plants (if applicable)
     private int mPlayerDamage;     ///< Damage dealt to player (if applicable)
-    private string mSpritePath;    ///< Path to the sprite; empty = default SDL box
 
-    this(string name, MobType mobType, int health, float speed,
-         float height, float width,
-         int plantDamage = 0, int playerDamage = 0,
-         string spritePath = "") {
+    this(string name, MobType mobType, int health, float speed, int plantDamage = 0, int playerDamage = 0) 
+    {
         mName = name;
         mMobType = mobType;
         mHealth = health;
         mSpeed = speed;
-        mHeight = height;
-        mWidth = width;
         mPlantDamage = plantDamage;
         mPlayerDamage = playerDamage;
-        mSpritePath = spritePath;
     }
 
     /// @name Getters
@@ -53,11 +44,8 @@ class EnemyType {
     MobType GetMobType()     { return mMobType; }
     int GetHealth()         { return mHealth; }
     float GetSpeed()        { return mSpeed; }
-    float GetHeight()       { return mHeight; }
-    float GetWidth()        { return mWidth; }
     int GetPlantDamage()    { return mPlantDamage; }
     int GetPlayerDamage()   { return mPlayerDamage; }
-    string GetSpritePath()  { return mSpritePath; }
 
     static EnemyType[] LoadEnemiesFromJSON(string jsonPath) {
         EnemyType[] enemies;
@@ -70,46 +58,48 @@ class EnemyType {
                 string name = e["name"].str;
                 string mobType = e["type"].str;
                 int health = cast(int) (e["health"].integer);
-                int speed = cast(int) (e["speed"].integer);
-                float height = cast(float) (e["height"].floating);
-                float width = cast(float) (e["width"].floating);
-                string sprite = e["spritePath"].str;
-
-                int plantDamage = 0;
-                int playerDamage = 0;
+                float speed = cast(float) (e["speed"].floating);
 
                 // Validate fields based on mob type
-                MobType mobTypeEnum;
+                MobType mob;
                 switch(mobType) {
-                    case "bothersome":
-                        if (!("plant_damage" in e.object)) {
-                            writeln("ERROR: bothersome enemy '", name, "' missing plant_damage");
-                            continue;
-                        }
-                        plantDamage = cast(int) e["plant_damage"].integer;
-                        mobTypeEnum = MobType.Bothersome;
-                        break;
-                    case "hostile":
-                        if (!("plant_damage" in e.object) || !("player_damage" in e.object)) {
-                            writeln("ERROR: hostile enemy '", name, "' missing damage fields");
-                            continue;
-                        }
-                        plantDamage = cast(int) e["plant_damage"].integer;
-                        playerDamage = cast(int) e["player_damage"].integer;
-                        mobTypeEnum = MobType.Hostile;
-                        break;
-                    case "friendly":
-                        plantDamage = 0;
-                        playerDamage = 0;
-                        mobTypeEnum = MobType.Passive;
-                        break;
+                    case "bothersome": mob = MobType.Bothersome; break;
+                    case "hostile": mob = MobType.Hostile; break;
+                    case "friendly": mob = MobType.Passive; break;
                     default:
                         writeln("ERROR: unknown mob type '", mobType, "' for enemy '", name, "'");
                         continue;
                 }
+                
+                int plant = 0;
+                int player = 0;
 
-                enemies ~= new EnemyType(name, mobTypeEnum, health, speed,
-                                         height, width, plantDamage, playerDamage, sprite);
+                // Apply defaults based on mob type
+                final switch (mob) {
+                    case MobType.Bothersome:
+                        plant = 1;
+                        break;
+
+                    case MobType.Hostile:
+                        plant = 1;
+                        player = 1;
+                        break;
+
+                    case MobType.Passive:
+                        plant = 0;
+                        player = 0;
+                        break;
+                }
+
+                // Override defaults if JSON explicitly provides values
+                if ("plant_damage" in e.object)
+                    plant = cast(int)e["plant_damage"].integer;
+
+                if ("player_damage" in e.object)
+                    player = cast(int)e["player_damage"].integer;
+
+
+                enemies ~= new EnemyType(name, mob, health, speed, plant, player);
             }
         } catch (Exception ex) {
             writeln("Error loading enemies from JSON: ", ex.msg);
@@ -124,13 +114,7 @@ class EnemyType {
                 ", mobType: ", mMobType,
                 ", health: ", mHealth,
                 ", speed: ", mSpeed,
-                ", height: ", mHeight,
-                ", width: ", mWidth,
                 ", plantDamage: ", mPlantDamage,
-                ", playerDamage: ", mPlayerDamage,
-                ", sprite: ", mSpritePath);
+                ", playerDamage: ", mPlayerDamage);
     }
-
-    /// Returns true if the enemy should be rendered as a default SDL box
-    bool UseDefaultSprite() { return mSpritePath.length == 0; }
 }
