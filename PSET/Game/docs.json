@@ -27,21 +27,28 @@
     "protection" : "private"
    },
    {
+    "name" : "scenes.menu",
+    "kind" : "import",
+    "line" : 12,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
     "name" : "main",
     "kind" : "function",
     "protection" : "public",
     "comment" : "Entry point to program\n",
-    "line" : 14,
+    "line" : 15,
     "char" : 6,
     "deco" : "FZv",
-    "endline" : 21,
+    "endline" : 22,
     "endchar" : 1
    },
    {
     "name" : "_d_cmain!()",
     "kind" : "mixin",
     "protection" : "public",
-    "line" : 14,
+    "line" : 15,
     "char" : 6
    }
   ]
@@ -193,7 +200,7 @@
       "char" : 22,
       "deco" : "C5crops8croptype8CropType",
       "originalType" : "CropType",
-      "offset" : 3344
+      "offset" : 96
      },
      {
       "name" : "mCurrentGrowth",
@@ -202,7 +209,7 @@
       "line" : 24,
       "char" : 17,
       "deco" : "i",
-      "offset" : 3352
+      "offset" : 104
      },
      {
       "name" : "mHealth",
@@ -211,7 +218,7 @@
       "line" : 25,
       "char" : 17,
       "deco" : "i",
-      "offset" : 3356
+      "offset" : 108
      },
      {
       "name" : "mStage",
@@ -220,7 +227,7 @@
       "line" : 26,
       "char" : 25,
       "deco" : "E5crops4crop11GrowthStage",
-      "offset" : 3360
+      "offset" : 112
      },
      {
       "name" : "mX",
@@ -229,7 +236,7 @@
       "line" : 27,
       "char" : 17,
       "deco" : "i",
-      "offset" : 3364
+      "offset" : 116
      },
      {
       "name" : "mY",
@@ -238,7 +245,7 @@
       "line" : 27,
       "char" : 21,
       "deco" : "i",
-      "offset" : 3368
+      "offset" : 120
      },
      {
       "name" : "growthTimer",
@@ -247,7 +254,7 @@
       "line" : 28,
       "char" : 19,
       "deco" : "f",
-      "offset" : 3372
+      "offset" : 124
      },
      {
       "name" : "GetType",
@@ -263,8 +270,8 @@
       "protection" : "public",
       "line" : 30,
       "char" : 5,
-      "deco" : "FC5crops8croptype8CropTypeS7tilemap7TileMapC5scene5SceneiiZCQCg4crop4Crop",
-      "originalType" : "(CropType type, TileMap tilemap, Scene scene, int x, int y)",
+      "deco" : "FC5crops8croptype8CropTypePS7tilemap7TileMapC5scene5SceneiiZCQCh4crop4Crop",
+      "originalType" : "(CropType type, TileMap* tilemap, Scene scene, int x, int y)",
       "parameters" : [
        {
         "name" : "type",
@@ -272,7 +279,7 @@
        },
        {
         "name" : "tilemap",
-        "deco" : "S7tilemap7TileMap"
+        "deco" : "PS7tilemap7TileMap"
        },
        {
         "name" : "scene",
@@ -1632,6 +1639,204 @@
      }
     ],
     "endline" : 71,
+    "endchar" : 1
+   }
+  ]
+ },
+ {
+  "name" : "scenes.menu",
+  "kind" : "module",
+  "file" : "source/scenes/menu.d",
+  "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
+  "members" : [
+   {
+    "name" : "bindbc.sdl",
+    "kind" : "import",
+    "line" : 9,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.random",
+    "kind" : "import",
+    "line" : 10,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.stdio",
+    "kind" : "import",
+    "line" : 10,
+    "char" : 20,
+    "protection" : "private"
+   },
+   {
+    "name" : "gameapplication",
+    "kind" : "import",
+    "line" : 12,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scene",
+    "kind" : "import",
+    "line" : 13,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "tilemap",
+    "kind" : "import",
+    "line" : 14,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "gameobject",
+    "kind" : "import",
+    "line" : 15,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "engine_config",
+    "kind" : "import",
+    "line" : 16,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "ui_element",
+    "kind" : "import",
+    "line" : 17,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "resourcemanager",
+    "kind" : "import",
+    "line" : 18,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scripts.block_script",
+    "kind" : "import",
+    "line" : 20,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scripts.planting_script",
+    "kind" : "import",
+    "line" : 21,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "enemies.enemy",
+    "kind" : "import",
+    "line" : 22,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "enemies.enemytype",
+    "kind" : "import",
+    "line" : 23,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "factory",
+    "kind" : "import",
+    "line" : 25,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scenes.level1",
+    "kind" : "import",
+    "line" : 26,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "crops.crop",
+    "kind" : "import",
+    "line" : 27,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "crops.croptype",
+    "kind" : "import",
+    "line" : 28,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "MakeMenuScene",
+    "kind" : "function",
+    "protection" : "public",
+    "line" : 30,
+    "char" : 7,
+    "deco" : "FPS3sdl6render12SDL_RendererZC5scene5Scene",
+    "parameters" : [
+     {
+      "name" : "renderer",
+      "deco" : "PS3sdl6render12SDL_Renderer"
+     }
+    ],
+    "endline" : 50,
+    "endchar" : 1
+   },
+   {
+    "name" : "GotoLevel1",
+    "kind" : "function",
+    "protection" : "public",
+    "line" : 52,
+    "char" : 6,
+    "deco" : "FPvZv",
+    "parameters" : [
+     {
+      "name" : "app",
+      "deco" : "Pv"
+     }
+    ],
+    "endline" : 56,
+    "endchar" : 1
+   },
+   {
+    "name" : "GotoLevelEditor",
+    "kind" : "function",
+    "protection" : "public",
+    "line" : 58,
+    "char" : 6,
+    "deco" : "FPvZv",
+    "parameters" : [
+     {
+      "name" : "app",
+      "deco" : "Pv"
+     }
+    ],
+    "endline" : 61,
+    "endchar" : 1
+   },
+   {
+    "name" : "QuitGame",
+    "kind" : "function",
+    "protection" : "public",
+    "line" : 63,
+    "char" : 6,
+    "deco" : "FPvZv",
+    "parameters" : [
+     {
+      "name" : "app",
+      "deco" : "Pv"
+     }
+    ],
+    "endline" : 66,
     "endchar" : 1
    }
   ]

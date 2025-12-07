@@ -27,7 +27,7 @@ class Crop : TileEntity {
     private int mX, mY;
     private float growthTimer;
     alias GetType = GameObject.GetType;
-    this(CropType type, TileMap tilemap, Scene scene, int x, int y) {
+    this(CropType type, TileMap* tilemap, Scene scene, int x, int y) {
         super(type.GetName(), EntityType.CROP, tilemap, scene, x, y);
         mType = type;
         writeln(type.GetName());

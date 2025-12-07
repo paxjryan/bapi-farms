@@ -189,7 +189,8 @@ struct GameApplication {
         // SDL_FRect dstRect = SDL_FRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
         // SDL_RenderTexture(mRenderer, mBackgroundTexture, &srcRect, &dstRect);
 
-        mScene.mTileMap.Render(mRenderer);
+        if (mScene.mTileMap !is null)
+            mScene.mTileMap.Render(mRenderer);
 
         // Call render methods on object components
         // Modified from BuildingGameEngines/dlang/06_gameobject/full_component_with_factory/gameapplication.d

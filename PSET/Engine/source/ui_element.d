@@ -10,7 +10,7 @@ import bindbc.sdl;
 import resourcemanager;
 
 /// Struct for storing and rendering a UI element (textbox, button, hotbar).
-struct UIElement {
+class UIElement {
     /// Reference to gameapplication's renderer, for later adding textures or text to the UI element
     SDL_Renderer* mRenderer;
     /// Background color to draw behind text/texture/etc
@@ -35,7 +35,7 @@ struct UIElement {
     TTF_Font* mFont;
 
     /// Delegate to be called when this UI element is mouse clicked by the user
-    void delegate(void* gameApp) mOnClickHandler;
+    void function(void* gameApp) mOnClickHandler;
 
     /// Construct a UI element that is a rectangle with a solid background color. For transparent background rectangle, use backgroundColor with alpha of 0.
     this(SDL_Renderer* renderer, SDL_Color backgroundColor, SDL_FRect screenRect) {
@@ -93,14 +93,25 @@ struct UIElement {
     }
 
     /// Set the handler to be called when this element is clicked
-    void SetOnClickHandler(void delegate(void*) f) {
+    void SetOnClickHandler(void function(void*) f) {
         mOnClickHandler = f;
     }
 
     /// Call the click handler function
     void OnClick(void* gameApp) {
-        import std.stdio;
-        "good beans".writeln;
         if (mOnClickHandler !is null) mOnClickHandler(gameApp);
+    }
+}
+
+class UIButton : UIElement {
+    this(SDL_Renderer* renderer, SDL_FRect screenRect, string text) {
+        super(renderer, SDL_Color(0, 0, 0, 150), screenRect);
+
+        SetUIElementText(
+            text, 
+            SDL_Color(255, 255, 255, 255), 
+            ResourceManager.LoadFontResource("scoreFont", 72), 
+            SDL_FRect(screenRect.x+10, screenRect.y+20, screenRect.w-10, screenRect.h-10)
+        );
     }
 }

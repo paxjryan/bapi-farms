@@ -53,7 +53,7 @@ class Scene {
     /// The camera for the currently active scene.
     Camera* mCamera;
     /// The tilemap for the currently active scene (if any).
-    TileMap mTileMap;
+    TileMap* mTileMap;
     /// The UI elements to be displayed for the currently active scene.
-    UIElement*[] mUIElements;
+    UIElement[] mUIElements;
 }
