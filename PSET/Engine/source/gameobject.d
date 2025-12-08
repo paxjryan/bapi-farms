@@ -52,6 +52,18 @@ class GameObject {
         }
     }
 
+    /// Removes a non-script component from this GameObject.
+    /// Returns: true if removed, false if not found.
+    bool RemoveComponent(ComponentType compType)
+    {
+        if (compType in mComponents)
+        {
+            mComponents.remove(compType);
+            return true;
+        }
+        return false;
+    }
+
     void Input() { } 
     void Update() { }
     void Render(SDL_Renderer *renderer) { }
