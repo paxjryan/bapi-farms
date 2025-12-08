@@ -121,8 +121,6 @@ class ToolUseCommand : ICommand {
     }
 }
 
-
-
 class MovementHelper {
     private GameObject mOwner;
 

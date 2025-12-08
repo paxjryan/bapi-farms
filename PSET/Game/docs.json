@@ -3626,14 +3626,14 @@
     "name" : "MovementHelper",
     "kind" : "class",
     "protection" : "public",
-    "line" : 126,
+    "line" : 124,
     "char" : 1,
     "members" : [
      {
       "name" : "mOwner",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 127,
+      "line" : 125,
       "char" : 24,
       "deco" : "C10gameobject10GameObject",
       "originalType" : "GameObject",
@@ -3643,7 +3643,7 @@
       "name" : "mVelX",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 129,
+      "line" : 127,
       "char" : 11,
       "deco" : "f",
       "init" : "0.0F",
@@ -3653,7 +3653,7 @@
       "name" : "mVelY",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 130,
+      "line" : 128,
       "char" : 11,
       "deco" : "f",
       "init" : "0.0F",
@@ -3663,7 +3663,7 @@
       "name" : "mAccel",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 131,
+      "line" : 129,
       "char" : 11,
       "deco" : "f",
       "offset" : 32
@@ -3672,7 +3672,7 @@
       "name" : "mMaxSpeed",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 132,
+      "line" : 130,
       "char" : 11,
       "deco" : "f",
       "offset" : 36
@@ -3681,7 +3681,7 @@
       "name" : "mDrag",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 133,
+      "line" : 131,
       "char" : 11,
       "deco" : "f",
       "offset" : 40
@@ -3690,7 +3690,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 135,
+      "line" : 133,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectfffZC7scripts13player_script14MovementHelper",
       "originalType" : "(GameObject owner, float accel, float maxSpeed, float drag)",
@@ -3712,14 +3712,14 @@
         "deco" : "f"
        }
       ],
-      "endline" : 140,
+      "endline" : 138,
       "endchar" : 5
      },
      {
       "name" : "Move",
       "kind" : "function",
       "protection" : "public",
-      "line" : 142,
+      "line" : 140,
       "char" : 10,
       "deco" : "FfffZv",
       "parameters" : [
@@ -3736,14 +3736,14 @@
         "deco" : "f"
        }
       ],
-      "endline" : 163,
+      "endline" : 161,
       "endchar" : 5
      },
      {
       "name" : "ClampPosition",
       "kind" : "function",
       "protection" : "public",
-      "line" : 165,
+      "line" : 163,
       "char" : 10,
       "deco" : "FffZv",
       "parameters" : [
@@ -3756,7 +3756,7 @@
         "deco" : "f"
        }
       ],
-      "endline" : 194,
+      "endline" : 192,
       "endchar" : 5
      }
     ]
@@ -3765,14 +3765,14 @@
     "name" : "RotationHelper",
     "kind" : "class",
     "protection" : "public",
-    "line" : 196,
+    "line" : 194,
     "char" : 1,
     "members" : [
      {
       "name" : "mOwner",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 197,
+      "line" : 195,
       "char" : 24,
       "deco" : "C10gameobject10GameObject",
       "originalType" : "GameObject",
@@ -3782,7 +3782,7 @@
       "name" : "mRotation",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 198,
+      "line" : 196,
       "char" : 11,
       "deco" : "f",
       "init" : "0.0F",
@@ -3792,7 +3792,7 @@
       "name" : "mVelRotation",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 199,
+      "line" : 197,
       "char" : 11,
       "deco" : "f",
       "init" : "0.0F",
@@ -3802,7 +3802,7 @@
       "name" : "mAccelRotation",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 200,
+      "line" : 198,
       "char" : 11,
       "deco" : "f",
       "offset" : 32
@@ -3811,7 +3811,7 @@
       "name" : "mMaxRotationSpeed",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 201,
+      "line" : 199,
       "char" : 11,
       "deco" : "f",
       "offset" : 36
@@ -3820,7 +3820,7 @@
       "name" : "mDragRotation",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 202,
+      "line" : 200,
       "char" : 11,
       "deco" : "f",
       "offset" : 40
@@ -3829,7 +3829,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 204,
+      "line" : 202,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectfffZC7scripts13player_script14RotationHelper",
       "originalType" : "(GameObject owner, float accel, float maxSpeed, float drag)",
@@ -3851,14 +3851,14 @@
         "deco" : "f"
        }
       ],
-      "endline" : 209,
+      "endline" : 207,
       "endchar" : 5
      },
      {
       "name" : "SnapToDirection",
       "kind" : "function",
       "protection" : "public",
-      "line" : 211,
+      "line" : 209,
       "char" : 10,
       "deco" : "FffZv",
       "parameters" : [
@@ -3871,14 +3871,14 @@
         "deco" : "f"
        }
       ],
-      "endline" : 218,
+      "endline" : 216,
       "endchar" : 5
      },
      {
       "name" : "ForwardOffset",
       "kind" : "function",
       "protection" : "public",
-      "line" : 221,
+      "line" : 219,
       "char" : 13,
       "deco" : "FfZAf",
       "parameters" : [
@@ -3887,17 +3887,17 @@
         "deco" : "f"
        }
       ],
-      "endline" : 226,
+      "endline" : 224,
       "endchar" : 5
      },
      {
       "name" : "ApplyToTransform",
       "kind" : "function",
       "protection" : "public",
-      "line" : 229,
+      "line" : 227,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 242,
+      "endline" : 240,
       "endchar" : 5
      }
     ]
@@ -3906,14 +3906,14 @@
     "name" : "AnimationHelper",
     "kind" : "class",
     "protection" : "public",
-    "line" : 245,
+    "line" : 243,
     "char" : 1,
     "members" : [
      {
       "name" : "mOwner",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 246,
+      "line" : 244,
       "char" : 16,
       "deco" : "C10gameobject10GameObject",
       "originalType" : "GameObject",
@@ -3923,7 +3923,7 @@
       "name" : "mMovementHelper",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 247,
+      "line" : 245,
       "char" : 20,
       "deco" : "C7scripts13player_script14MovementHelper",
       "originalType" : "MovementHelper",
@@ -3933,7 +3933,7 @@
       "name" : "mRotationHelper",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 248,
+      "line" : 246,
       "char" : 20,
       "deco" : "C7scripts13player_script14RotationHelper",
       "originalType" : "RotationHelper",
@@ -3943,7 +3943,7 @@
       "name" : "mToolUseComm",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 249,
+      "line" : 247,
       "char" : 20,
       "deco" : "C7scripts13player_script14ToolUseCommand",
       "originalType" : "ToolUseCommand",
@@ -3953,7 +3953,7 @@
       "name" : "mToolCooldown",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 251,
+      "line" : 249,
       "char" : 9,
       "deco" : "i",
       "init" : "0",
@@ -3963,7 +3963,7 @@
       "name" : "mPendingToolAnim",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 252,
+      "line" : 250,
       "char" : 12,
       "deco" : "Aya",
       "offset" : 56
@@ -3972,7 +3972,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 254,
+      "line" : 252,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectC7scripts13player_script14MovementHelperCQBoQBj14RotationHelperZCQCmQCh15AnimationHelper",
       "originalType" : "(GameObject owner, MovementHelper movementHelper, RotationHelper rotationHelper)",
@@ -3990,14 +3990,14 @@
         "deco" : "C7scripts13player_script14RotationHelper"
        }
       ],
-      "endline" : 258,
+      "endline" : 256,
       "endchar" : 5
      },
      {
       "name" : "SetToolCommand",
       "kind" : "function",
       "protection" : "public",
-      "line" : 259,
+      "line" : 257,
       "char" : 10,
       "deco" : "FC7scripts13player_script8ICommandZv",
       "parameters" : [
@@ -4006,14 +4006,14 @@
         "deco" : "C7scripts13player_script8ICommand"
        }
       ],
-      "endline" : 261,
+      "endline" : 259,
       "endchar" : 5
      },
      {
       "name" : "PlayToolAnimation",
       "kind" : "function",
       "protection" : "public",
-      "line" : 263,
+      "line" : 261,
       "char" : 10,
       "deco" : "FAyaZv",
       "parameters" : [
@@ -4022,17 +4022,17 @@
         "deco" : "Aya"
        }
       ],
-      "endline" : 289,
+      "endline" : 287,
       "endchar" : 5
      },
      {
       "name" : "Update",
       "kind" : "function",
       "protection" : "public",
-      "line" : 291,
+      "line" : 289,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 329,
+      "endline" : 327,
       "endchar" : 5
      }
     ]
@@ -4041,14 +4041,14 @@
     "name" : "PlayerInputHandler",
     "kind" : "class",
     "protection" : "public",
-    "line" : 332,
+    "line" : 330,
     "char" : 1,
     "members" : [
      {
       "name" : "mPlayer",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 333,
+      "line" : 331,
       "char" : 26,
       "deco" : "C7scripts13player_script12PlayerScript",
       "originalType" : "PlayerScript",
@@ -4058,7 +4058,7 @@
       "name" : "mToolUseCoolDown",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 335,
+      "line" : 333,
       "char" : 19,
       "deco" : "f",
       "init" : "20.0F",
@@ -4068,7 +4068,7 @@
       "name" : "mToolUseTimer",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 336,
+      "line" : 334,
       "char" : 19,
       "deco" : "f",
       "init" : "0.0F",
@@ -4078,7 +4078,7 @@
       "name" : "mToolGrabCooldown",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 338,
+      "line" : 336,
       "char" : 19,
       "deco" : "f",
       "init" : "20.0F",
@@ -4088,7 +4088,7 @@
       "name" : "mToolGrabTimer",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 339,
+      "line" : 337,
       "char" : 19,
       "deco" : "f",
       "init" : "0.0F",
@@ -4098,7 +4098,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 342,
+      "line" : 340,
       "char" : 5,
       "deco" : "FC7scripts13player_script12PlayerScriptZCQBnQBi18PlayerInputHandler",
       "originalType" : "(PlayerScript player)",
@@ -4108,17 +4108,17 @@
         "deco" : "C7scripts13player_script12PlayerScript"
        }
       ],
-      "endline" : 344,
+      "endline" : 342,
       "endchar" : 5
      },
      {
       "name" : "HandleInput",
       "kind" : "function",
       "protection" : "public",
-      "line" : 346,
+      "line" : 344,
       "char" : 16,
       "deco" : "FZAC7scripts13player_script8ICommand",
-      "endline" : 373,
+      "endline" : 371,
       "endchar" : 5
      }
     ]
@@ -4127,7 +4127,7 @@
     "name" : "PlayerScript",
     "kind" : "class",
     "protection" : "public",
-    "line" : 376,
+    "line" : 374,
     "char" : 1,
     "base" : "components.script_component.ScriptComponent",
     "members" : [
@@ -4135,7 +4135,7 @@
       "name" : "mMoveUp",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 377,
+      "line" : 375,
       "char" : 14,
       "deco" : "C7scripts13player_script8ICommand",
       "originalType" : "ICommand",
@@ -4145,7 +4145,7 @@
       "name" : "mMoveDown",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 378,
+      "line" : 376,
       "char" : 14,
       "deco" : "C7scripts13player_script8ICommand",
       "originalType" : "ICommand",
@@ -4155,7 +4155,7 @@
       "name" : "mMoveLeft",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 379,
+      "line" : 377,
       "char" : 14,
       "deco" : "C7scripts13player_script8ICommand",
       "originalType" : "ICommand",
@@ -4165,7 +4165,7 @@
       "name" : "mMoveRight",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 380,
+      "line" : 378,
       "char" : 14,
       "deco" : "C7scripts13player_script8ICommand",
       "originalType" : "ICommand",
@@ -4175,7 +4175,7 @@
       "name" : "mRotateLeft",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 382,
+      "line" : 380,
       "char" : 14,
       "deco" : "C7scripts13player_script8ICommand",
       "originalType" : "ICommand",
@@ -4185,7 +4185,7 @@
       "name" : "mRotateRight",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 383,
+      "line" : 381,
       "char" : 14,
       "deco" : "C7scripts13player_script8ICommand",
       "originalType" : "ICommand",
@@ -4195,7 +4195,7 @@
       "name" : "mToolCommand",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 385,
+      "line" : 383,
       "char" : 14,
       "deco" : "C7scripts13player_script8ICommand",
       "originalType" : "ICommand",
@@ -4205,7 +4205,7 @@
       "name" : "mPickUpCommand",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 387,
+      "line" : 385,
       "char" : 14,
       "deco" : "C7scripts13player_script8ICommand",
       "originalType" : "ICommand",
@@ -4215,7 +4215,7 @@
       "name" : "mInputHandler",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 389,
+      "line" : 387,
       "char" : 24,
       "deco" : "C7scripts13player_script18PlayerInputHandler",
       "originalType" : "PlayerInputHandler",
@@ -4225,7 +4225,7 @@
       "name" : "mMovementHelper",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 390,
+      "line" : 388,
       "char" : 20,
       "deco" : "C7scripts13player_script14MovementHelper",
       "originalType" : "MovementHelper",
@@ -4235,7 +4235,7 @@
       "name" : "mRotationHelper",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 391,
+      "line" : 389,
       "char" : 20,
       "deco" : "C7scripts13player_script14RotationHelper",
       "originalType" : "RotationHelper",
@@ -4245,7 +4245,7 @@
       "name" : "mAnimationHelper",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 392,
+      "line" : 390,
       "char" : 21,
       "deco" : "C7scripts13player_script15AnimationHelper",
       "originalType" : "AnimationHelper",
@@ -4255,7 +4255,7 @@
       "name" : "mCollidingTool",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 394,
+      "line" : 392,
       "char" : 10,
       "deco" : "C5tools4tool4Tool",
       "originalType" : "Tool",
@@ -4266,7 +4266,7 @@
       "name" : "mHealth",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 396,
+      "line" : 394,
       "char" : 17,
       "deco" : "i",
       "init" : "10",
@@ -4276,7 +4276,7 @@
       "name" : "inventory",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 398,
+      "line" : 396,
       "char" : 18,
       "deco" : "AC10gameobject10GameObject",
       "offset" : 136
@@ -4285,7 +4285,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 400,
+      "line" : 398,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectZC7scripts13player_script12PlayerScript",
       "originalType" : "(GameObject owner)",
@@ -4295,14 +4295,14 @@
         "deco" : "C10gameobject10GameObject"
        }
       ],
-      "endline" : 417,
+      "endline" : 415,
       "endchar" : 5
      },
      {
       "name" : "Update",
       "kind" : "function",
       "protection" : "public",
-      "line" : 419,
+      "line" : 417,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -4314,7 +4314,7 @@
         "deco" : "f"
        }
       ],
-      "endline" : 465,
+      "endline" : 463,
       "endchar" : 5,
       "overrides" : [
        "components.script_component.ScriptComponent.Update"
@@ -4324,7 +4324,7 @@
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 468,
+      "line" : 466,
       "char" : 10,
       "deco" : "FPC10gameobject10GameObjectZv",
       "parameters" : [
@@ -4333,17 +4333,17 @@
         "deco" : "PC10gameobject10GameObject"
        }
       ],
-      "endline" : 475,
+      "endline" : 473,
       "endchar" : 5
      },
      {
       "name" : "CheckToolContinuedCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 477,
+      "line" : 475,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 491,
+      "endline" : 489,
       "endchar" : 5
      },
      {
@@ -4351,7 +4351,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Reduces player health\n",
-      "line" : 494,
+      "line" : 492,
       "char" : 10,
       "deco" : "FiZv",
       "parameters" : [
@@ -4360,7 +4360,7 @@
         "deco" : "i"
        }
       ],
-      "endline" : 500,
+      "endline" : 498,
       "endchar" : 5
      },
      {
@@ -4368,10 +4368,10 @@
       "kind" : "function",
       "protection" : "private",
       "comment" : "Called when player dies\n",
-      "line" : 503,
+      "line" : 501,
       "char" : 18,
       "deco" : "FZv",
-      "endline" : 506,
+      "endline" : 504,
       "endchar" : 5
      },
      {
@@ -4379,10 +4379,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Get current health\n",
-      "line" : 509,
+      "line" : 507,
       "char" : 9,
       "deco" : "FZi",
-      "endline" : 509,
+      "endline" : 507,
       "endchar" : 39
      }
     ]
