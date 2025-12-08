@@ -19,7 +19,8 @@ import engine_config;
 import scripts.tool_script;
 import tools.tool;
 import tools.tooltype;
-
+import enemies.enemy;
+import enemies.enemytype;
 
 interface ICommand {
     void Execute();
