@@ -58,6 +58,8 @@ class PickUpCommand : ICommand {
         }
         auto tool = mUseToolCommand.mTool;
         auto toolTrans = cast(TransformComponent) tool.GetComponent(ComponentType.TRANSFORM);
+        auto toolAnim = cast(AnimationComponent) tool.GetComponent(ComponentType.ANIMATION);
+        toolAnim.willRender = true;
 
         toolTrans.RotateTo(0);
 
@@ -108,8 +110,10 @@ class ToolUseCommand : ICommand {
             auto toolScript = cast(ToolScript)tool;
             if (toolScript !is null) {
                 toolScript.UseTool();
-                // string name = mTool.GetType().GetName();
-                // mAnimHelper.PlayToolAnimation(name);
+                auto type = mTool.GetType(); 
+                auto name = type.GetName();
+                writeln(name);
+                mAnimHelper.PlayToolAnimation(name);
                 break;
             }
         }
@@ -237,33 +241,72 @@ class RotationHelper {
 }
 
 class AnimationHelper {
-    private GameObject mOwner;
-    private MovementHelper mMovementHelper;
-    private RotationHelper mRotationHelper;
+    GameObject mOwner;
+    MovementHelper mMovementHelper;
+    RotationHelper mRotationHelper;
+    ToolUseCommand mToolUseComm;
+
+    int mToolCooldown = 0;
+    string mPendingToolAnim;
 
     this(GameObject owner, MovementHelper movementHelper, RotationHelper rotationHelper) {
         mOwner = owner;
         mMovementHelper = movementHelper;
         mRotationHelper = rotationHelper;
     }
+    void SetToolCommand(ICommand set){
+        mToolUseComm = cast (ToolUseCommand) set;
+    }
+
+    void PlayToolAnimation(string toolName) {
+        AnimationComponent anim = cast(AnimationComponent)mOwner.GetComponent(ComponentType.ANIMATION);
+        if (anim is null) return;
+
+        float rot = mRotationHelper.mRotation;
+        string direction;
+        SDL_FlipMode flip = SDL_FLIP_NONE;
+
+        if (rot >= 315 || rot < 45) direction = "side";
+        else if (rot >= 45 && rot < 135) direction = "up";
+        else if (rot >= 135 && rot < 225) {
+            direction = "side";
+            flip = SDL_FLIP_HORIZONTAL;
+        } else direction = "down";
+
+        anim.SetFlipMode(flip);
+
+        mPendingToolAnim = toolName ~ "_" ~ direction;
+        mToolCooldown = 10;
+
+        anim.PlayAnimSequence(mPendingToolAnim);
+
+        if(mToolUseComm.mTool !is null){
+            AnimationComponent an = cast(AnimationComponent)mToolUseComm.mTool.GetComponent(ComponentType.ANIMATION);
+            an.willRender = false;
+        }
+    }
 
     void Update() {
         AnimationComponent anim = cast(AnimationComponent)mOwner.GetComponent(ComponentType.ANIMATION);
         if (anim is null) return;
+
+        if (mToolCooldown > 0) {
+            mToolCooldown--;
+            return;
+        }
 
         float velX = mMovementHelper.mVelX;
         float velY = mMovementHelper.mVelY;
         float speed = sqrt(velX * velX + velY * velY);
 
         float rot = mRotationHelper.mRotation;
-
         string newAnim;
         SDL_FlipMode flip = SDL_FLIP_NONE;
 
         bool isMoving = speed > 1;
-        if (rot >= 315 || rot < 45) { 
+
+        if (rot >= 315 || rot < 45) {
             newAnim = isMoving ? "walk_side" : "idle_side";
-            flip = SDL_FLIP_NONE;
         } else if (rot >= 45 && rot < 135) {
             newAnim = isMoving ? "walk_up" : "idle_up";
         } else if (rot >= 135 && rot < 225) {
@@ -272,29 +315,17 @@ class AnimationHelper {
         } else {
             newAnim = isMoving ? "walk_down" : "idle_down";
         }
+
         anim.SetFlipMode(flip);
         anim.PlayAnimSequence(newAnim);
-    }
-    void PlayToolAnimation(string toolName) {
-        AnimationComponent anim = cast(AnimationComponent)mOwner.GetComponent(ComponentType.ANIMATION);
-        if (anim is null) return;
-
-        float rot = mRotationHelper.mRotation;
-        string direction;
-
-        if (rot >= 315 || rot < 45) direction = "side";
-        else if (rot >= 45 && rot < 135) direction = "up";
-        else if (rot >= 135 && rot < 225) direction = "side";
-        else direction = "down";
-
-        SDL_FlipMode flip = SDL_FLIP_NONE;
-        if ((rot >= 135 && rot < 225)) flip = SDL_FLIP_HORIZONTAL;
-
-        anim.SetFlipMode(flip);
-        anim.PlayAnimSequence(toolName ~ "_" ~ direction);
+        
+        if(mToolUseComm.mTool !is null){
+            AnimationComponent an = cast(AnimationComponent)mToolUseComm.mTool.GetComponent(ComponentType.ANIMATION);
+            an.willRender = true;
+            an.SetFlipMode(flip);
+        }
     }
 }
-
 
 class PlayerInputHandler {
     private PlayerScript mPlayer;
@@ -373,12 +404,12 @@ class PlayerScript : ScriptComponent {
         mRotateLeft = new RotateCommand(owner, -1);
         mRotateRight = new RotateCommand(owner, 1);
         mRotationHelper = new RotationHelper(owner, 2, 8, .6);
-        mToolCommand = new ToolUseCommand(owner, 64, mRotationHelper, mAnimationHelper);
-
         mInputHandler = new PlayerInputHandler(this);
         mMovementHelper = new MovementHelper(owner, 2, 8, .9);
         mAnimationHelper = new AnimationHelper(owner, mMovementHelper, mRotationHelper);
 
+        mToolCommand = new ToolUseCommand(owner, 64, mRotationHelper, mAnimationHelper);
+        mAnimationHelper.SetToolCommand(mToolCommand);
     }
 
     override void Update(float deltaTime) {

@@ -35,6 +35,8 @@ class AnimationComponent : IComponent{
 
 	Camera*	mCamera;
 
+	bool willRender = true;
+
     // Stateful information about the current animation sequence that is playing
 	/// Name of the animation currently playing (e.g. "idle")
     string mCurrentAnimationName = "";
@@ -129,7 +131,7 @@ class AnimationComponent : IComponent{
 		// The point around which to rotate the object
 		SDL_FPoint rotateCenter = SDL_FPoint(mTransformRef.w/2 + mTransformRef.centerXOffset, 
 											 mTransformRef.h/2 + mTransformRef.centerYOffset);
-
+		if (willRender)
         SDL_RenderTextureRotated(
 			mRendererRef, 
 			mTextureRef, 
