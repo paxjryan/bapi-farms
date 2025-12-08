@@ -9,6 +9,7 @@ import bindbc.sdl;
 import std.stdio;
 
 import engine_config;
+import sdl_abstraction;
 
 import sound;
 
@@ -23,6 +24,8 @@ struct ResourceManager {
             SDL_Surface* mSurface = SDL_LoadBMP(filepath);
             SDL_Texture* mTexture = SDL_CreateTextureFromSurface(renderer, mSurface);
             SDL_DestroySurface(mSurface);
+            // Set texture scale mode to nearest neighbor for pixel-perfect rendering
+            SDL_SetTextureScaleMode(mTexture, SDL_SCALEMODE_NEAREST);
             mTextureResourceMap[filepath] = mTexture;
         }
     
@@ -32,12 +35,19 @@ struct ResourceManager {
     /// Load a font resource with a certain name (resourceName~"Font"), with a certain font size.
     static TTF_Font* LoadFontResource(string resourceName, int fontSize) {
         import std.string;
+        
+        // Check if TTF is loaded before attempting to use it
+        if (!isTTFLoaded()) {
+            writeln("error: TTF library not loaded, cannot load font resource: ", resourceName);
+            return null;
+        }
+        
         const char* filepath = mResourceNames[resourceName].toStringz;
 
         if (filepath !in mFontResourceMap) {
             TTF_Font* font = TTF_OpenFont(filepath, fontSize);
             if (font is null) {
-                writeln("error loading UI font");
+                writeln("error loading UI font: ", filepath);
             }
             mFontResourceMap[filepath] = font;
         }

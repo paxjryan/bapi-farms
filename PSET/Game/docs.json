@@ -1735,22 +1735,6 @@
     ],
     "endline" : 76,
     "endchar" : 1
-   },
-   {
-    "name" : "GotoMenu",
-    "kind" : "function",
-    "protection" : "public",
-    "line" : 78,
-    "char" : 6,
-    "deco" : "FPvZv",
-    "parameters" : [
-     {
-      "name" : "app",
-      "deco" : "Pv"
-     }
-    ],
-    "endline" : 82,
-    "endchar" : 1
    }
   ]
  },
@@ -1768,17 +1752,10 @@
     "protection" : "private"
    },
    {
-    "name" : "std.random",
+    "name" : "std.json",
     "kind" : "import",
     "line" : 10,
     "char" : 8,
-    "protection" : "private"
-   },
-   {
-    "name" : "std.stdio",
-    "kind" : "import",
-    "line" : 10,
-    "char" : 20,
     "protection" : "private"
    },
    {
@@ -1796,93 +1773,23 @@
     "protection" : "private"
    },
    {
-    "name" : "tilemap",
+    "name" : "factory",
     "kind" : "import",
     "line" : 14,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "gameobject",
+    "name" : "scenes.menu_config",
     "kind" : "import",
     "line" : 15,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "engine_config",
+    "name" : "scenes.menu_handlers",
     "kind" : "import",
     "line" : 16,
-    "char" : 8,
-    "protection" : "private"
-   },
-   {
-    "name" : "ui_element",
-    "kind" : "import",
-    "line" : 17,
-    "char" : 8,
-    "protection" : "private"
-   },
-   {
-    "name" : "resourcemanager",
-    "kind" : "import",
-    "line" : 18,
-    "char" : 8,
-    "protection" : "private"
-   },
-   {
-    "name" : "scripts.block_script",
-    "kind" : "import",
-    "line" : 20,
-    "char" : 8,
-    "protection" : "private"
-   },
-   {
-    "name" : "scripts.tool_script",
-    "kind" : "import",
-    "line" : 21,
-    "char" : 8,
-    "protection" : "private"
-   },
-   {
-    "name" : "enemies.enemy",
-    "kind" : "import",
-    "line" : 22,
-    "char" : 8,
-    "protection" : "private"
-   },
-   {
-    "name" : "enemies.enemytype",
-    "kind" : "import",
-    "line" : 23,
-    "char" : 8,
-    "protection" : "private"
-   },
-   {
-    "name" : "factory",
-    "kind" : "import",
-    "line" : 25,
-    "char" : 8,
-    "protection" : "private"
-   },
-   {
-    "name" : "scenes.level1",
-    "kind" : "import",
-    "line" : 26,
-    "char" : 8,
-    "protection" : "private"
-   },
-   {
-    "name" : "crops.crop",
-    "kind" : "import",
-    "line" : 27,
-    "char" : 8,
-    "protection" : "private"
-   },
-   {
-    "name" : "crops.croptype",
-    "kind" : "import",
-    "line" : 28,
     "char" : 8,
     "protection" : "private"
    },
@@ -1890,7 +1797,8 @@
     "name" : "MakeMenuScene",
     "kind" : "function",
     "protection" : "public",
-    "line" : 30,
+    "comment" : "Create and configure the menu scene\n",
+    "line" : 19,
     "char" : 7,
     "deco" : "FPS3sdl6render12SDL_RendererZC5scene5Scene",
     "parameters" : [
@@ -1899,14 +1807,347 @@
       "deco" : "PS3sdl6render12SDL_Renderer"
      }
     ],
-    "endline" : 50,
+    "endline" : 40,
+    "endchar" : 1
+   },
+   {
+    "name" : "GotoMenu",
+    "kind" : "function",
+    "protection" : "public",
+    "comment" : "Handler to return to menu from other scenes\n",
+    "line" : 43,
+    "char" : 6,
+    "deco" : "FPvZv",
+    "parameters" : [
+     {
+      "name" : "app",
+      "deco" : "Pv"
+     }
+    ],
+    "endline" : 47,
+    "endchar" : 1
+   }
+  ]
+ },
+ {
+  "name" : "scenes.menu_config",
+  "kind" : "module",
+  "file" : "source/scenes/menu_config.d",
+  "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
+  "members" : [
+   {
+    "name" : "bindbc.sdl",
+    "kind" : "import",
+    "line" : 9,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.json",
+    "kind" : "import",
+    "line" : 10,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.stdio",
+    "kind" : "import",
+    "line" : 11,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.algorithm",
+    "kind" : "import",
+    "line" : 12,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "engine_config",
+    "kind" : "import",
+    "line" : 13,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "ui_element",
+    "kind" : "import",
+    "line" : 14,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "resourcemanager",
+    "kind" : "import",
+    "line" : 15,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "getFloat",
+    "kind" : "function",
+    "protection" : "public",
+    "comment" : "Helper to get float from JSON (handles both integer and float)\n",
+    "line" : 18,
+    "char" : 7,
+    "deco" : "FS3std4json9JSONValueZf",
+    "parameters" : [
+     {
+      "name" : "val",
+      "deco" : "S3std4json9JSONValue"
+     }
+    ],
+    "endline" : 24,
+    "endchar" : 1
+   },
+   {
+    "name" : "parseColor",
+    "kind" : "function",
+    "protection" : "public",
+    "comment" : "Parse color array from JSON\n",
+    "line" : 27,
+    "char" : 11,
+    "deco" : "FS3std4json9JSONValueZS3sdl6pixels10SDL_Colour",
+    "originalType" : "SDL_Color(JSONValue colorArray)",
+    "parameters" : [
+     {
+      "name" : "colorArray",
+      "deco" : "S3std4json9JSONValue"
+     }
+    ],
+    "endline" : 35,
+    "endchar" : 1
+   },
+   {
+    "name" : "loadMenuConfig",
+    "kind" : "function",
+    "protection" : "public",
+    "comment" : "Load menu configuration from JSON\n",
+    "line" : 38,
+    "char" : 11,
+    "deco" : "FAyaZS3std4json9JSONValue",
+    "parameters" : [
+     {
+      "name" : "configPath",
+      "deco" : "Aya",
+      "default" : "\"./assets/menu_config.json\""
+     }
+    ],
+    "endline" : 42,
+    "endchar" : 1
+   },
+   {
+    "name" : "createMenuBackground",
+    "kind" : "function",
+    "protection" : "public",
+    "comment" : "Create background UI element from config\n",
+    "line" : 45,
+    "char" : 11,
+    "deco" : "FPS3sdl6render12SDL_RendererS3std4json9JSONValueZC10ui_element9UIElement",
+    "parameters" : [
+     {
+      "name" : "renderer",
+      "deco" : "PS3sdl6render12SDL_Renderer"
+     },
+     {
+      "name" : "config",
+      "deco" : "S3std4json9JSONValue"
+     }
+    ],
+    "endline" : 62,
+    "endchar" : 1
+   },
+   {
+    "name" : "ButtonLayout",
+    "kind" : "struct",
+    "protection" : "public",
+    "comment" : "Calculate button dimensions and centered X position\n",
+    "line" : 65,
+    "char" : 1,
+    "members" : [
+     {
+      "name" : "width",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 66,
+      "char" : 11,
+      "deco" : "f",
+      "offset" : 0
+     },
+     {
+      "name" : "height",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 67,
+      "char" : 11,
+      "deco" : "f",
+      "offset" : 4
+     },
+     {
+      "name" : "x",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 68,
+      "char" : 11,
+      "deco" : "f",
+      "offset" : 8
+     }
+    ]
+   },
+   {
+    "name" : "calculateButtonLayout",
+    "kind" : "function",
+    "protection" : "public",
+    "line" : 71,
+    "char" : 14,
+    "deco" : "FS3std4json9JSONValueZS6scenes11menu_config12ButtonLayout",
+    "parameters" : [
+     {
+      "name" : "buttonTemplate",
+      "deco" : "S3std4json9JSONValue"
+     }
+    ],
+    "endline" : 77,
+    "endchar" : 1
+   },
+   {
+    "name" : "createMenuButton",
+    "kind" : "function",
+    "protection" : "public",
+    "comment" : "Create a button from config\n",
+    "line" : 80,
+    "char" : 11,
+    "deco" : "FPS3sdl6render12SDL_RendererS3std4json9JSONValueQuS6scenes11menu_config12ButtonLayoutPFPvZvZC10ui_element9UIElement",
+    "parameters" : [
+     {
+      "name" : "renderer",
+      "deco" : "PS3sdl6render12SDL_Renderer"
+     },
+     {
+      "name" : "buttonConfig",
+      "deco" : "S3std4json9JSONValue"
+     },
+     {
+      "name" : "buttonTemplate",
+      "deco" : "S3std4json9JSONValue"
+     },
+     {
+      "name" : "layout",
+      "deco" : "S6scenes11menu_config12ButtonLayout"
+     },
+     {
+      "name" : "clickHandler",
+      "deco" : "PFPvZv"
+     }
+    ],
+    "endline" : 107,
+    "endchar" : 1
+   }
+  ]
+ },
+ {
+  "name" : "scenes.menu_handlers",
+  "kind" : "module",
+  "file" : "source/scenes/menu_handlers.d",
+  "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
+  "members" : [
+   {
+    "name" : "bindbc.sdl",
+    "kind" : "import",
+    "line" : 9,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.stdio",
+    "kind" : "import",
+    "line" : 10,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.process",
+    "kind" : "import",
+    "line" : 11,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.file",
+    "kind" : "import",
+    "line" : 12,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.path",
+    "kind" : "import",
+    "line" : 13,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "gameapplication",
+    "kind" : "import",
+    "line" : 15,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scene",
+    "kind" : "import",
+    "line" : 16,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scenes.level1",
+    "kind" : "import",
+    "line" : 17,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "sTileEditorPid",
+    "kind" : "variable",
+    "protection" : "public",
+    "line" : 20,
+    "char" : 12,
+    "storageClass" : [
+     "static"
+    ],
+    "deco" : "C3std7process3Pid",
+    "originalType" : "Pid"
+   },
+   {
+    "name" : "sIsEditorRunning",
+    "kind" : "variable",
+    "protection" : "public",
+    "line" : 21,
+    "char" : 13,
+    "storageClass" : [
+     "static"
+    ],
+    "deco" : "b",
+    "init" : "false"
+   },
+   {
+    "name" : "getMenuHandlers",
+    "kind" : "function",
+    "protection" : "public",
+    "comment" : "Get the map of handler names to handler functions\n",
+    "line" : 24,
+    "char" : 30,
+    "deco" : "FZHAyaPFPvZv",
+    "endline" : 30,
     "endchar" : 1
    },
    {
     "name" : "GotoLevel1",
     "kind" : "function",
     "protection" : "public",
-    "line" : 52,
+    "line" : 32,
     "char" : 6,
     "deco" : "FPvZv",
     "parameters" : [
@@ -1915,14 +2156,14 @@
       "deco" : "Pv"
      }
     ],
-    "endline" : 56,
+    "endline" : 36,
     "endchar" : 1
    },
    {
     "name" : "GotoLevelEditor",
     "kind" : "function",
     "protection" : "public",
-    "line" : 58,
+    "line" : 38,
     "char" : 6,
     "deco" : "FPvZv",
     "parameters" : [
@@ -1931,14 +2172,14 @@
       "deco" : "Pv"
      }
     ],
-    "endline" : 61,
+    "endline" : 106,
     "endchar" : 1
    },
    {
     "name" : "QuitGame",
     "kind" : "function",
     "protection" : "public",
-    "line" : 63,
+    "line" : 108,
     "char" : 6,
     "deco" : "FPvZv",
     "parameters" : [
@@ -1947,7 +2188,7 @@
       "deco" : "Pv"
      }
     ],
-    "endline" : 66,
+    "endline" : 111,
     "endchar" : 1
    }
   ]
@@ -2945,79 +3186,86 @@
     "protection" : "private"
    },
    {
+    "name" : "std.process",
+    "kind" : "import",
+    "line" : 10,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
     "name" : "bindbc.sdl",
     "kind" : "import",
-    "line" : 11,
+    "line" : 12,
     "char" : 8,
     "protection" : "private"
    },
    {
     "name" : "gameapplication",
     "kind" : "import",
-    "line" : 13,
+    "line" : 14,
     "char" : 8,
     "protection" : "private"
    },
    {
     "name" : "gameobject",
     "kind" : "import",
-    "line" : 13,
+    "line" : 14,
     "char" : 25,
     "protection" : "private"
    },
    {
     "name" : "inputmanager",
     "kind" : "import",
-    "line" : 13,
+    "line" : 14,
     "char" : 37,
     "protection" : "private"
    },
    {
     "name" : "scene",
     "kind" : "import",
-    "line" : 14,
+    "line" : 15,
     "char" : 8,
     "protection" : "private"
    },
    {
     "name" : "component",
     "kind" : "import",
-    "line" : 15,
+    "line" : 16,
     "char" : 8,
     "protection" : "private"
    },
    {
     "name" : "components",
     "kind" : "import",
-    "line" : 16,
+    "line" : 17,
     "char" : 8,
     "protection" : "private"
    },
    {
     "name" : "engine_config",
     "kind" : "import",
-    "line" : 17,
+    "line" : 18,
     "char" : 8,
     "protection" : "private"
    },
    {
     "name" : "scripts.tool_script",
     "kind" : "import",
-    "line" : 18,
+    "line" : 19,
     "char" : 8,
     "protection" : "private"
    },
    {
     "name" : "tools.tool",
     "kind" : "import",
-    "line" : 19,
+    "line" : 20,
     "char" : 8,
     "protection" : "private"
    },
    {
     "name" : "tools.tooltype",
     "kind" : "import",
-    "line" : 20,
+    "line" : 21,
     "char" : 8,
     "protection" : "private"
    },
@@ -3025,14 +3273,14 @@
     "name" : "ICommand",
     "kind" : "interface",
     "protection" : "public",
-    "line" : 23,
+    "line" : 24,
     "char" : 1,
     "members" : [
      {
       "name" : "Execute",
       "kind" : "function",
       "protection" : "public",
-      "line" : 24,
+      "line" : 25,
       "char" : 10,
       "storageClass" : [
        "abstract"
@@ -3045,7 +3293,7 @@
     "name" : "MoveCommand",
     "kind" : "class",
     "protection" : "public",
-    "line" : 27,
+    "line" : 28,
     "char" : 1,
     "interfaces" : [
      "scripts.player_script.ICommand"
@@ -3055,7 +3303,7 @@
       "name" : "mDx",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 28,
+      "line" : 29,
       "char" : 11,
       "deco" : "f",
       "offset" : 24
@@ -3064,7 +3312,7 @@
       "name" : "mDy",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 28,
+      "line" : 29,
       "char" : 16,
       "deco" : "f",
       "offset" : 28
@@ -3073,7 +3321,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 30,
+      "line" : 31,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectffZC7scripts13player_script11MoveCommand",
       "originalType" : "(GameObject player, float dx, float dy)",
@@ -3091,20 +3339,20 @@
         "deco" : "f"
        }
       ],
-      "endline" : 33,
+      "endline" : 34,
       "endchar" : 5
      },
      {
       "name" : "Execute",
       "kind" : "function",
       "protection" : "public",
-      "line" : 35,
+      "line" : 36,
       "char" : 19,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZv",
-      "endline" : 36,
+      "endline" : 37,
       "endchar" : 5,
       "overrides" : [
        "scripts.player_script.ICommand.Execute"
@@ -3116,7 +3364,7 @@
     "name" : "PickUpCommand",
     "kind" : "class",
     "protection" : "public",
-    "line" : 39,
+    "line" : 40,
     "char" : 1,
     "interfaces" : [
      "scripts.player_script.ICommand"
@@ -3126,7 +3374,7 @@
       "name" : "mPlayer",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 40,
+      "line" : 41,
       "char" : 16,
       "deco" : "C10gameobject10GameObject",
       "originalType" : "GameObject",
@@ -3136,7 +3384,7 @@
       "name" : "mPlayerScript",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 41,
+      "line" : 42,
       "char" : 18,
       "deco" : "C7scripts13player_script12PlayerScript",
       "originalType" : "PlayerScript",
@@ -3146,7 +3394,7 @@
       "name" : "mUseToolCommand",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 42,
+      "line" : 43,
       "char" : 20,
       "deco" : "C7scripts13player_script14ToolUseCommand",
       "originalType" : "ToolUseCommand",
@@ -3156,7 +3404,7 @@
       "name" : "mGameApplication",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 43,
+      "line" : 44,
       "char" : 22,
       "deco" : "PS15gameapplication15GameApplication",
       "offset" : 48
@@ -3165,7 +3413,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 45,
+      "line" : 46,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectC7scripts13player_script12PlayerScriptZCQBnQBi13PickUpCommand",
       "originalType" : "(GameObject player, PlayerScript playerScript)",
@@ -3179,14 +3427,14 @@
         "deco" : "C7scripts13player_script12PlayerScript"
        }
       ],
-      "endline" : 49,
+      "endline" : 50,
       "endchar" : 5
      },
      {
       "name" : "Execute",
       "kind" : "function",
       "protection" : "public",
-      "line" : 51,
+      "line" : 52,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -4597,7 +4845,7 @@
   "name" : "tools.tooltype",
   "kind" : "module",
   "file" : "source/tools/tooltype.d",
-  "comment" : "@file: tools/toolType.d\n@brief Represents a static tool type (data loaded from JSON)\n\nEach `ToolType` describes a specific usable tool in the game.\nThe JSON file should include fields like:\nname\n",
+  "comment" : "@file: tools/toolType.d\n@brief Represents a static tool type (data loaded from JSON)\n\nEach `ToolType` describes a specific usable tool in the game.\nThe JSON file should include fields like:\n    name\n",
   "members" : [
    {
     "name" : "std.stdio",

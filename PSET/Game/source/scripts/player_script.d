@@ -7,6 +7,7 @@
 module scripts.player_script;
 
 import std.stdio, std.math;
+import std.process;
 
 import bindbc.sdl;
 
@@ -119,6 +120,7 @@ class ToolUseCommand : ICommand {
         }
     }
 }
+
 
 
 class MovementHelper {
@@ -336,6 +338,7 @@ class PlayerInputHandler {
     private float mToolGrabCooldown = 20; 
     private float mToolGrabTimer = 0;
 
+
     this(PlayerScript player) {
         mPlayer = player;
     }
@@ -349,7 +352,7 @@ class PlayerInputHandler {
             mToolUseTimer -= 1;
         if (mToolGrabTimer > 0)
             mToolGrabTimer -= 1;
-            
+
 
         if (InputManager.IsPressed(SDL_SCANCODE_W)) commands ~= mPlayer.mMoveUp;
         if (InputManager.IsPressed(SDL_SCANCODE_S)) commands ~= mPlayer.mMoveDown;
@@ -361,6 +364,7 @@ class PlayerInputHandler {
             commands ~= mPlayer.mPickUpCommand;
             mToolGrabTimer = mToolGrabCooldown;
         }
+        
         if (InputManager.IsPressed(SDL_SCANCODE_SPACE) && mToolUseTimer <= 0) {
             commands ~= mPlayer.mToolCommand;
             mToolUseTimer = mToolUseCoolDown;
@@ -445,6 +449,7 @@ class PlayerScript : ScriptComponent {
             if (grab !is null) {
                 grab.Execute();
             }
+
         }
 
         mMovementHelper.Move(inputX, inputY, deltaTime);
