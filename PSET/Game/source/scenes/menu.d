@@ -18,7 +18,7 @@ import ui_element;
 import resourcemanager;
 
 import scripts.block_script;
-import scripts.planting_script;
+import scripts.tool_script;
 import enemies.enemy;
 import enemies.enemytype;
 

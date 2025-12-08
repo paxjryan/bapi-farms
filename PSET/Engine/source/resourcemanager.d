@@ -72,10 +72,13 @@ struct ResourceManager {
 
         foreach(string name, JSONValue filepath; j["Sprites"].object) {
             mResourceNames[name~"Sprite"] = filepath.str;
+            writeln(name);
         }
 
         foreach(string name, JSONValue filepath; j["AnimationData"].object) {
             mResourceNames[name~"AnimData"] = filepath.str;
+            writeln(name);
+
         }
 
         foreach(string name, JSONValue filepath; j["Sounds"].object) {

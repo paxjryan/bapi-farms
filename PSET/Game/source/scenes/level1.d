@@ -18,13 +18,16 @@ import ui_element;
 import resourcemanager;
 
 import scripts.block_script;
-import scripts.planting_script;
+import scripts.tool_script;
 import enemies.enemy;
 import enemies.enemytype;
 
 import factory;
 import crops.crop;
 import crops.croptype;
+
+import tools.tool;
+import tools.tooltype;
 
 import scenes.menu;
 
@@ -39,7 +42,6 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer) {
 
     GameObject player = Factory.CreatePlayer(renderer);
     Factory.CreateBlock(renderer, 288, 288, 64, 64);
-    Factory.CreatePlantingTool(renderer, "tool", -100, -100, 32, 32);
     // GameObject plantingTool2 = CreatePlantingTool("tool", 100, 100, 64, 64, renderer, s);
 
     // Load CropType data
@@ -47,6 +49,8 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer) {
 
     // Load EnemyType data
     EnemyType[] enemyTypes = EnemyType.LoadEnemiesFromJSON("./assets/enemy_data.json");
+
+    ToolType[] toolTypes = ToolType.LoadToolsFromJSON("./assets/tool_data.json");
 
     // Spawn 10 random crops
     foreach(i; 0 .. 10) {
@@ -57,6 +61,11 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer) {
     foreach(i; 0 .. 5) {
         Factory.CreateRandomEnemy(renderer, enemyTypes[uniform(0, enemyTypes.length)], player);
     }
+    foreach (toolType; toolTypes) {
+        Factory.CreateTool(renderer, toolType);
+    }
+
+    
 
     // GUI elements
     UIElement menuBut = new UIButton(renderer, SDL_FRect(850, 10, 100, 50), "Menu", 36);

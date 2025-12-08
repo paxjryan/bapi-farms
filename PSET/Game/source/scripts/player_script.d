@@ -15,7 +15,10 @@ import scene;
 import component;
 import components;
 import engine_config;
-import scripts.planting_script;
+import scripts.tool_script;
+import tools.tool;
+import tools.tooltype;
+
 
 interface ICommand {
     void Execute();
@@ -253,7 +256,7 @@ class AnimationHelper {
         string newAnim;
         SDL_FlipMode flip = SDL_FLIP_NONE;
 
-        bool isMoving = speed > 0.5;
+        bool isMoving = speed > 1;
         if (rot >= 315 || rot < 45) { 
             newAnim = isMoving ? "walk_side" : "idle_side";
             flip = SDL_FLIP_NONE;
@@ -404,7 +407,8 @@ class PlayerScript : ScriptComponent {
     }
 
     void OnCollision(GameObject* other) {
-        if (other.GetType == "tool") {
+        auto casted = cast (Tool) other;
+        if (casted !is null) {
             mCollidingTool = *other;
         }
 

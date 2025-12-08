@@ -3,14 +3,15 @@
     "Sprites": {
         "uiTest": "./assets/sprites/inventory_ui/Buttons.bmp",
         "player": "./assets/sprites/Farmer_Bob.bmp",
-        "wheat": "./assets/sprites/Crops.bmp",
-        "carrot": "./assets/sprites/Crops.bmp",
-        "tomato": "./assets/sprites/Crops.bmp",
-        "fly": "./assets/sprites/fly.bmp",
+        "wheat": "./assets/sprites/crops.bmp",
+        "carrot": "./assets/sprites/crops.bmp",
+        "tomato": "./assets/sprites/crops.bmp",
         "slime": "./assets/sprites/slime.bmp",
-        "worm": "./assets/sprites/worm.bmp",
         "shroom": "./assets/sprites/shroom.bmp",
-        "cow": "./assets/sprites/cow.bmp"
+        "cow": "./assets/sprites/cow.bmp",
+        "hoe": "./assets/sprites/tools.bmp",
+        "wateringCan": "./assets/sprites/tools.bmp"
+
     },
     "AnimationData": {
         "background": "./assets/sprites/background.json",
@@ -18,11 +19,12 @@
         "wheat": "./assets/sprites/crops.json",
         "carrot": "./assets/sprites/crops.json",
         "tomato": "./assets/sprites/crops.json",
-        "fly": "./assets/sprites/fly.json",
         "slime": "./assets/sprites/slime.json",
-        "worm": "./assets/sprites/worm.json",
         "shroom": "./assets/sprites/shroom.json",
-        "cow": "./assets/sprites/cow.json"
+        "cow": "./assets/sprites/cow.json",
+        "hoe": "./assets/sprites/tools.json",
+        "wateringCan": "./assets/sprites/tools.json"
+
     },
     "Sounds": {
     },

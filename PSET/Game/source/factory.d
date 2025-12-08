@@ -8,6 +8,8 @@ module factory;
 import bindbc.sdl;
 import std.random;
 import std.math;
+import std.stdio;
+import std.random;
 
 import scene;
 import tilemap;
@@ -23,7 +25,7 @@ import engine_config;
 import scripts.player_script;
 import scripts.camera_follow_script;
 import scripts.block_script;
-import scripts.planting_script;
+import scripts.tool_script;
 import scripts.enemy_script;
 
 import crops.crop;
@@ -31,6 +33,9 @@ import crops.croptype;
 
 import enemies.enemy;
 import enemies.enemytype;
+
+import tools.tool;
+import tools.tooltype;
 
 struct Factory
 {
@@ -96,6 +101,7 @@ struct Factory
         // Collision component
         auto collision = new CollisionComponent(enemy, 0, 0, cast (int) (64 * zoom), cast (int) (64 * zoom)); // TODO: adjust size based on enemy type
         enemy.AddComponent!(ComponentType.COLLISION)(collision);
+
         // TODO: Figure out why collisions cause a seg fault.
         foreach (script; enemy.GetScripts()) {
             auto enemyScript = cast(EnemyScript) script;
@@ -201,28 +207,52 @@ struct Factory
         return block;
     }
 
-    static GameObject CreatePlantingTool(SDL_Renderer* renderer, string name, int x, int y, int w, int h){
-        GameObject tool = new GameObject(name);
+    static GameObject CreateTool(SDL_Renderer* renderer, ToolType type){
+        auto tool = new GameObject(type.GetName());
 
-        auto transform = new TransformComponent(tool, x, y, w, h);
+        // Transform
+        int x = uniform(-32, 33);
+        int y = uniform(-32, 33);
+
+        auto transform = new TransformComponent(tool, x, y, 128, 128);
         tool.AddComponent!(ComponentType.TRANSFORM)(transform);
-
-        auto collision = new CollisionComponent(tool, 0, 0, w, h);
+        // Collision
+        auto collision = new CollisionComponent(tool, type.GetOffset[0], type.GetOffset[1], 32, 32);
         tool.AddComponent!(ComponentType.COLLISION)(collision);
 
-        auto texture = new TextureComponent(tool, renderer, "playerSprite");
+        // Texture
+        auto texture = new TextureComponent(tool, renderer, type.GetName() ~ "Sprite");
         tool.AddComponent!(ComponentType.TEXTURE)(texture);
 
-        auto animation = new AnimationComponent(tool, renderer, mScene.mCamera, "playerAnimData");
+        // Animation
+        auto animation = new AnimationComponent(tool, renderer, mScene.mCamera, type.GetName() ~ "AnimData");
+        animation.mCurrentAnimationName = type.GetName();
         tool.AddComponent!(ComponentType.ANIMATION)(animation);
 
-        auto script = new PlantingScript(tool, mScene.mTileMap);
-        tool.AddComponent!(ComponentType.SCRIPT)(script);
+        ScriptComponent script;
 
-        // collision.SetCollideHandler((other, app) { script.OnCollision(other, app); });
+        switch (type.GetName())
+        {
+            case "hoe":
+                script = new HoeScript(tool, mScene.mTileMap);
+                break;
 
+            case "wateringCan":
+                script = new WateringCanScript(tool, mScene.mTileMap);
+                break;
+
+            default:
+                writeln("WARNING: No script found for tool: ", type.GetName());
+                break;
+        }
+
+        if (script !is null)
+            tool.AddComponent!(ComponentType.SCRIPT)(script);
+
+        // Add to scene
         mScene.AddGameObject(tool);
-
         return tool;
     }
+
+
 }
