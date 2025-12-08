@@ -20,17 +20,13 @@ enum GrowthStage {
 }
 
 class Crop : TileEntity {
-    private CropType mType;
-    private int mCurrentGrowth;
-    private int mHealth;
-    private GrowthStage mStage;
-    private int mX, mY;
-    private float growthTimer;
-    alias GetType = GameObject.GetType;
-    this(CropType type, TileMap* tilemap, Scene scene, int x, int y) {
-        super(type.GetName(), EntityType.CROP, tilemap, scene, x, y);
-        mType = type;
-        writeln(type.GetName());
+    this(Scene s, CropType type, TileMap* tilemap, int row, int col) {
+        super(type.GetName(), tilemap, row, col);
+
+        mScene = s;
+
+        mCropType = type;
+
         mHealth = type.GetHealth();
 
         mCurrentGrowth = 0;
@@ -41,8 +37,6 @@ class Crop : TileEntity {
         AddComponent!(ComponentType.SCRIPT)(cropScript);
     }
 
-    CropType GetType() { return mType; }
-
     void UpdateGrowth(float deltaTime) {
         // Enforce growth to accumulate every second
         growthTimer += deltaTime;
@@ -50,7 +44,7 @@ class Crop : TileEntity {
         growthTimer = 0.0f;
         mCurrentGrowth++;
 
-        float ratio = cast(float)mCurrentGrowth / mType.GetGrowthTime();
+        float ratio = cast(float)mCurrentGrowth / mCropType.GetGrowthTime();
 
         auto anim = cast(AnimationComponent)this.GetComponent(ComponentType.ANIMATION);
         if (anim is null) return;
@@ -67,12 +61,12 @@ class Crop : TileEntity {
             case GrowthStage.Baby:   stageName = "baby"; break;
             case GrowthStage.Mature: stageName = "mature"; break;
         }
-        anim.PlayAnimSequence(mType.GetName()~"_"~stageName);
+        anim.PlayAnimSequence(mCropType.GetName()~"_"~stageName);
     }
     int Harvest() {
         if (mStage == GrowthStage.Mature) {
-            int yield = mType.GetYieldAmount();
-            RemoveTile();
+            int yield = mCropType.GetYieldAmount();
+            mScene.RemoveGameObject(GetID());
             return yield;
         }
         return 0;
@@ -81,21 +75,32 @@ class Crop : TileEntity {
     void Damage(int dmg) {
         mHealth -= dmg;
         if (mHealth <= 0) {
-            RemoveTile();
+            mScene.RemoveGameObject(GetID());
         }
     }
 
 
     int GetHealth() { return mHealth; }
     GrowthStage GetStage() { return mStage; }
-    CropType GetCropType() { return mType; }
+    CropType GetCropType() { return mCropType; }
 
     void DebugPrint() {
         writeln("Crop Instance at (", mX, ", ", mY, ")",
-                " type: ", mType.GetName(),
-                " growth: ", mCurrentGrowth, "/", mType.GetGrowthTime(),
+                " type: ", mCropType.GetName(),
+                " growth: ", mCurrentGrowth, "/", mCropType.GetGrowthTime(),
                 " stage: ", mStage);
     }
+    
+    private:
+    // reference to Scene (for removing self when harvested or damaged)
+    Scene mScene;
+
+    CropType mCropType;
+
+    int mHealth;
+    int mX, mY;
+    
+    GrowthStage mStage;
+    float growthTimer;
+    int mCurrentGrowth;
 }
-
-
