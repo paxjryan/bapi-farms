@@ -30,11 +30,6 @@ import centeredRect;
 const FPS = 60;
 const MS_PER_FRAME = cast(int)( 1000.0 / FPS );
 
-/// Print debug messages
-const DEBUG = true;
-/// Render visible rectangles for hitboxes, object transform components and x and y axes in world space
-const HITBOXES_VISIBLE = DEBUG && true;
-
 /// Pseudorandom number generator seeded by the GameApplication. Using a PRG allows us some consistency in debugging.
 Random rand;
 
@@ -69,7 +64,7 @@ struct GameApplication {
 
         // Create an SDL window
         mWindow = SDL_CreateWindow(title.toStringz, SCREEN_WIDTH, SCREEN_HEIGHT, SDL_WINDOW_ALWAYS_ON_TOP);
-
+        
         // Create a hardware accelerated mRenderer
         mRenderer = SDL_CreateRenderer(mWindow,null);
     }

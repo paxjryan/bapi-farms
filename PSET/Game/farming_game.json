@@ -2484,10 +2484,10 @@
        "scope"
       ],
       "deco" : "FNlZv",
-      "originalType" : "scope void()"
+      "originalType" : "void() scope"
      },
      {
-      "name" : "__xdtor",
+      "name" : "~this",
       "kind" : "alias",
       "protection" : "public"
      }
@@ -2946,65 +2946,72 @@
     "protection" : "private"
    },
    {
+    "name" : "std.process",
+    "kind" : "import",
+    "line" : 10,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
     "name" : "bindbc.sdl",
     "kind" : "import",
-    "line" : 11,
+    "line" : 12,
     "char" : 8,
     "protection" : "private"
    },
    {
     "name" : "gameapplication",
     "kind" : "import",
-    "line" : 13,
+    "line" : 14,
     "char" : 8,
     "protection" : "private"
    },
    {
     "name" : "gameobject",
     "kind" : "import",
-    "line" : 13,
+    "line" : 14,
     "char" : 25,
     "protection" : "private"
    },
    {
     "name" : "inputmanager",
     "kind" : "import",
-    "line" : 13,
+    "line" : 14,
     "char" : 37,
     "protection" : "private"
    },
    {
     "name" : "scene",
     "kind" : "import",
-    "line" : 14,
+    "line" : 15,
     "char" : 8,
     "protection" : "private"
    },
    {
     "name" : "component",
     "kind" : "import",
-    "line" : 15,
+    "line" : 16,
     "char" : 8,
     "protection" : "private"
    },
    {
     "name" : "components",
     "kind" : "import",
-    "line" : 16,
+    "line" : 17,
     "char" : 8,
     "protection" : "private"
    },
    {
     "name" : "engine_config",
     "kind" : "import",
-    "line" : 17,
+    "line" : 18,
     "char" : 8,
     "protection" : "private"
    },
    {
     "name" : "scripts.planting_script",
     "kind" : "import",
-    "line" : 18,
+    "line" : 19,
     "char" : 8,
     "protection" : "private"
    },
@@ -3012,14 +3019,14 @@
     "name" : "ICommand",
     "kind" : "interface",
     "protection" : "public",
-    "line" : 20,
+    "line" : 21,
     "char" : 1,
     "members" : [
      {
       "name" : "Execute",
       "kind" : "function",
       "protection" : "public",
-      "line" : 21,
+      "line" : 22,
       "char" : 10,
       "storageClass" : [
        "abstract"
@@ -3029,10 +3036,62 @@
     ]
    },
    {
+    "name" : "TileEditCommand",
+    "kind" : "class",
+    "protection" : "public",
+    "line" : 25,
+    "char" : 1,
+    "interfaces" : [
+     "scripts.player_script.ICommand"
+    ],
+    "members" : [
+     {
+      "name" : "sTileEditorPid",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 27,
+      "char" : 16,
+      "storageClass" : [
+       "static"
+      ],
+      "deco" : "C3std7process3Pid",
+      "originalType" : "Pid"
+     },
+     {
+      "name" : "sIsEditorRunning",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 28,
+      "char" : 17,
+      "storageClass" : [
+       "static"
+      ],
+      "deco" : "b",
+      "init" : "false"
+     },
+     {
+      "name" : "Execute",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 30,
+      "char" : 19,
+      "storageClass" : [
+       "override"
+      ],
+      "deco" : "FZv",
+      "endline" : 101,
+      "endchar" : 5,
+      "overrides" : [
+       "scripts.player_script.ICommand.Execute"
+      ]
+     }
+    ]
+   },
+   {
     "name" : "MoveCommand",
     "kind" : "class",
     "protection" : "public",
-    "line" : 24,
+    "line" : 104,
     "char" : 1,
     "interfaces" : [
      "scripts.player_script.ICommand"
@@ -3042,7 +3101,7 @@
       "name" : "mDx",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 25,
+      "line" : 105,
       "char" : 11,
       "deco" : "f",
       "offset" : 24
@@ -3051,7 +3110,7 @@
       "name" : "mDy",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 25,
+      "line" : 105,
       "char" : 16,
       "deco" : "f",
       "offset" : 28
@@ -3060,7 +3119,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 27,
+      "line" : 107,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectffZC7scripts13player_script11MoveCommand",
       "originalType" : "(GameObject player, float dx, float dy)",
@@ -3078,20 +3137,20 @@
         "deco" : "f"
        }
       ],
-      "endline" : 30,
+      "endline" : 110,
       "endchar" : 5
      },
      {
       "name" : "Execute",
       "kind" : "function",
       "protection" : "public",
-      "line" : 32,
+      "line" : 112,
       "char" : 19,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZv",
-      "endline" : 33,
+      "endline" : 113,
       "endchar" : 5,
       "overrides" : [
        "scripts.player_script.ICommand.Execute"
@@ -3103,7 +3162,7 @@
     "name" : "ToolGrabberCommand",
     "kind" : "class",
     "protection" : "public",
-    "line" : 36,
+    "line" : 116,
     "char" : 1,
     "interfaces" : [
      "scripts.player_script.ICommand"
@@ -3113,7 +3172,7 @@
       "name" : "mPlayer",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 37,
+      "line" : 117,
       "char" : 16,
       "deco" : "C10gameobject10GameObject",
       "originalType" : "GameObject",
@@ -3123,7 +3182,7 @@
       "name" : "mPlayerScript",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 38,
+      "line" : 118,
       "char" : 18,
       "deco" : "C7scripts13player_script12PlayerScript",
       "originalType" : "PlayerScript",
@@ -3133,7 +3192,7 @@
       "name" : "mUseToolCommand",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 39,
+      "line" : 119,
       "char" : 20,
       "deco" : "C7scripts13player_script14ToolUseCommand",
       "originalType" : "ToolUseCommand",
@@ -3143,7 +3202,7 @@
       "name" : "mGameApplication",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 40,
+      "line" : 120,
       "char" : 22,
       "deco" : "PS15gameapplication15GameApplication",
       "offset" : 48
@@ -3152,7 +3211,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 42,
+      "line" : 122,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectC7scripts13player_script12PlayerScriptZCQBnQBi18ToolGrabberCommand",
       "originalType" : "(GameObject player, PlayerScript playerScript)",
@@ -3166,20 +3225,20 @@
         "deco" : "C7scripts13player_script12PlayerScript"
        }
       ],
-      "endline" : 46,
+      "endline" : 126,
       "endchar" : 5
      },
      {
       "name" : "Execute",
       "kind" : "function",
       "protection" : "public",
-      "line" : 48,
+      "line" : 128,
       "char" : 19,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZv",
-      "endline" : 77,
+      "endline" : 157,
       "endchar" : 5,
       "overrides" : [
        "scripts.player_script.ICommand.Execute"
@@ -3191,7 +3250,7 @@
     "name" : "RotateCommand",
     "kind" : "class",
     "protection" : "public",
-    "line" : 80,
+    "line" : 160,
     "char" : 1,
     "interfaces" : [
      "scripts.player_script.ICommand"
@@ -3201,7 +3260,7 @@
       "name" : "mDr",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 81,
+      "line" : 161,
       "char" : 11,
       "deco" : "f",
       "offset" : 24
@@ -3210,7 +3269,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 83,
+      "line" : 163,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectfZC7scripts13player_script13RotateCommand",
       "originalType" : "(GameObject player, float dr)",
@@ -3224,20 +3283,20 @@
         "deco" : "f"
        }
       ],
-      "endline" : 85,
+      "endline" : 165,
       "endchar" : 5
      },
      {
       "name" : "Execute",
       "kind" : "function",
       "protection" : "public",
-      "line" : 87,
+      "line" : 167,
       "char" : 19,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZv",
-      "endline" : 88,
+      "endline" : 168,
       "endchar" : 5,
       "overrides" : [
        "scripts.player_script.ICommand.Execute"
@@ -3249,7 +3308,7 @@
     "name" : "ToolUseCommand",
     "kind" : "class",
     "protection" : "public",
-    "line" : 91,
+    "line" : 171,
     "char" : 1,
     "interfaces" : [
      "scripts.player_script.ICommand"
@@ -3259,7 +3318,7 @@
       "name" : "mPlayer",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 92,
+      "line" : 172,
       "char" : 16,
       "deco" : "C10gameobject10GameObject",
       "originalType" : "GameObject",
@@ -3269,7 +3328,7 @@
       "name" : "mGridSize",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 93,
+      "line" : 173,
       "char" : 9,
       "deco" : "i",
       "offset" : 32
@@ -3278,7 +3337,7 @@
       "name" : "mTool",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 94,
+      "line" : 174,
       "char" : 16,
       "deco" : "C10gameobject10GameObject",
       "originalType" : "GameObject",
@@ -3643,6 +3702,36 @@
       "offset" : 36
      },
      {
+      "name" : "mTileEditCooldown",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 336,
+      "char" : 19,
+      "deco" : "f",
+      "init" : "0.5F",
+      "offset" : 40
+     },
+     {
+      "name" : "mTileEditTimer",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 337,
+      "char" : 19,
+      "deco" : "f",
+      "init" : "0.0F",
+      "offset" : 44
+     },
+     {
+      "name" : "mEscapeWasPressed",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 338,
+      "char" : 18,
+      "deco" : "b",
+      "init" : "false",
+      "offset" : 48
+     },
+     {
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
@@ -3740,7 +3829,7 @@
       "offset" : 64
      },
      {
-      "name" : "mToolCommand",
+      "name" : "mTileEditCommand",
       "kind" : "variable",
       "protection" : "public",
       "line" : 293,
@@ -3750,7 +3839,7 @@
       "offset" : 72
      },
      {
-      "name" : "mToolGrabberCommand",
+      "name" : "mToolCommand",
       "kind" : "variable",
       "protection" : "public",
       "line" : 295,
@@ -3760,6 +3849,16 @@
       "offset" : 80
      },
      {
+      "name" : "mToolGrabberCommand",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 398,
+      "char" : 14,
+      "deco" : "C7scripts13player_script8ICommand",
+      "originalType" : "ICommand",
+      "offset" : 88
+     },
+     {
       "name" : "mInputHandler",
       "kind" : "variable",
       "protection" : "public",
@@ -3767,7 +3866,7 @@
       "char" : 24,
       "deco" : "C7scripts13player_script18PlayerInputHandler",
       "originalType" : "PlayerInputHandler",
-      "offset" : 88
+      "offset" : 96
      },
      {
       "name" : "mMovementHelper",
@@ -3777,7 +3876,7 @@
       "char" : 20,
       "deco" : "C7scripts13player_script14MovementHelper",
       "originalType" : "MovementHelper",
-      "offset" : 96
+      "offset" : 104
      },
      {
       "name" : "mRotationHelper",
@@ -3787,7 +3886,7 @@
       "char" : 20,
       "deco" : "C7scripts13player_script14RotationHelper",
       "originalType" : "RotationHelper",
-      "offset" : 104
+      "offset" : 112
      },
      {
       "name" : "mCollidingTool",
@@ -3798,7 +3897,7 @@
       "deco" : "C10gameobject10GameObject",
       "originalType" : "GameObject",
       "init" : "null",
-      "offset" : 112
+      "offset" : 120
      },
      {
       "name" : "mHealth",

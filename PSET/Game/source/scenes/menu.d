@@ -7,60 +7,41 @@
 module scenes.menu;
 
 import bindbc.sdl;
-import std.random, std.stdio;
+import std.json;
 
 import gameapplication;
 import scene;
-import tilemap;
-import gameobject;
-import engine_config;
-import ui_element;
-import resourcemanager;
-
-import scripts.block_script;
-import scripts.tool_script;
-import enemies.enemy;
-import enemies.enemytype;
-
 import factory;
-import scenes.level1;
-import crops.crop;
-import crops.croptype;
+import scenes.menu_config;
+import scenes.menu_handlers;
 
+/// Create and configure the menu scene
 Scene MakeMenuScene(SDL_Renderer* renderer) {
-    Scene s = new Scene("menu"); 
-
-    // Initialize factory
+    Scene s = new Scene("menu");
     Factory.mScene = s;
-
-    // GUI elements
-    UIElement startGameBut = new UIButton(renderer, SDL_FRect(300, 100, 300, 100), "Start Game", 72);
-    startGameBut.SetOnClickHandler(&GotoLevel1);
-    s.mUIElements ~= startGameBut;
     
-    UIElement levelEditBut = new UIButton(renderer, SDL_FRect(300, 300, 300, 100), "Level Editor", 72);
-    levelEditBut.SetOnClickHandler(&GotoLevelEditor);
-    s.mUIElements ~= levelEditBut;
+    JSONValue config = loadMenuConfig();
     
-    UIElement quitGameBut = new UIButton(renderer, SDL_FRect(300, 500, 300, 100), "Quit Game", 72);
-    quitGameBut.SetOnClickHandler(&QuitGame);
-    s.mUIElements ~= quitGameBut;
-
+    // Create background
+    s.mUIElements ~= createMenuBackground(renderer, config);
+    
+    // Create buttons
+    auto buttonTemplate = config["button"];
+    auto buttons = config["buttons"].array;
+    auto layout = calculateButtonLayout(buttonTemplate);
+    auto handlers = getMenuHandlers();
+    
+    foreach(btnConfig; buttons) {
+        string handlerName = btnConfig["handler"].str;
+        s.mUIElements ~= createMenuButton(renderer, btnConfig, buttonTemplate, layout, handlers[handlerName]);
+    }
+    
     return s;
 }
 
-void GotoLevel1(void* app) {
+/// Handler to return to menu from other scenes
+void GotoMenu(void* app) {
     GameApplication* gameApp = cast(GameApplication*) app;
-	Scene firstScene = MakeLevel1Scene(gameApp.mRenderer);
-	gameApp.SetActiveScene(firstScene);
-}
-
-void GotoLevelEditor(void* app) {
-    GameApplication* gameApp = cast(GameApplication*) app;
-    // ... OPEN LEVEL EDITOR
-}
-
-void QuitGame(void* app) {
-    GameApplication* gameApp = cast(GameApplication*) app;
-	gameApp.mGameIsRunning = false;
+    Scene menu = MakeMenuScene(gameApp.mRenderer);
+    gameApp.SetActiveScene(menu);
 }
