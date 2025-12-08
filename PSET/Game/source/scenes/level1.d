@@ -74,9 +74,3 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer) {
 
     return s;
 }
-
-void GotoMenu(void* app) {
-    GameApplication* gameApp = cast(GameApplication*) app;
-	Scene menu = MakeMenuScene(gameApp.mRenderer);
-	gameApp.SetActiveScene(menu);
-}

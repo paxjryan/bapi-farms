@@ -24,6 +24,8 @@ struct ResourceManager {
             SDL_Surface* mSurface = SDL_LoadBMP(filepath);
             SDL_Texture* mTexture = SDL_CreateTextureFromSurface(renderer, mSurface);
             SDL_DestroySurface(mSurface);
+            // Set texture scale mode to nearest neighbor for pixel-perfect rendering
+            SDL_SetTextureScaleMode(mTexture, SDL_SCALEMODE_NEAREST);
             mTextureResourceMap[filepath] = mTexture;
         }
     

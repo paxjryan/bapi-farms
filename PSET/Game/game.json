@@ -1,6 +1,7 @@
 {
     "WindowSize": [960, 720],
     "Sprites": {
+        "menuBackground": "./assets/sprites/inventory_ui/Settings.bmp",
         "uiTest": "./assets/sprites/inventory_ui/Buttons.bmp",
         "player": "./assets/sprites/Farmer_Bob.bmp",
         "wheat": "./assets/sprites/crops.bmp",

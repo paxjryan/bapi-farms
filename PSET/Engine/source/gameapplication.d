@@ -64,7 +64,7 @@ struct GameApplication {
 
         // Create an SDL window
         mWindow = SDL_CreateWindow(title.toStringz, SCREEN_WIDTH, SCREEN_HEIGHT, SDL_WINDOW_ALWAYS_ON_TOP);
-
+        
         // Create a hardware accelerated mRenderer
         mRenderer = SDL_CreateRenderer(mWindow,null);
     }
