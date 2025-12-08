@@ -19,8 +19,8 @@ bool gTTFLoaded = false;
 shared static this(){
 	// global variable for sdl;
 	loader.LoadMsg ret;
+	
 	// Load the SDL libraries from bindbc-sdl
-	// on the appropriate operating system
 	version(Windows){
 		writeln("Searching for SDL on Windows");
 		// NOTE: Windows folks I've defaulted into SDL3, but
@@ -39,7 +39,15 @@ shared static this(){
 	}
 	version(OSX){
 		writeln("Searching for SDL on Mac");
-		ret = loadSDL();
+		// Try Homebrew first (most reliable)
+		ret = loadSDL("/opt/homebrew/opt/sdl3/lib/libSDL3.0.dylib");
+		if(ret != LoadMsg.success){
+			ret = loadSDL("/opt/homebrew/lib/libSDL3.dylib");
+		}
+		if(ret != LoadMsg.success){
+			writeln("Falling back to system library search");
+			ret = loadSDL();
+		}
 	}
 	version(linux){ 
 		writeln("Searching for SDL on Linux");
@@ -52,12 +60,12 @@ shared static this(){
 		foreach( info; loader.errors){
 			writeln(info.error,':', info.message);
 		}
-	}
-	if(ret == LoadMsg.noLibrary){
-		writeln("error no library found");    
-	}
-	if(ret == LoadMsg.badLibrary){
-		writeln("Eror badLibrary, missing symbols, perhaps an older or very new version of SDL is causing the problem?");
+		if(ret == LoadMsg.noLibrary){
+			writeln("error: no SDL library found");    
+		}
+		if(ret == LoadMsg.badLibrary){
+			writeln("error: badLibrary - missing symbols, version mismatch?");
+		}
 	}
 
 	if(ret == LoadMsg.success){
@@ -89,33 +97,13 @@ shared static this(){
 		}
 	}
 	version(OSX){
-		// Try Engine/source folder first (where user copied the library)
-		// Use absolute path to be sure
-		writeln("Trying to load TTF from Engine/source/libSDL3_ttf.dylib (absolute path)");
-		ret = loadSDLTTF("/Users/ayakasim/Downloads/Yale/Classes/GameEngines/finalproject-bapi/PSET/Engine/source/libSDL3_ttf.dylib");
+		// Try Homebrew first (most reliable)
+		ret = loadSDLTTF("/opt/homebrew/opt/sdl3_ttf/lib/libSDL3_ttf.0.dylib");
 		if(ret != LoadMsg.success){
-			writeln("Trying to load TTF from ../Engine/source/libSDL3_ttf.dylib (relative)");
-			ret = loadSDLTTF("../Engine/source/libSDL3_ttf.dylib");
-		}
-		if(ret != LoadMsg.success){
-			writeln("Trying to load TTF from ./libSDL3_ttf.dylib (current directory)");
-			ret = loadSDLTTF("./libSDL3_ttf.dylib");
-		}
-		if(ret != LoadMsg.success){
-			writeln("Trying to load TTF from /usr/local/lib/libSDL3_ttf.0.3.0.dylib");
-			ret = loadSDLTTF("/usr/local/lib/libSDL3_ttf.0.3.0.dylib");
-		}
-		if(ret != LoadMsg.success){
-			writeln("Trying to load TTF from /usr/local/lib/libSDL3_ttf.dylib");
-			ret = loadSDLTTF("/usr/local/lib/libSDL3_ttf.dylib");
-		}
-		if(ret != LoadMsg.success){
-			writeln("Trying to load TTF from /opt/homebrew/lib/libSDL3_ttf.dylib");
 			ret = loadSDLTTF("/opt/homebrew/lib/libSDL3_ttf.dylib");
 		}
 		if(ret != LoadMsg.success){
-			// Try system library search
-			writeln("Trying to load TTF using system library search (no path)");
+			writeln("Falling back to system library search");
 			ret = loadSDLTTF();
 		}
 	}
@@ -124,7 +112,7 @@ shared static this(){
 	}
 	// Error handling for SDL TTF loading
 	if(ret != LoadMsg.success){
-		writeln("error loading SDL TTF, return code: ", ret);    
+		writeln("error loading SDL TTF library");    
 		foreach( info; loader.errors){
 			writeln("Loader error: ", info.error, " - ", info.message);
 		}
@@ -132,7 +120,7 @@ shared static this(){
 			writeln("error no TTF library found");    
 		}
 		if(ret == LoadMsg.badLibrary){
-			writeln("Error badLibrary when trying to load TTF library - missing symbols or version mismatch");
+			writeln("error: badLibrary - missing symbols or version mismatch");
 		}
 	}
 

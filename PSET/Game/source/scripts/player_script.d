@@ -25,85 +25,6 @@ interface ICommand {
     void Execute();
 }
 
-class TileEditCommand : ICommand {
-    // Static variable to track if tile editor is already running
-    static Pid sTileEditorPid;
-    static bool sIsEditorRunning = false;
-
-    override void Execute() {
-        // Check if tile editor is already running
-        if (sIsEditorRunning) {
-            // Check if the process is still alive
-            version(Windows) {
-                // On Windows, check if process is still running
-                import core.sys.windows.windows;
-                import core.sys.windows.process;
-                DWORD exitCode;
-                HANDLE hProcess = OpenProcess(PROCESS_QUERY_INFORMATION, false, cast(DWORD)sTileEditorPid.processID);
-                if (hProcess != null) {
-                    if (GetExitCodeProcess(hProcess, &exitCode) != 0) {
-                        if (exitCode == STILL_ACTIVE) {
-                            CloseHandle(hProcess);
-                            writeln("Tile editor is already running");
-                            return;
-                        }
-                    }
-                    CloseHandle(hProcess);
-                }
-                // Process has ended or doesn't exist, allow new one to spawn
-                sIsEditorRunning = false;
-            } else {
-                // On Unix, send signal 0 to check if process exists
-                import core.sys.posix.signal;
-                import core.sys.posix.sys.types;
-                // Access the underlying process ID from the Pid struct
-                pid_t pid = cast(pid_t)sTileEditorPid.processID;
-                if (kill(pid, 0) == 0) {
-                    writeln("Tile editor is already running");
-                    return;
-                }
-                // Process has ended (errno == ESRCH) or doesn't exist, allow new one to spawn
-                sIsEditorRunning = false;
-            }
-        }
-        
-        writeln("TileEditCommand executing");
-        
-        // Use venv Python interpreter to run tile_editor.py
-        // This ensures PyQt6 and other dependencies from the venv are used
-        import std.file : exists, getcwd;
-        import std.path : buildPath;
-        import std.process : spawnProcess;
-        
-        // Build paths relative to current working directory (Game/)
-        string cwd = getcwd();
-        string engineDir = buildPath(cwd, "..", "Engine");
-        
-        // Build venv Python path (platform-specific)
-        string venvPython;
-        version(Windows) {
-            venvPython = buildPath(engineDir, "venv", "Scripts", "python.exe");
-        } else {
-            venvPython = buildPath(engineDir, "venv", "bin", "python");
-        }
-        
-        // tile_editor.py is in Game/ directory, assets are in Game/assets/
-        string tileEditorPath = buildPath(cwd, "tile_editor.py");
-        string mapFilePath = buildPath(cwd, "assets", "maps", "default_map.json");
-        
-        // Use venv Python if available, otherwise fall back to system python3
-        // No need to change working directory - game already runs from Game/
-        if (exists(venvPython)) {
-            sTileEditorPid = spawnProcess([venvPython, tileEditorPath, mapFilePath]);
-        } else {
-            writeln("Warning: venv Python not found at ", venvPython, ", using system python3");
-            sTileEditorPid = spawnProcess(["python3", tileEditorPath, mapFilePath]);
-        }
-        
-        sIsEditorRunning = true;
-    }
-}
-
 class MoveCommand : ICommand {
     float mDx, mDy;
 
@@ -386,10 +307,6 @@ class PlayerInputHandler {
     private float mToolGrabCooldown = 20; 
     private float mToolGrabTimer = 0;
 
-    private float mTileEditCooldown = 0.5; 
-    private float mTileEditTimer = 0;
-    private bool mEscapeWasPressed = false;
-
 
     this(PlayerScript player) {
         mPlayer = player;
@@ -405,8 +322,6 @@ class PlayerInputHandler {
         if (mToolGrabTimer > 0)
             mToolGrabTimer -= 1;
 
-        if (mTileEditTimer > 0)
-            mTileEditTimer -= 1;
 
         if (InputManager.IsPressed(SDL_SCANCODE_W)) commands ~= mPlayer.mMoveUp;
         if (InputManager.IsPressed(SDL_SCANCODE_S)) commands ~= mPlayer.mMoveDown;
@@ -418,14 +333,6 @@ class PlayerInputHandler {
             commands ~= mPlayer.mPickUpCommand;
             mToolGrabTimer = mToolGrabCooldown;
         }
-        
-        // Only trigger tile editor on key press (edge-triggered), not while held
-        bool escapeIsPressed = InputManager.IsPressed(SDL_SCANCODE_ESCAPE);
-        if (escapeIsPressed && !mEscapeWasPressed && mTileEditTimer <= 0) {
-            commands ~= mPlayer.mTileEditCommand;
-            mTileEditTimer = mTileEditCooldown;
-        }
-        mEscapeWasPressed = escapeIsPressed;
         
         if (InputManager.IsPressed(SDL_SCANCODE_SPACE) && mToolUseTimer <= 0) {
             commands ~= mPlayer.mToolCommand;
@@ -443,8 +350,6 @@ class PlayerScript : ScriptComponent {
 
     ICommand mRotateLeft;
     ICommand mRotateRight;
-
-    ICommand mTileEditCommand;
 
     ICommand mToolCommand;
 
@@ -472,7 +377,6 @@ class PlayerScript : ScriptComponent {
         mRotateLeft = new RotateCommand(owner, -1);
         mRotateRight = new RotateCommand(owner, 1);
         mRotationHelper = new RotationHelper(owner, 2, 8, .6);
-        mTileEditCommand = new TileEditCommand();
         mToolCommand = new ToolUseCommand(owner, 64, mRotationHelper, mAnimationHelper);
 
         mInputHandler = new PlayerInputHandler(this);
@@ -513,11 +417,6 @@ class PlayerScript : ScriptComponent {
             PickUpCommand grab = cast(PickUpCommand) command;
             if (grab !is null) {
                 grab.Execute();
-            }
-
-            TileEditCommand tileEdit = cast(TileEditCommand) command;
-            if (tileEdit !is null){
-                tileEdit.Execute();
             }
 
         }
