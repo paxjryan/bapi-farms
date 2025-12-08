@@ -276,7 +276,7 @@ class AnimationHelper {
         anim.SetFlipMode(flip);
 
         mPendingToolAnim = toolName ~ "_" ~ direction;
-        mToolCooldown = 10;
+        mToolCooldown = 15;
 
         anim.PlayAnimSequence(mPendingToolAnim);
 
@@ -437,9 +437,9 @@ class PlayerScript : ScriptComponent {
                 rotationInput += rotate.mDr;
             }
 
-            ToolUseCommand plant = cast(ToolUseCommand) command;
-            if (plant !is null && plant.mTool !is null){
-                plant.Execute();
+            ToolUseCommand tool = cast(ToolUseCommand) command;
+            if (tool !is null && tool.mTool !is null){
+                tool.Execute();
             }
             PickUpCommand grab = cast(PickUpCommand) command;
             if (grab !is null) {
@@ -460,14 +460,14 @@ class PlayerScript : ScriptComponent {
     }
 
 
-void OnCollision(GameObject* other) {
-    if (other is null) return;
+    void OnCollision(GameObject* other) {
+        if (other is null) return;
 
-    auto toolPtr = cast(Tool*) other;
-    if (toolPtr !is null && toolPtr.GetThing() == "tool") {
-        mCollidingTool = *toolPtr;
+        auto toolPtr = cast(Tool*) other;
+        if (toolPtr !is null && toolPtr.GetThing() == "tool") {
+            mCollidingTool = *toolPtr;
+        }
     }
-}
 
     void CheckToolContinuedCollision(){
         auto playerComp = cast(CollisionComponent) mOwner.GetComponent(ComponentType.COLLISION);

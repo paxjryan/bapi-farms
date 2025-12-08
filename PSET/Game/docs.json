@@ -4077,7 +4077,7 @@
       "kind" : "function",
       "protection" : "public",
       "line" : 463,
-      "char" : 6,
+      "char" : 10,
       "deco" : "FPC10gameobject10GameObjectZv",
       "parameters" : [
        {
@@ -4086,7 +4086,7 @@
        }
       ],
       "endline" : 470,
-      "endchar" : 1
+      "endchar" : 5
      },
      {
       "name" : "CheckToolContinuedCollision",
