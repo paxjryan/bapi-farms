@@ -42,9 +42,9 @@ struct Factory
     static Scene mScene;
 
     /// Crop Factory Methods
-    static Crop CreateCrop(SDL_Renderer* renderer, CropType type)
+    static Crop CreateCrop(SDL_Renderer* renderer, CropType type, int row, int col)
     {
-        auto crop = new Crop(type, mScene.mTileMap, mScene, 0, 0);
+        auto crop = new Crop(mScene, type, mScene.mTileMap, row, col);
 
         // Texture component
         auto tex = new TextureComponent(crop, renderer, type.GetName() ~ "Sprite");
@@ -61,27 +61,14 @@ struct Factory
         return crop;
     }
 
-    static Crop CreateCropAt(SDL_Renderer* renderer, int row, int col, CropType type)
-    {
-        auto crop = CreateCrop(renderer, type);
-
-        // Set transform component
-        auto transform = cast(TransformComponent) crop.GetComponent(ComponentType.TRANSFORM);
-
-        // Convert tile coords → world coords
-        float worldX = (col * mScene.mTileMap.mTileSize) - (WORLD_WIDTH / 2);
-        float worldY = (row * mScene.mTileMap.mTileSize) - (WORLD_HEIGHT / 2);
-        transform.SetTransform(worldX, worldY, mScene.mTileMap.mTileSize, mScene.mTileMap.mTileSize, 0, 0);
-
-        return crop;
-    }
-
     static Crop CreateRandomCrop(SDL_Renderer* renderer, CropType type)
     {
-        int row = uniform(0, mScene.mTileMap.mMapHeight);
-        int col = uniform(0, mScene.mTileMap.mMapWidth);
+        int row = uniform(0, mScene.mTileMap.mMapWidth);
+        int col = uniform(0, mScene.mTileMap.mMapHeight);
+        import std.stdio, std.conv;
+        (row.to!string~" "~col.to!string~" "~type.GetName).writeln;
 
-        return CreateCropAt(renderer, row, col, type);
+        return CreateCrop(renderer, type, row, col);
     }
     
     /// Enemy Factory Methods

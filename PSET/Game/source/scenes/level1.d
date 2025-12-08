@@ -53,7 +53,7 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer) {
     ToolType[] toolTypes = ToolType.LoadToolsFromJSON("./assets/tool_data.json");
 
     // Spawn 10 random crops
-    foreach(i; 0 .. 10) {
+    foreach(i; 0 .. 50) {
         Factory.CreateRandomCrop(renderer, cropTypes[uniform(0, cropTypes.length)]);
     }
 

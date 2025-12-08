@@ -14,6 +14,8 @@ import std.string;
 import gameobject;
 import camera;
 
+import engine_config;
+
 const int MAP_WIDTH = 20;
 const int MAP_HEIGHT = 20;
 
@@ -63,13 +65,12 @@ struct TileSet {
     /// Render the given tile at (xPos, yPos) in world space
     void RenderTile(SDL_Renderer* renderer, Tile tile, int xPos, int yPos) {
         SDL_FRect srcRect = GetTileRect(tile);
-        // writeln("AAAAAAAAAAAAAAAAAAA");
         SDL_FPoint screenPt = mCamera.WorldPointToScreen(SDL_FPoint(xPos, yPos));
-        // writeln("BBBBBBBBBBBBBBBBBBB");
         SDL_FRect destRect = SDL_FRect(screenPt.x, screenPt.y, mTileWidth*mZoomFactor, mTileHeight*mZoomFactor);
-        // writeln("CCCCCCCCCCCCCCCCCCC");
         SDL_RenderTexture(renderer, mTexture, &srcRect, &destRect);
-        // writeln("DDDDDDDDDDDDDDDDDDD");
+        if (HITBOXES_VISIBLE) {
+            SDL_RenderRect(renderer, &destRect);
+        }
     }
 }
 
@@ -129,27 +130,11 @@ struct TileMap {
         }
     }
 
-    void SetTile(int tileXIndex, int tileYIndex, int xIndex, int yIndex) {
-        int correctedX = MAP_WIDTH/2 + xIndex;
-        int correctedY = MAP_HEIGHT/2 - yIndex;
-        if (correctedX >= 0 && correctedX < MAP_WIDTH && correctedY >= 0 && correctedY < MAP_HEIGHT){
-            mMap[correctedX][correctedY] = Tile(tileXIndex, tileYIndex);
-        }
-    }
-
     int[] WorldToTile(float x, float y){
         int tileX = cast(int) floor((x-mTileSize/2) / mTileSize);
         int tileY = cast(int) floor((y+mTileSize/2) / mTileSize);
         return [tileX, tileY];
     }
-
-    /// Get tile at array coordinates (not world coordinates)
-    // Tile GetTileAt(int arrayX, int arrayY) {
-    //     if (arrayX >= 0 && arrayX < MAP_WIDTH && arrayY >= 0 && arrayY < MAP_HEIGHT) {
-    //         return mMap[arrayX][arrayY];
-    //     }
-    //     return Tile(0, 0); // Return default tile if out of bounds
-    // }
 
     /// Save the tile map to a JSON file
     void SaveToJson(string filepath) {

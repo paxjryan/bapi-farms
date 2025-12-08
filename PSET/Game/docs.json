@@ -193,86 +193,18 @@
     "base" : "tileentity.TileEntity",
     "members" : [
      {
-      "name" : "mType",
-      "kind" : "variable",
-      "protection" : "private",
-      "line" : 23,
-      "char" : 22,
-      "deco" : "C5crops8croptype8CropType",
-      "originalType" : "CropType",
-      "offset" : 96
-     },
-     {
-      "name" : "mCurrentGrowth",
-      "kind" : "variable",
-      "protection" : "private",
-      "line" : 24,
-      "char" : 17,
-      "deco" : "i",
-      "offset" : 104
-     },
-     {
-      "name" : "mHealth",
-      "kind" : "variable",
-      "protection" : "private",
-      "line" : 25,
-      "char" : 17,
-      "deco" : "i",
-      "offset" : 108
-     },
-     {
-      "name" : "mStage",
-      "kind" : "variable",
-      "protection" : "private",
-      "line" : 26,
-      "char" : 25,
-      "deco" : "E5crops4crop11GrowthStage",
-      "offset" : 112
-     },
-     {
-      "name" : "mX",
-      "kind" : "variable",
-      "protection" : "private",
-      "line" : 27,
-      "char" : 17,
-      "deco" : "i",
-      "offset" : 116
-     },
-     {
-      "name" : "mY",
-      "kind" : "variable",
-      "protection" : "private",
-      "line" : 27,
-      "char" : 21,
-      "deco" : "i",
-      "offset" : 120
-     },
-     {
-      "name" : "growthTimer",
-      "kind" : "variable",
-      "protection" : "private",
-      "line" : 28,
-      "char" : 19,
-      "deco" : "f",
-      "offset" : 124
-     },
-     {
-      "name" : "GetType",
-      "kind" : "alias",
-      "protection" : "public",
-      "line" : 29,
-      "char" : 5,
-      "originalType" : "GameObject.GetType"
-     },
-     {
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 30,
+      "line" : 23,
       "char" : 5,
-      "deco" : "FC5crops8croptype8CropTypePS7tilemap7TileMapC5scene5SceneiiZCQCh4crop4Crop",
-      "originalType" : "(CropType type, TileMap* tilemap, Scene scene, int x, int y)",
+      "deco" : "FC5scene5SceneC5crops8croptype8CropTypePS7tilemap7TileMapiiZCQBu4crop4Crop",
+      "originalType" : "(Scene s, CropType type, TileMap* tilemap, int row, int col)",
       "parameters" : [
+       {
+        "name" : "s",
+        "deco" : "C5scene5Scene"
+       },
        {
         "name" : "type",
         "deco" : "C5crops8croptype8CropType"
@@ -282,36 +214,22 @@
         "deco" : "PS7tilemap7TileMap"
        },
        {
-        "name" : "scene",
-        "deco" : "C5scene5Scene"
-       },
-       {
-        "name" : "x",
+        "name" : "row",
         "deco" : "i"
        },
        {
-        "name" : "y",
+        "name" : "col",
         "deco" : "i"
        }
       ],
-      "endline" : 42,
+      "endline" : 38,
       "endchar" : 5
-     },
-     {
-      "name" : "GetType",
-      "kind" : "function",
-      "protection" : "public",
-      "line" : 44,
-      "char" : 14,
-      "deco" : "FZC5crops8croptype8CropType",
-      "endline" : 44,
-      "endchar" : 40
      },
      {
       "name" : "UpdateGrowth",
       "kind" : "function",
       "protection" : "public",
-      "line" : 46,
+      "line" : 40,
       "char" : 10,
       "deco" : "FfZv",
       "parameters" : [
@@ -320,24 +238,24 @@
         "deco" : "f"
        }
       ],
-      "endline" : 71,
+      "endline" : 65,
       "endchar" : 5
      },
      {
       "name" : "Harvest",
       "kind" : "function",
       "protection" : "public",
-      "line" : 72,
+      "line" : 66,
       "char" : 9,
       "deco" : "FZi",
-      "endline" : 79,
+      "endline" : 73,
       "endchar" : 5
      },
      {
       "name" : "Damage",
       "kind" : "function",
       "protection" : "public",
-      "line" : 81,
+      "line" : 75,
       "char" : 10,
       "deco" : "FiZv",
       "parameters" : [
@@ -346,48 +264,122 @@
         "deco" : "i"
        }
       ],
-      "endline" : 86,
+      "endline" : 80,
       "endchar" : 5
      },
      {
       "name" : "GetHealth",
       "kind" : "function",
       "protection" : "public",
-      "line" : 89,
+      "line" : 83,
       "char" : 9,
       "deco" : "FZi",
-      "endline" : 89,
+      "endline" : 83,
       "endchar" : 39
      },
      {
       "name" : "GetStage",
       "kind" : "function",
       "protection" : "public",
-      "line" : 90,
+      "line" : 84,
       "char" : 17,
       "deco" : "FZE5crops4crop11GrowthStage",
-      "endline" : 90,
+      "endline" : 84,
       "endchar" : 45
      },
      {
       "name" : "GetCropType",
       "kind" : "function",
       "protection" : "public",
-      "line" : 91,
+      "line" : 85,
       "char" : 14,
       "deco" : "FZC5crops8croptype8CropType",
-      "endline" : 91,
-      "endchar" : 44
+      "endline" : 85,
+      "endchar" : 48
      },
      {
       "name" : "DebugPrint",
       "kind" : "function",
       "protection" : "public",
-      "line" : 93,
+      "line" : 87,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 98,
+      "endline" : 92,
       "endchar" : 5
+     },
+     {
+      "name" : "mScene",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 96,
+      "char" : 11,
+      "deco" : "C5scene5Scene",
+      "originalType" : "Scene",
+      "offset" : 80
+     },
+     {
+      "name" : "mCropType",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 98,
+      "char" : 14,
+      "deco" : "C5crops8croptype8CropType",
+      "originalType" : "CropType",
+      "offset" : 88
+     },
+     {
+      "name" : "mHealth",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 100,
+      "char" : 9,
+      "deco" : "i",
+      "offset" : 96
+     },
+     {
+      "name" : "mX",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 101,
+      "char" : 9,
+      "deco" : "i",
+      "offset" : 100
+     },
+     {
+      "name" : "mY",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 101,
+      "char" : 13,
+      "deco" : "i",
+      "offset" : 104
+     },
+     {
+      "name" : "mStage",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 103,
+      "char" : 17,
+      "deco" : "E5crops4crop11GrowthStage",
+      "offset" : 108
+     },
+     {
+      "name" : "growthTimer",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 104,
+      "char" : 11,
+      "deco" : "f",
+      "offset" : 112
+     },
+     {
+      "name" : "mCurrentGrowth",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 105,
+      "char" : 9,
+      "deco" : "i",
+      "offset" : 116
      }
     ]
    }
@@ -1342,7 +1334,7 @@
       "storageClass" : [
        "static"
       ],
-      "deco" : "FPS3sdl6render12SDL_RendererC5crops8croptype8CropTypeZCQBa4crop4Crop",
+      "deco" : "FPS3sdl6render12SDL_RendererC5crops8croptype8CropTypeiiZCQBc4crop4Crop",
       "parameters" : [
        {
         "name" : "renderer",
@@ -1351,25 +1343,6 @@
        {
         "name" : "type",
         "deco" : "C5crops8croptype8CropType"
-       }
-      ],
-      "endline" : 62,
-      "endchar" : 5
-     },
-     {
-      "name" : "CreateCropAt",
-      "kind" : "function",
-      "protection" : "public",
-      "line" : 64,
-      "char" : 17,
-      "storageClass" : [
-       "static"
-      ],
-      "deco" : "FPS3sdl6render12SDL_RendereriiC5crops8croptype8CropTypeZCQBa4crop4Crop",
-      "parameters" : [
-       {
-        "name" : "renderer",
-        "deco" : "PS3sdl6render12SDL_Renderer"
        },
        {
         "name" : "row",
@@ -1378,20 +1351,16 @@
        {
         "name" : "col",
         "deco" : "i"
-       },
-       {
-        "name" : "type",
-        "deco" : "C5crops8croptype8CropType"
        }
       ],
-      "endline" : 77,
+      "endline" : 62,
       "endchar" : 5
      },
      {
       "name" : "CreateRandomCrop",
       "kind" : "function",
       "protection" : "public",
-      "line" : 79,
+      "line" : 64,
       "char" : 17,
       "storageClass" : [
        "static"
@@ -1407,7 +1376,7 @@
         "deco" : "C5crops8croptype8CropType"
        }
       ],
-      "endline" : 85,
+      "endline" : 72,
       "endchar" : 5
      },
      {
@@ -1415,7 +1384,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Enemy Factory Methods\n",
-      "line" : 88,
+      "line" : 75,
       "char" : 18,
       "storageClass" : [
        "static"
@@ -1431,14 +1400,14 @@
         "deco" : "C7enemies9enemytype9EnemyType"
        }
       ],
-      "endline" : 124,
+      "endline" : 111,
       "endchar" : 5
      },
      {
       "name" : "CreateEnemyAt",
       "kind" : "function",
       "protection" : "public",
-      "line" : 126,
+      "line" : 113,
       "char" : 18,
       "storageClass" : [
        "static"
@@ -1462,14 +1431,14 @@
         "deco" : "C7enemies9enemytype9EnemyType"
        }
       ],
-      "endline" : 133,
+      "endline" : 120,
       "endchar" : 5
      },
      {
       "name" : "CreateRandomEnemy",
       "kind" : "function",
       "protection" : "public",
-      "line" : 135,
+      "line" : 122,
       "char" : 18,
       "storageClass" : [
        "static"
@@ -1489,7 +1458,7 @@
         "deco" : "C10gameobject10GameObject"
        }
       ],
-      "endline" : 149,
+      "endline" : 136,
       "endchar" : 5
      },
      {
@@ -1497,7 +1466,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Player factory methods\n",
-      "line" : 152,
+      "line" : 139,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1509,14 +1478,14 @@
         "deco" : "PS3sdl6render12SDL_Renderer"
        }
       ],
-      "endline" : 183,
+      "endline" : 170,
       "endchar" : 5
      },
      {
       "name" : "CreateBlock",
       "kind" : "function",
       "protection" : "public",
-      "line" : 185,
+      "line" : 172,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1544,14 +1513,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 208,
+      "endline" : 195,
       "endchar" : 5
      },
      {
       "name" : "CreateTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 210,
+      "line" : 197,
       "char" : 17,
       "storageClass" : [
        "static"
@@ -1567,7 +1536,7 @@
         "deco" : "C5tools8tooltype8ToolType"
        }
       ],
-      "endline" : 255,
+      "endline" : 242,
       "endchar" : 5
      }
     ]
@@ -4859,7 +4828,7 @@
   "name" : "tools.tooltype",
   "kind" : "module",
   "file" : "source/tools/tooltype.d",
-  "comment" : "@file: tools/toolType.d\n@brief Represents a static tool type (data loaded from JSON)\n\nEach `ToolType` describes a specific usable tool in the game.\nThe JSON file should include fields like:\nname\n",
+  "comment" : "@file: tools/toolType.d\n@brief Represents a static tool type (data loaded from JSON)\n\nEach `ToolType` describes a specific usable tool in the game.\nThe JSON file should include fields like:\n    name\n",
   "members" : [
    {
     "name" : "std.stdio",
