@@ -61,6 +61,7 @@ class PickUpCommand : ICommand {
         auto toolTrans = cast(TransformComponent) tool.GetComponent(ComponentType.TRANSFORM);
         auto toolAnim = cast(AnimationComponent) tool.GetComponent(ComponentType.ANIMATION);
         toolAnim.willRender = true;
+        toolAnim.mFrameInSequence = 0;
 
         toolTrans.RotateTo(0);
 
