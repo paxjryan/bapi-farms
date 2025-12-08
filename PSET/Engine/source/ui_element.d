@@ -52,6 +52,10 @@ class UIElement {
 
     void SetUIElementTexture(string resourceName, SDL_FRect srcRect) {
         mSpriteTexture = ResourceManager.LoadTextureResource(resourceName, mRenderer);
+        /// Ensure texture uses nearest neighbor scaling for pixel-perfect rendering
+        if (mSpriteTexture !is null) {
+            SDL_SetTextureScaleMode(mSpriteTexture, SDL_SCALEMODE_NEAREST);
+        }
         mSpriteRectInSrc = srcRect;
     }
 
@@ -63,6 +67,14 @@ class UIElement {
 
         // free old surface
         SDL_DestroyTexture(mTextTexture);
+        mTextTexture = null;
+
+        // Check if font is valid before attempting to render text
+        if (font is null) {
+            import std.stdio;
+            writeln("warning: Cannot render text, font is null");
+            return;
+        }
 
         // create new surface using current score
         import std.algorithm;
@@ -70,8 +82,12 @@ class UIElement {
                                                         cast(const char*)mText, 
                                                         mText.length, 
                                                         mTextColor);
-        mTextTexture = SDL_CreateTextureFromSurface(mRenderer, surfaceText);
-        SDL_DestroySurface(surfaceText);
+        if (surfaceText !is null) {
+            mTextTexture = SDL_CreateTextureFromSurface(mRenderer, surfaceText);
+            /// Set texture scale mode to nearest neighbor for pixel-perfect rendering
+            SDL_SetTextureScaleMode(mTextTexture, SDL_SCALEMODE_NEAREST);
+            SDL_DestroySurface(surfaceText);
+        }
     }
 
     /// Render the UI element using its position and dimensions
@@ -105,11 +121,11 @@ class UIElement {
 
 class UIButton : UIElement {
     this(SDL_Renderer* renderer, SDL_FRect screenRect, string text, int fontSize) {
-        super(renderer, SDL_Color(0, 0, 0, 150), screenRect);
+        super(renderer, SDL_Color(0, 0, 0, 0), screenRect);
 
         SetUIElementText(
             text, 
-            SDL_Color(255, 255, 255, 255), 
+            SDL_Color(225, 255, 255, 255), 
             ResourceManager.LoadFontResource("scoreFont", fontSize), 
             SDL_FRect(screenRect.x+10, screenRect.y+(fontSize/4), screenRect.w-10, screenRect.h-(fontSize/4))
         );

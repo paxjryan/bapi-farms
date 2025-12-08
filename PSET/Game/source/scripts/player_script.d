@@ -7,6 +7,7 @@
 module scripts.player_script;
 
 import std.stdio, std.math;
+import std.process;
 
 import bindbc.sdl;
 
@@ -102,7 +103,8 @@ class ToolUseCommand : ICommand {
 
         auto offset = mRotationHelper.ForwardOffset(mGridSize);
         tTransform.SetPosition(sTransform.mRectangle.x + offset[0], sTransform.mRectangle.y + offset[1]);
-        tTransform.RotateTo(sTransform.mRotation);
+        writeln(mRotationHelper.mRotation);
+        tTransform.RotateTo((mRotationHelper.mRotation > 90 && mRotationHelper.mRotation < 270) ? mRotationHelper.mRotation + 180 : -mRotationHelper.mRotation);
     }
 
     override void Execute() {
@@ -112,13 +114,13 @@ class ToolUseCommand : ICommand {
                 toolScript.UseTool();
                 auto type = mTool.GetType(); 
                 auto name = type.GetName();
-                writeln(name);
                 mAnimHelper.PlayToolAnimation(name);
                 break;
             }
         }
     }
 }
+
 
 
 class MovementHelper {
@@ -336,6 +338,7 @@ class PlayerInputHandler {
     private float mToolGrabCooldown = 20; 
     private float mToolGrabTimer = 0;
 
+
     this(PlayerScript player) {
         mPlayer = player;
     }
@@ -349,7 +352,7 @@ class PlayerInputHandler {
             mToolUseTimer -= 1;
         if (mToolGrabTimer > 0)
             mToolGrabTimer -= 1;
-            
+
 
         if (InputManager.IsPressed(SDL_SCANCODE_W)) commands ~= mPlayer.mMoveUp;
         if (InputManager.IsPressed(SDL_SCANCODE_S)) commands ~= mPlayer.mMoveDown;
@@ -361,6 +364,7 @@ class PlayerInputHandler {
             commands ~= mPlayer.mPickUpCommand;
             mToolGrabTimer = mToolGrabCooldown;
         }
+        
         if (InputManager.IsPressed(SDL_SCANCODE_SPACE) && mToolUseTimer <= 0) {
             commands ~= mPlayer.mToolCommand;
             mToolUseTimer = mToolUseCoolDown;
@@ -445,6 +449,7 @@ class PlayerScript : ScriptComponent {
             if (grab !is null) {
                 grab.Execute();
             }
+
         }
 
         mMovementHelper.Move(inputX, inputY, deltaTime);

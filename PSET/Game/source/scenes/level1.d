@@ -34,8 +34,8 @@ import scenes.menu;
 Scene MakeLevel1Scene(SDL_Renderer* renderer) {
     Scene s = new Scene("level1"); 
         
-    TileSet tileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles.bmp", 4, 4, 16, 16, 4);
-    s.mTileMap = new TileMap(tileSet);
+    TileSet tileSet = TileSet(renderer, s.mCamera, "./assets/sprites/Tiles/Grass/Grass_complete.bmp", 4, 4, 16, 16, 4);
+    s.mTileMap = new TileMap(tileSet, "./assets/maps/default_map.json");
 
     // Initialize factory
     Factory.mScene = s;
@@ -73,10 +73,4 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer) {
     s.mUIElements ~= menuBut;
 
     return s;
-}
-
-void GotoMenu(void* app) {
-    GameApplication* gameApp = cast(GameApplication*) app;
-	Scene menu = MakeMenuScene(gameApp.mRenderer);
-	gameApp.SetActiveScene(menu);
 }

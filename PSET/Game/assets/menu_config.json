@@ -1,0 +1,39 @@
+{
+    "background": {
+        "spriteSheet": "menuBackground",
+        "spriteX": 6,
+        "spriteY": 0,
+        "spriteWidth": 100,
+        "spriteHeight": 150,
+        "scaleToHeight": 0.94
+    },
+    "button": {
+        "spriteSheet": "menuBackground",
+        "spriteX": 195,
+        "spriteY": 161,
+        "spriteWidth": 41,
+        "spriteHeight": 15,
+        "height": 90,
+        "textFontSize": 42,
+        "textColor": [0, 0, 0, 255],
+        "textWidthPercent": 0.6
+    },
+    "buttons": [
+        {
+            "text": "Start Game",
+            "y": 150,
+            "handler": "GotoLevel1"
+        },
+        {
+            "text": "Level Editor",
+            "y": 300,
+            "handler": "GotoLevelEditor"
+        },
+        {
+            "text": "Quit Game",
+            "y": 450,
+            "handler": "QuitGame"
+        }
+    ]
+}
+
