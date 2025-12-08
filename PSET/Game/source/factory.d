@@ -207,8 +207,8 @@ struct Factory
         return block;
     }
 
-    static GameObject CreateTool(SDL_Renderer* renderer, ToolType type){
-        auto tool = new GameObject(type.GetName());
+    static Tool CreateTool(SDL_Renderer* renderer, ToolType type){
+        auto tool = new Tool(type);
 
         // Transform
         int x = uniform(-32, 33);

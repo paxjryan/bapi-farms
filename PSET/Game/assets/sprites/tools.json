@@ -8,8 +8,8 @@
   	},
   	"frames": {
     	"idle": [0],
-		"hoe": [47],
-		"wateringCan": [61]
+		"hoe": [42],
+		"wateringCan": [60]
 
   	}
 }

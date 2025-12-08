@@ -36,7 +36,7 @@ class MoveCommand : ICommand {
     }
 }
 
-class ToolGrabberCommand : ICommand {
+class PickUpCommand : ICommand {
     GameObject mPlayer;
     PlayerScript mPlayerScript;
     ToolUseCommand mUseToolCommand;
@@ -81,13 +81,15 @@ class RotateCommand : ICommand {
 class ToolUseCommand : ICommand {
     GameObject mPlayer;
     int mGridSize;
-    GameObject mTool;
+    Tool mTool;
     RotationHelper mRotationHelper;
+    AnimationHelper mAnimHelper;
 
-    this(GameObject player, int gridSize, RotationHelper rotationHelper) {
+    this(GameObject player, int gridSize, RotationHelper rotationHelper, AnimationHelper animHelper) {
         mPlayer = player;
         mGridSize = gridSize;
         mRotationHelper = rotationHelper;
+        mAnimHelper = animHelper;
     }
 
     void UpdateToolPosition() {
@@ -106,6 +108,8 @@ class ToolUseCommand : ICommand {
             auto toolScript = cast(ToolScript)tool;
             if (toolScript !is null) {
                 toolScript.UseTool();
+                // string name = mTool.GetType().GetName();
+                // mAnimHelper.PlayToolAnimation(name);
                 break;
             }
         }
@@ -212,7 +216,7 @@ class RotationHelper {
         float rad = mRotation * (PI / 180.0);
         float dx = cos(rad) * distance;
         float dy = sin(rad) * distance;
-        return [dx, dy];
+        return [dx/2, dy/2];
     }
 
 
@@ -271,6 +275,24 @@ class AnimationHelper {
         anim.SetFlipMode(flip);
         anim.PlayAnimSequence(newAnim);
     }
+    void PlayToolAnimation(string toolName) {
+        AnimationComponent anim = cast(AnimationComponent)mOwner.GetComponent(ComponentType.ANIMATION);
+        if (anim is null) return;
+
+        float rot = mRotationHelper.mRotation;
+        string direction;
+
+        if (rot >= 315 || rot < 45) direction = "side";
+        else if (rot >= 45 && rot < 135) direction = "up";
+        else if (rot >= 135 && rot < 225) direction = "side";
+        else direction = "down";
+
+        SDL_FlipMode flip = SDL_FLIP_NONE;
+        if ((rot >= 135 && rot < 225)) flip = SDL_FLIP_HORIZONTAL;
+
+        anim.SetFlipMode(flip);
+        anim.PlayAnimSequence(toolName ~ "_" ~ direction);
+    }
 }
 
 
@@ -305,7 +327,7 @@ class PlayerInputHandler {
         if (InputManager.IsPressed(SDL_SCANCODE_LEFT)) commands ~= mPlayer.mRotateLeft;
         if (InputManager.IsPressed(SDL_SCANCODE_RIGHT)) commands ~= mPlayer.mRotateRight;
         if (InputManager.IsPressed(SDL_SCANCODE_E) && mToolGrabTimer <= 0) {
-            commands ~= mPlayer.mToolGrabberCommand;
+            commands ~= mPlayer.mPickUpCommand;
             mToolGrabTimer = mToolGrabCooldown;
         }
         if (InputManager.IsPressed(SDL_SCANCODE_SPACE) && mToolUseTimer <= 0) {
@@ -327,14 +349,14 @@ class PlayerScript : ScriptComponent {
 
     ICommand mToolCommand;
 
-    ICommand mToolGrabberCommand;
+    ICommand mPickUpCommand;
 
     PlayerInputHandler mInputHandler;
     MovementHelper mMovementHelper;
     RotationHelper mRotationHelper;
     AnimationHelper mAnimationHelper;
 
-    GameObject mCollidingTool = null;
+    Tool mCollidingTool = null;
 
     private int mHealth = 10;
 
@@ -351,7 +373,7 @@ class PlayerScript : ScriptComponent {
         mRotateLeft = new RotateCommand(owner, -1);
         mRotateRight = new RotateCommand(owner, 1);
         mRotationHelper = new RotationHelper(owner, 2, 8, .6);
-        mToolCommand = new ToolUseCommand(owner, 64, mRotationHelper);
+        mToolCommand = new ToolUseCommand(owner, 64, mRotationHelper, mAnimationHelper);
 
         mInputHandler = new PlayerInputHandler(this);
         mMovementHelper = new MovementHelper(owner, 2, 8, .9);
@@ -363,8 +385,8 @@ class PlayerScript : ScriptComponent {
         if ((cast(ToolUseCommand) mToolCommand).mTool !is null){
             (cast(ToolUseCommand) mToolCommand).UpdateToolPosition();
         }
-        if (mToolGrabberCommand is null){
-            mToolGrabberCommand = new ToolGrabberCommand(mOwner, this);
+        if (mPickUpCommand is null){
+            mPickUpCommand = new PickUpCommand(mOwner, this);
         }
 
         float inputX = 0;
@@ -388,7 +410,7 @@ class PlayerScript : ScriptComponent {
             if (plant !is null && plant.mTool !is null){
                 plant.Execute();
             }
-            ToolGrabberCommand grab = cast(ToolGrabberCommand) command;
+            PickUpCommand grab = cast(PickUpCommand) command;
             if (grab !is null) {
                 grab.Execute();
             }
@@ -406,13 +428,16 @@ class PlayerScript : ScriptComponent {
         }
     }
 
-    void OnCollision(GameObject* other) {
-        auto casted = cast (Tool) other;
-        if (casted !is null) {
-            mCollidingTool = *other;
-        }
 
+void OnCollision(GameObject* other) {
+    if (other is null) return;
+
+    auto toolPtr = cast(Tool*) other;
+    if (toolPtr !is null && toolPtr.GetThing() == "tool") {
+        mCollidingTool = *toolPtr;
     }
+}
+
     void CheckToolContinuedCollision(){
         auto playerComp = cast(CollisionComponent) mOwner.GetComponent(ComponentType.COLLISION);
         auto toolComp = cast(CollisionComponent) mCollidingTool.GetComponent(ComponentType.COLLISION);
