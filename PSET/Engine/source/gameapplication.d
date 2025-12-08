@@ -112,7 +112,7 @@ struct GameApplication {
     }
 
 
-    /// Collect keyboard input into the keyInputs member variable based on which keys are currently being pressed this frame.
+    /// Collect keyboard and mouse input by calling the InputManager's update function.
     void Input() {
         SDL_Event event;
         // Start our event loop
@@ -125,14 +125,15 @@ struct GameApplication {
             // Handle keyboard events
             InputManager.UpdateInputState();
 
-            // Example of switching scenes based on a key press
-            // if (keyInputs[SDL_SCANCODE_C]) { 
-            //     if (mScene.mName == "sceneA") {
-            //         LoadSceneB();
-            //     } else if (mScene.mName == "sceneB") {
-            //         LoadSceneA();
-            //     }
-            // }
+            // Handle UI click events
+            if (InputManager.MouseIsClicked) {
+                foreach(elt; mScene.mUIElements) {
+                    SDL_FPoint mouseCoords = InputManager.GetMouseCoords;
+                    if (SDL_PointInRectFloat(&mouseCoords, &elt.mScreenRect)) {
+                        elt.OnClick(&this);
+                    }
+                }
+            }
         }
     }
 
@@ -183,7 +184,8 @@ struct GameApplication {
         // SDL_FRect dstRect = SDL_FRect(0, 0, SCREEN_WIDTH, SCREEN_HEIGHT);
         // SDL_RenderTexture(mRenderer, mBackgroundTexture, &srcRect, &dstRect);
 
-        mScene.mTileMap.Render(mRenderer);
+        if (mScene.mTileMap !is null)
+            mScene.mTileMap.Render(mRenderer);
 
         // Call render methods on object components
         // Modified from BuildingGameEngines/dlang/06_gameobject/full_component_with_factory/gameapplication.d
@@ -201,7 +203,7 @@ struct GameApplication {
         
         // Render GUI elements like text or HUD last so they appear on top
         foreach(elt; mScene.mUIElements) {
-            elt.Render(mRenderer);
+            elt.Render();
         }
 
         // Final step is to present what we have copied into video memory

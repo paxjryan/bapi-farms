@@ -1,0 +1,15 @@
+{
+    "tools": [
+        {
+            "name": "hoe",
+            "offsetX": 0,
+            "offsetY": 0
+
+        },
+        {
+            "name": "wateringCan",
+            "offsetX": 0,
+            "offsetY": 0
+        }
+    ]
+}

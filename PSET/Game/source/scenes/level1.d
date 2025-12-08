@@ -9,14 +9,16 @@ module scenes.level1;
 import bindbc.sdl;
 import std.random, std.stdio;
 
+import gameapplication;
 import scene;
 import tilemap;
 import gameobject;
 import engine_config;
 import ui_element;
+import resourcemanager;
 
 import scripts.block_script;
-import scripts.planting_script;
+import scripts.tool_script;
 import enemies.enemy;
 import enemies.enemytype;
 
@@ -24,61 +26,57 @@ import factory;
 import crops.crop;
 import crops.croptype;
 
+import tools.tool;
+import tools.tooltype;
+
+import scenes.menu;
+
 Scene MakeLevel1Scene(SDL_Renderer* renderer) {
     Scene s = new Scene("level1"); 
         
     TileSet tileSet = TileSet(renderer, s.mCamera, "./assets/sprites/Tiles/Grass/Grass_complete.bmp", 4, 4, 16, 16, 4);
-    s.mTileMap = TileMap(tileSet, "./assets/maps/default_map.json");
+    s.mTileMap = new TileMap(tileSet, "./assets/maps/default_map.json");
 
     // Initialize factory
     Factory.mScene = s;
 
-    Factory.CreatePlayer(renderer);
+    GameObject player = Factory.CreatePlayer(renderer);
     Factory.CreateBlock(renderer, 288, 288, 64, 64);
-    Factory.CreatePlantingTool(renderer, "tool", -100, -100, 32, 32);
     // GameObject plantingTool2 = CreatePlantingTool("tool", 100, 100, 64, 64, renderer, s);
 
-    // --- Load CropType data ---
+    // Load CropType data
     CropType[] cropTypes = CropType.LoadCropsFromJSON("./assets/crop_data.json");
 
-    // --- Load EnemyType data ---
+    // Load EnemyType data
     EnemyType[] enemyTypes = EnemyType.LoadEnemiesFromJSON("./assets/enemy_data.json");
+
+    ToolType[] toolTypes = ToolType.LoadToolsFromJSON("./assets/tool_data.json");
 
     // Spawn 10 random crops
     foreach(i; 0 .. 10) {
-        int row = uniform(0, s.mTileMap.mMapHeight);
-        int col = uniform(0, s.mTileMap.mMapWidth);
-
-        auto cropType = cropTypes[uniform(0, cropTypes.length)];
-        auto crop = new Crop(cropType, row, col);
-        // Optionally, add an animation component to the crop
-        s.AddGameObject(crop);
+        Factory.CreateRandomCrop(renderer, cropTypes[uniform(0, cropTypes.length)]);
     }
 
     // Spawn 5 random enemies
     foreach(i; 0 .. 5) {
-        int x = uniform(0, SCREEN_WIDTH);
-        int y = uniform(0, SCREEN_HEIGHT);
-        writeln("Spawning enemy at (", x, ", ", y, ")");
-
-        auto enemyType = enemyTypes[uniform(0, enemyTypes.length)];
-        auto enemy = new Enemy(enemyType, x, y); // uses Enemy constructor
-
-        // auto scr_enemy = new EnemyScript(enemy, enemy.GetType().GetMobType(), this);  
-        // enemy.AddComponent!(ComponentType.SCRIPT)(scr_enemy);
-        // Optionally, add an animation component to the enemy
-
-        s.AddGameObject(enemy); 
+        Factory.CreateRandomEnemy(renderer, enemyTypes[uniform(0, enemyTypes.length)], player);
+    }
+    foreach (toolType; toolTypes) {
+        Factory.CreateTool(renderer, toolType);
     }
 
-    // add some GUI elements for testing
-    UIElement* uie = new UIElement(
-        renderer, 
-        SDL_Color(0, 0, 0, 100), 
-        SDL_FRect(10, 10, 120, 120)
-    );
-    uie.SetUIElementTexture("uiTestSprite", SDL_FRect(13, 12, 22, 22));
-    s.mUIElements ~= uie;
+    
+
+    // GUI elements
+    UIElement menuBut = new UIButton(renderer, SDL_FRect(850, 10, 100, 50), "Menu", 36);
+    menuBut.SetOnClickHandler(&GotoMenu);
+    s.mUIElements ~= menuBut;
 
     return s;
+}
+
+void GotoMenu(void* app) {
+    GameApplication* gameApp = cast(GameApplication*) app;
+	Scene menu = MakeMenuScene(gameApp.mRenderer);
+	gameApp.SetActiveScene(menu);
 }

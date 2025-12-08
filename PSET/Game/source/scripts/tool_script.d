@@ -1,4 +1,4 @@
-module scripts.planting_script;
+module scripts.tool_script;
 
 import std.stdio, std.math, std.algorithm;
 
@@ -30,7 +30,7 @@ abstract class ToolScript : ScriptComponent {
     void OnCollision(GameObject* other, GameApplication* app) {}
 }
 
-class PlantingScript : ToolScript {
+class HoeScript : ToolScript {
     this(GameObject owner, TileMap* t) {
         super(owner, t);
     }
@@ -63,7 +63,54 @@ class PlantingScript : ToolScript {
 
         // mGameApp.mScene.AddGameObject(plant);
 
-        Factory.CreateCrop(snapCoords[0], snapCoords[1]);
+
+        // Note: Commented out because factory method changed. Must also pass the renderer and the crop type.
+        // Factory.CreateCropAt(snapCoords[0], snapCoords[1]);
+    }
+
+
+    override void OnCollision(GameObject* other, GameApplication* app){
+        if (other.GetType() == "player"){
+
+        }
+    }
+}
+class WateringCanScript : ToolScript {
+    this(GameObject owner, TileMap* t) {
+        super(owner, t);
+    }
+
+    override void UseTool(){
+        // // Changes the tile
+        // //====================================
+        //         int[2] tile = mGameApp.mTileMap.WorldToTile(targetX, targetY);
+        //         mGameApp.mTileMap.SetTile(1, 3, tile[0], tile[1]);
+
+        // Adds a game object to the map
+        //====================================
+
+        TransformComponent trans = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
+        int[] snapCoords = mTileMap.WorldToTile(trans.mRectangle.x, trans.mRectangle.y);
+        
+        // float snapX = (floor(mTrans.mRectangle.x / mGridSize) * mGridSize) + mGridSize/2;
+        // float snapY = (floor(mTrans.mRectangle.y / mGridSize) * mGridSize) + mGridSize/2;
+
+        
+        // GameObject plant = new GameObject("plant");
+        // TransformComponent plantTransform = new TransformComponent(plant, cast(int) snapX, cast(int) snapY, mGridSize, mGridSize);
+        // plant.AddComponent!(ComponentType.TRANSFORM)(plantTransform);
+
+        // TextureComponent tex = new TextureComponent(plant, mGameApp.mRenderer, "playerSprite");
+        // plant.AddComponent!(ComponentType.TEXTURE)(tex);
+
+        // AnimationComponent anim = new AnimationComponent(plant, mGameApp.mRenderer, mGameApp.mScene.mCamera, "playerAnimData");
+        // plant.AddComponent!(ComponentType.ANIMATION)(anim);
+
+        // mGameApp.mScene.AddGameObject(plant);
+
+
+        // Note: Commented out because factory method changed. Must also pass the renderer and the crop type.
+        // Factory.CreateCropAt(snapCoords[0], snapCoords[1]);
     }
 
 

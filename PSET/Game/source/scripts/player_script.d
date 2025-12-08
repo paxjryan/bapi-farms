@@ -16,7 +16,10 @@ import scene;
 import component;
 import components;
 import engine_config;
-import scripts.planting_script;
+import scripts.tool_script;
+import tools.tool;
+import tools.tooltype;
+
 
 interface ICommand {
     void Execute();
@@ -113,7 +116,7 @@ class MoveCommand : ICommand {
     }
 }
 
-class ToolGrabberCommand : ICommand {
+class PickUpCommand : ICommand {
     GameObject mPlayer;
     PlayerScript mPlayerScript;
     ToolUseCommand mUseToolCommand;
@@ -126,30 +129,17 @@ class ToolGrabberCommand : ICommand {
     }
 
     override void Execute() {
-        writeln("1. works so far");
         if (mUseToolCommand.mTool is null) {
             if (mPlayerScript.mCollidingTool !is null) {
-                writeln("2. works so far");
                 auto tool = mPlayerScript.mCollidingTool;
-
                 mUseToolCommand.mTool = tool;
-                writeln("3. works so far");
-                // mGameApplication.mScene.RemoveGameObject(tool.GetID());
-                writeln("4. works so far");
-                // mGameApplication.mScene.AddGameObject(tool, mPlayer.GetID());
             }
-
             return;
         }
-        writeln("not");
         auto tool = mUseToolCommand.mTool;
+        auto toolTrans = cast(TransformComponent) tool.GetComponent(ComponentType.TRANSFORM);
 
-        auto toolT = cast(TransformComponent) tool.GetComponent(ComponentType.TRANSFORM);
-
-        toolT.RotateTo(0);
-
-        // mGameApplication.mScene.RemoveGameObject(tool.GetID());
-        // mGameApplication.mScene.AddGameObject(tool);
+        toolTrans.RotateTo(0);
 
         mUseToolCommand.mTool = null;
         mPlayerScript.mCollidingTool = null;
@@ -171,47 +161,41 @@ class RotateCommand : ICommand {
 class ToolUseCommand : ICommand {
     GameObject mPlayer;
     int mGridSize;
-    GameObject mTool;
+    Tool mTool;
+    RotationHelper mRotationHelper;
+    AnimationHelper mAnimHelper;
 
-    this(GameObject player, int gridSize) {
+    this(GameObject player, int gridSize, RotationHelper rotationHelper, AnimationHelper animHelper) {
         mPlayer = player;
         mGridSize = gridSize;
+        mRotationHelper = rotationHelper;
+        mAnimHelper = animHelper;
     }
-    void UpdateToolPosition(){
+
+    void UpdateToolPosition() {
         if (mTool is null) return;
 
-        TransformComponent transform = cast(TransformComponent) mPlayer.GetComponent(ComponentType.TRANSFORM);
-        if (transform is null) return;
+        TransformComponent sTransform = cast(TransformComponent)mPlayer.GetComponent(ComponentType.TRANSFORM);
+        TransformComponent tTransform = cast(TransformComponent)mTool.GetComponent(ComponentType.TRANSFORM);
 
-        float rad = (-transform.mRotation) * (PI / 180.0);
-
-        double dx = cos(rad) * mGridSize;
-        double dy = sin(rad) * mGridSize;
-
-        float targetX = (transform.mRectangle.x + dx) / mGridSize * mGridSize;
-        float targetY = (transform.mRectangle.y + dy) / mGridSize * mGridSize;
-
-        TransformComponent tTransform = cast(TransformComponent) mTool.GetComponent(ComponentType.TRANSFORM);
-        TransformComponent sTransform = cast(TransformComponent) mPlayer.GetComponent(ComponentType.TRANSFORM);
-
-        tTransform.SetPosition(targetX, targetY);
+        auto offset = mRotationHelper.ForwardOffset(mGridSize);
+        tTransform.SetPosition(sTransform.mRectangle.x + offset[0], sTransform.mRectangle.y + offset[1]);
         tTransform.RotateTo(sTransform.mRotation);
     }
 
     override void Execute() {
-        foreach (tool; mTool.GetScripts())
-        {
-            auto toolScript = cast(ToolScript) tool;
-            if (toolScript !is null)
-            {
-                writeln("does it break here?");
+        foreach (tool; mTool.GetScripts()) {
+            auto toolScript = cast(ToolScript)tool;
+            if (toolScript !is null) {
                 toolScript.UseTool();
-                writeln("does it break here?");
+                // string name = mTool.GetType().GetName();
+                // mAnimHelper.PlayToolAnimation(name);
                 break;
             }
         }
     }
 }
+
 
 
 class MovementHelper {
@@ -253,39 +237,40 @@ class MovementHelper {
         );
     }
 
-    void ClampPosition(float worldWidth, float worldHeight, float screenWidth, float screenHeight) {
+    void ClampPosition(float worldWidth, float worldHeight) {
         TransformComponent transform = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
-
-        // float camXBound = worldWidth/2 - screenWidth/2;
-        // float camYBound = worldHeight/2 - screenHeight/2;
+        auto collisionBox = (cast(CollisionComponent)mOwner.GetComponent(ComponentType.COLLISION)).GetHitbox;
 
         float camXBound = worldWidth/2;
         float camYBound = worldHeight/2;
 
-        float x = transform.mRectangle.x;
-        float y = transform.mRectangle.y;
+        float x = collisionBox.x;
+        float y = collisionBox.y;
 
-        if (x < -camXBound){
-            x = -camXBound;
+        float w = collisionBox.w;
+        float h = collisionBox.h;
+
+        if (x - w/2 < -camXBound){
+            x = -camXBound + w/2;
         }
         
-        else if(x > camXBound){
-            x = camXBound;
+        else if(x + w/2 > camXBound){
+            x = camXBound - w/2;
         }
 
-        if (y < -camYBound){
-            y = -camYBound;
+        if (y - h/2 < -camYBound){
+            y = -camYBound + h/2;
         }
-        else if (y > camYBound){
-            y = camYBound;
+        else if (y + h/2 > camYBound){
+            y = camYBound - h/2;
         }
 
         transform.SetPosition(x, y);
     }
 }
-
 class RotationHelper {
     private GameObject mOwner;
+    float mRotation = 0;
     float mVelRotation = 0;
     float mAccelRotation;
     float mMaxRotationSpeed;
@@ -298,24 +283,99 @@ class RotationHelper {
         mDragRotation = drag;
     }
 
-    void Rotate(float input, float deltaTime) {
-        mVelRotation += input * mAccelRotation;
+    void SnapToDirection(float dx, float dy) {
+        if (abs(dx) < 0.01 && abs(dy) < 0.01) return;
 
-        mVelRotation *= mDragRotation;
+        float angle = atan2(dy, dx) * 180.0 / PI;
+        if (angle < 0) angle += 360;
 
-        if (mVelRotation > mMaxRotationSpeed){
-            mVelRotation = mMaxRotationSpeed;
-        }
-        else if (mVelRotation < -mMaxRotationSpeed){
-            mVelRotation = -mMaxRotationSpeed;
-        }
+        mRotation = angle;
+    }
 
-        TransformComponent transform = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
-        if (transform !is null){
-            transform.RotateBy(mVelRotation * deltaTime * 60);
-        }
+
+    float[] ForwardOffset(float distance) {
+        float rad = mRotation * (PI / 180.0);
+        float dx = cos(rad) * distance;
+        float dy = sin(rad) * distance;
+        return [dx/2, dy/2];
+    }
+
+
+    void ApplyToTransform() {
+        auto transform = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
+        if (transform is null) return;
+
+        float cardinalDir = round(mRotation / 90.0) * 90.0;
+        if (cardinalDir == 360) cardinalDir = 0;
+
+        float offset = mRotation - cardinalDir;
+
+        if (offset > 180) offset -= 360;
+        else if (offset < -180) offset += 360;
+
+        transform.RotateTo(-offset);
     }
 }
+
+class AnimationHelper {
+    private GameObject mOwner;
+    private MovementHelper mMovementHelper;
+    private RotationHelper mRotationHelper;
+
+    this(GameObject owner, MovementHelper movementHelper, RotationHelper rotationHelper) {
+        mOwner = owner;
+        mMovementHelper = movementHelper;
+        mRotationHelper = rotationHelper;
+    }
+
+    void Update() {
+        AnimationComponent anim = cast(AnimationComponent)mOwner.GetComponent(ComponentType.ANIMATION);
+        if (anim is null) return;
+
+        float velX = mMovementHelper.mVelX;
+        float velY = mMovementHelper.mVelY;
+        float speed = sqrt(velX * velX + velY * velY);
+
+        float rot = mRotationHelper.mRotation;
+
+        string newAnim;
+        SDL_FlipMode flip = SDL_FLIP_NONE;
+
+        bool isMoving = speed > 1;
+        if (rot >= 315 || rot < 45) { 
+            newAnim = isMoving ? "walk_side" : "idle_side";
+            flip = SDL_FLIP_NONE;
+        } else if (rot >= 45 && rot < 135) {
+            newAnim = isMoving ? "walk_up" : "idle_up";
+        } else if (rot >= 135 && rot < 225) {
+            newAnim = isMoving ? "walk_side" : "idle_side";
+            flip = SDL_FLIP_HORIZONTAL;
+        } else {
+            newAnim = isMoving ? "walk_down" : "idle_down";
+        }
+        anim.SetFlipMode(flip);
+        anim.PlayAnimSequence(newAnim);
+    }
+    void PlayToolAnimation(string toolName) {
+        AnimationComponent anim = cast(AnimationComponent)mOwner.GetComponent(ComponentType.ANIMATION);
+        if (anim is null) return;
+
+        float rot = mRotationHelper.mRotation;
+        string direction;
+
+        if (rot >= 315 || rot < 45) direction = "side";
+        else if (rot >= 45 && rot < 135) direction = "up";
+        else if (rot >= 135 && rot < 225) direction = "side";
+        else direction = "down";
+
+        SDL_FlipMode flip = SDL_FLIP_NONE;
+        if ((rot >= 135 && rot < 225)) flip = SDL_FLIP_HORIZONTAL;
+
+        anim.SetFlipMode(flip);
+        anim.PlayAnimSequence(toolName ~ "_" ~ direction);
+    }
+}
+
 
 class PlayerInputHandler {
     private PlayerScript mPlayer;
@@ -355,7 +415,7 @@ class PlayerInputHandler {
         if (InputManager.IsPressed(SDL_SCANCODE_LEFT)) commands ~= mPlayer.mRotateLeft;
         if (InputManager.IsPressed(SDL_SCANCODE_RIGHT)) commands ~= mPlayer.mRotateRight;
         if (InputManager.IsPressed(SDL_SCANCODE_E) && mToolGrabTimer <= 0) {
-            commands ~= mPlayer.mToolGrabberCommand;
+            commands ~= mPlayer.mPickUpCommand;
             mToolGrabTimer = mToolGrabCooldown;
         }
         
@@ -388,13 +448,14 @@ class PlayerScript : ScriptComponent {
 
     ICommand mToolCommand;
 
-    ICommand mToolGrabberCommand;
+    ICommand mPickUpCommand;
 
     PlayerInputHandler mInputHandler;
     MovementHelper mMovementHelper;
     RotationHelper mRotationHelper;
+    AnimationHelper mAnimationHelper;
 
-    GameObject mCollidingTool = null;
+    Tool mCollidingTool = null;
 
     private int mHealth = 10;
 
@@ -410,22 +471,24 @@ class PlayerScript : ScriptComponent {
 
         mRotateLeft = new RotateCommand(owner, -1);
         mRotateRight = new RotateCommand(owner, 1);
+        mRotationHelper = new RotationHelper(owner, 2, 8, .6);
         mTileEditCommand = new TileEditCommand();
-        mToolCommand = new ToolUseCommand(mOwner, 64);
-
+        mToolCommand = new ToolUseCommand(owner, 64, mRotationHelper, mAnimationHelper);
 
         mInputHandler = new PlayerInputHandler(this);
         mMovementHelper = new MovementHelper(owner, 2, 8, .9);
-        mRotationHelper = new RotationHelper(owner, 2, 8, .6);
+        mAnimationHelper = new AnimationHelper(owner, mMovementHelper, mRotationHelper);
+
     }
 
     override void Update(float deltaTime) {
         if ((cast(ToolUseCommand) mToolCommand).mTool !is null){
             (cast(ToolUseCommand) mToolCommand).UpdateToolPosition();
         }
-        if (mToolGrabberCommand is null){
-            mToolGrabberCommand = new ToolGrabberCommand(mOwner, this);
+        if (mPickUpCommand is null){
+            mPickUpCommand = new PickUpCommand(mOwner, this);
         }
+
         float inputX = 0;
         float inputY = 0;
         float rotationInput = 0;
@@ -447,7 +510,7 @@ class PlayerScript : ScriptComponent {
             if (plant !is null && plant.mTool !is null){
                 plant.Execute();
             }
-            ToolGrabberCommand grab = cast(ToolGrabberCommand) command;
+            PickUpCommand grab = cast(PickUpCommand) command;
             if (grab !is null) {
                 grab.Execute();
             }
@@ -458,20 +521,29 @@ class PlayerScript : ScriptComponent {
             }
 
         }
+
         mMovementHelper.Move(inputX, inputY, deltaTime);
-        mMovementHelper.ClampPosition(WORLD_WIDTH, WORLD_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT);
-        mRotationHelper.Rotate(rotationInput, deltaTime);
+        mMovementHelper.ClampPosition(WORLD_WIDTH, WORLD_HEIGHT);
+
+        mRotationHelper.SnapToDirection(inputX, inputY);
+        mAnimationHelper.Update();
+        mRotationHelper.ApplyToTransform();
+
         if (mCollidingTool !is null) {
             CheckToolContinuedCollision();
         }
     }
 
-    void OnCollision(GameObject* other) {
-        if (other.GetType == "tool") {
-            mCollidingTool = *other;
-        }
 
+void OnCollision(GameObject* other) {
+    if (other is null) return;
+
+    auto toolPtr = cast(Tool*) other;
+    if (toolPtr !is null && toolPtr.GetThing() == "tool") {
+        mCollidingTool = *toolPtr;
     }
+}
+
     void CheckToolContinuedCollision(){
         auto playerComp = cast(CollisionComponent) mOwner.GetComponent(ComponentType.COLLISION);
         auto toolComp = cast(CollisionComponent) mCollidingTool.GetComponent(ComponentType.COLLISION);

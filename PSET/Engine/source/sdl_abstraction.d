@@ -9,6 +9,9 @@ import bindbc.sdl;
 import bindbc.loader.sharedlib;
 import loader=bindbc.loader.sharedlib;
 
+/// Global variable to track if TTF library was successfully loaded
+bool gTTFLoaded = false;
+
 
 /// At the module level we perform any initialization before our program
 /// executes. Effectively, what I want to do here is make sure that the SDL
@@ -23,7 +26,13 @@ shared static this(){
 		// NOTE: Windows folks I've defaulted into SDL3, but
 		// 			 will fallback to try to find SDL2 otherwise.
 		ret = loadSDL("SDL3.dll");
-		// if(ret != sdlSupport){
+		if(ret != sdlSupport){
+			writeln("Falling back on Windows to find SDL2.dll");
+			ret = loadSDL("SDL2.dll");
+		}
+
+		// Alternate
+		// if(ret != LoadMsg.success){
 		// 	writeln("Falling back on Windows to find SDL2.dll");
 		// 	ret = loadSDL("SDL2.dll");
 		// }
@@ -80,33 +89,70 @@ shared static this(){
 		}
 	}
 	version(OSX){
-		ret = loadSDLTTF();
+		// Try Engine/source folder first (where user copied the library)
+		// Use absolute path to be sure
+		writeln("Trying to load TTF from Engine/source/libSDL3_ttf.dylib (absolute path)");
+		ret = loadSDLTTF("/Users/ayakasim/Downloads/Yale/Classes/GameEngines/finalproject-bapi/PSET/Engine/source/libSDL3_ttf.dylib");
+		if(ret != LoadMsg.success){
+			writeln("Trying to load TTF from ../Engine/source/libSDL3_ttf.dylib (relative)");
+			ret = loadSDLTTF("../Engine/source/libSDL3_ttf.dylib");
+		}
+		if(ret != LoadMsg.success){
+			writeln("Trying to load TTF from ./libSDL3_ttf.dylib (current directory)");
+			ret = loadSDLTTF("./libSDL3_ttf.dylib");
+		}
+		if(ret != LoadMsg.success){
+			writeln("Trying to load TTF from /usr/local/lib/libSDL3_ttf.0.3.0.dylib");
+			ret = loadSDLTTF("/usr/local/lib/libSDL3_ttf.0.3.0.dylib");
+		}
+		if(ret != LoadMsg.success){
+			writeln("Trying to load TTF from /usr/local/lib/libSDL3_ttf.dylib");
+			ret = loadSDLTTF("/usr/local/lib/libSDL3_ttf.dylib");
+		}
+		if(ret != LoadMsg.success){
+			writeln("Trying to load TTF from /opt/homebrew/lib/libSDL3_ttf.dylib");
+			ret = loadSDLTTF("/opt/homebrew/lib/libSDL3_ttf.dylib");
+		}
+		if(ret != LoadMsg.success){
+			// Try system library search
+			writeln("Trying to load TTF using system library search (no path)");
+			ret = loadSDLTTF();
+		}
 	}
 	version(linux){ 
 		ret = loadSDLTTF("./libSDL3_ttf.so");
 	}
 	// Error handling for SDL TTF loading
 	if(ret != LoadMsg.success){
-		writeln("error loading SDL TTF");    
+		writeln("error loading SDL TTF, return code: ", ret);    
 		foreach( info; loader.errors){
-			writeln(info.error,':', info.message);
+			writeln("Loader error: ", info.error, " - ", info.message);
 		}
-	}
-	if(ret == LoadMsg.noLibrary){
-		writeln("error no TTF library found");    
-	}
-	if(ret == LoadMsg.badLibrary){
-		writeln("Error badLibrary when trying to load TTF library");
+		if(ret == LoadMsg.noLibrary){
+			writeln("error no TTF library found");    
+		}
+		if(ret == LoadMsg.badLibrary){
+			writeln("Error badLibrary when trying to load TTF library - missing symbols or version mismatch");
+		}
 	}
 
 	// Initialize TTF if successfully loaded
 	if(ret == LoadMsg.success){
 		if(TTF_Init() != -1){
 			writeln("TTF initialized successfully");
+			gTTFLoaded = true;
 		}else{
 			writeln("TTF_Init errors:", fromStringz(SDL_GetError()));
+			gTTFLoaded = false;
 		}
+	}else{
+		gTTFLoaded = false;
 	}
+}
+
+/// Check if TTF library is loaded and available
+bool isTTFLoaded() {
+	return gTTFLoaded;
 }
 
 /// At the module level, when we terminate, we make sure to 

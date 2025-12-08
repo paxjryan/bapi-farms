@@ -9,12 +9,13 @@ module app;
 import gameapplication;
 import scene;
 import scenes.level1;
+import scenes.menu;
 
 /// Entry point to program
 void main()
 {
 	GameApplication app = GameApplication("Farming sim");
-	Scene firstScene = MakeLevel1Scene(app.mRenderer);
+	Scene firstScene = MakeMenuScene(app.mRenderer);
 	app.SetActiveScene(firstScene);
 
 	app.RunLoop();

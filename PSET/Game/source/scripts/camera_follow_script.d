@@ -33,15 +33,12 @@ class CameraFollowScript : ScriptComponent {
         float playerX = targetTransform.mRectangle.x;
         float playerY = targetTransform.mRectangle.y;
 
-        float cameraX = mCamera.x;
-        float cameraY = mCamera.y;
-        float cameraW = mCamera.w;
-        float cameraH = mCamera.h;
+        if (!(playerY + screenDim[1]/2 > worldDim[1]/2) && !(playerY - screenDim[1]/2 < -worldDim[1]/2)){
+            mCamera.SetCameraY(playerY);
+        }
 
-        if (playerX + cameraW/2 > worldDim[0]) return;
-        
-
-        mCamera.SetCameraX(playerX);
-        mCamera.SetCameraY(playerY);
+        if (!(playerX + screenDim[0]/2 > worldDim[0]/2) && !(playerX - screenDim[0]/2 < -worldDim[0]/2)){
+            mCamera.SetCameraX(playerX);
+        }
     }
 }

@@ -10,7 +10,7 @@ import bindbc.sdl;
 import resourcemanager;
 
 /// Struct for storing and rendering a UI element (textbox, button, hotbar).
-struct UIElement {
+class UIElement {
     /// Reference to gameapplication's renderer, for later adding textures or text to the UI element
     SDL_Renderer* mRenderer;
     /// Background color to draw behind text/texture/etc
@@ -19,36 +19,109 @@ struct UIElement {
     SDL_FRect mScreenRect;
 
     /// Texture containing the ui element sprite to be rendered (if any)
-    SDL_Texture* mTexture;
-    /// Positions and dimensions of UI element within mTexture sprite asset
-    SDL_FRect mSrcRect;
+    SDL_Texture* mSpriteTexture;
+    /// Positions and dimensions of UI element within mSpriteTexture sprite asset
+    SDL_FRect mSpriteRectInSrc;
 
-    /// Constructor (no bmp image, background is solid color)
+    /// Texture containing the text to be rendered (if any)
+    SDL_Texture* mTextTexture;
+    /// Position (in screen space) and dimensions of UI text
+    SDL_FRect mTextRect;
+    /// Text string
+    string mText;
+    /// UI text color
+    SDL_Color mTextColor;
+    /// UI text font
+    TTF_Font* mFont;
+
+    /// Delegate to be called when this UI element is mouse clicked by the user
+    void function(void* gameApp) mOnClickHandler;
+
+    /// Construct a UI element that is a rectangle with a solid background color. For transparent background rectangle, use backgroundColor with alpha of 0.
     this(SDL_Renderer* renderer, SDL_Color backgroundColor, SDL_FRect screenRect) {
         mRenderer = renderer;
         mBackgroundColor = backgroundColor;
         mScreenRect = screenRect;
     }
 
-    void SetUIElementTexture(string resourceName, SDL_FRect srcRect) {
-        mTexture = ResourceManager.LoadTextureResource(resourceName, mRenderer);
-        mSrcRect = srcRect;
+    /// Destructor (free textures)
+    ~this() {
+        SDL_DestroyTexture(mSpriteTexture);
+        SDL_DestroyTexture(mTextTexture);
     }
 
-    void SetUIElementText() { 
-        
+    void SetUIElementTexture(string resourceName, SDL_FRect srcRect) {
+        mSpriteTexture = ResourceManager.LoadTextureResource(resourceName, mRenderer);
+        mSpriteRectInSrc = srcRect;
+    }
+
+    void SetUIElementText(string text, SDL_Color textColor, TTF_Font* font, SDL_FRect screenTextRect) { 
+        mText = text;
+        mTextColor = textColor;
+        mFont = font;
+        mTextRect = screenTextRect;
+
+        // free old surface
+        SDL_DestroyTexture(mTextTexture);
+        mTextTexture = null;
+
+        // Check if font is valid before attempting to render text
+        if (font is null) {
+            import std.stdio;
+            writeln("warning: Cannot render text, font is null");
+            return;
+        }
+
+        // create new surface using current score
+        import std.algorithm;
+        SDL_Surface* surfaceText = TTF_RenderText_Solid(mFont, 
+                                                        cast(const char*)mText, 
+                                                        mText.length, 
+                                                        mTextColor);
+        if (surfaceText !is null) {
+            mTextTexture = SDL_CreateTextureFromSurface(mRenderer, surfaceText);
+            SDL_DestroySurface(surfaceText);
+        }
     }
 
     /// Render the UI element using its position and dimensions
-    void Render(SDL_Renderer* renderer) {
-        SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
-        SDL_SetRenderDrawColor(renderer, mBackgroundColor.r, mBackgroundColor.g, mBackgroundColor.b, mBackgroundColor.a);
+    void Render() {
+        SDL_SetRenderDrawBlendMode(mRenderer, SDL_BLENDMODE_BLEND);
+        SDL_SetRenderDrawColor(mRenderer, mBackgroundColor.r, mBackgroundColor.g, mBackgroundColor.b, mBackgroundColor.a);
 
         // mRect is already in screen space; render solid background rectangle
-        SDL_RenderFillRect(renderer, &mScreenRect);
+        SDL_RenderFillRect(mRenderer, &mScreenRect);
 
-        if (mTexture) {
-            SDL_RenderTexture(renderer, mTexture, &mSrcRect, &mScreenRect);
+        if (mSpriteTexture) {
+            SDL_RenderTexture(mRenderer, mSpriteTexture, &mSpriteRectInSrc, &mScreenRect);
         }
+
+        if (mTextTexture) {
+            import std.stdio;
+            SDL_RenderTexture(mRenderer, mTextTexture, null, &mTextRect);
+        }
+    }
+
+    /// Set the handler to be called when this element is clicked
+    void SetOnClickHandler(void function(void*) f) {
+        mOnClickHandler = f;
+    }
+
+    /// Call the click handler function
+    void OnClick(void* gameApp) {
+        if (mOnClickHandler !is null) mOnClickHandler(gameApp);
+    }
+}
+
+class UIButton : UIElement {
+    this(SDL_Renderer* renderer, SDL_FRect screenRect, string text, int fontSize) {
+        super(renderer, SDL_Color(0, 0, 0, 150), screenRect);
+
+        SetUIElementText(
+            text, 
+            SDL_Color(255, 255, 255, 255), 
+            ResourceManager.LoadFontResource("scoreFont", fontSize), 
+            SDL_FRect(screenRect.x+10, screenRect.y+(fontSize/4), screenRect.w-10, screenRect.h-(fontSize/4))
+        );
     }
 }

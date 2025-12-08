@@ -1,27 +1,35 @@
 {
-    "WindowSize": [1280, 960],
+    "WindowSize": [960, 720],
     "Sprites": {
         "uiTest": "./assets/sprites/inventory_ui/Buttons.bmp",
-        "background": "./assets/sprites/bg_space_seamless.bmp",
-        "draco": "./assets/sprites/draco.bmp",
-        "fruit": "./assets/sprites/fruit.bmp",
-        "fireball": "./assets/sprites/fireball.bmp",
-        "player": "./assets/sprites/player.bmp"
+        "player": "./assets/sprites/Farmer_Bob.bmp",
+        "wheat": "./assets/sprites/crops.bmp",
+        "carrot": "./assets/sprites/crops.bmp",
+        "tomato": "./assets/sprites/crops.bmp",
+        "slime": "./assets/sprites/slime.bmp",
+        "shroom": "./assets/sprites/shroom.bmp",
+        "cow": "./assets/sprites/cow.bmp",
+        "hoe": "./assets/sprites/tools.bmp",
+        "wateringCan": "./assets/sprites/tools.bmp"
+
     },
     "AnimationData": {
         "background": "./assets/sprites/background.json",
-        "draco": "./assets/sprites/draco.json",
-        "fruit": "./assets/sprites/fruit.json",
-        "fireball": "./assets/sprites/fireball.json",
-        "player": "./assets/sprites/player.json"
+        "player": "./assets/sprites/player.json",
+        "wheat": "./assets/sprites/crops.json",
+        "carrot": "./assets/sprites/crops.json",
+        "tomato": "./assets/sprites/crops.json",
+        "slime": "./assets/sprites/slime.json",
+        "shroom": "./assets/sprites/shroom.json",
+        "cow": "./assets/sprites/cow.json",
+        "hoe": "./assets/sprites/tools.json",
+        "wateringCan": "./assets/sprites/tools.json"
+
     },
     "Sounds": {
-        "chomp": "./assets/audio/chomp.wav",
-        "fireball": "./assets/audio/fireball.wav",
-        "music": "./assets/audio/somethingLikeThat.wav"
     },
     "Fonts": {
-        "score": "./assets/fonts/deadpack.ttf",
+        "score": "./assets/fonts/bodoni.ttf",
         "tutorial": "./assets/fonts/bodoni.ttf"
     }
 }
