@@ -43,18 +43,14 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer) {
 
     GameObject player = Factory.CreatePlayer();
     Factory.CreateBlock(288, 288, 64, 64);
-    // GameObject plantingTool2 = CreatePlantingTool("tool", 100, 100, 64, 64, renderer, s);
 
-    // Load CropType data
+    // Load types data for this level into factory
     Factory.mCropTypes = CropType.LoadCropsFromJSON("./assets/crop_data.json");
-
-    // Load EnemyType data
     Factory.mEnemyTypes = EnemyType.LoadEnemiesFromJSON("./assets/enemy_data.json");
-
     Factory.mToolTypes = ToolType.LoadToolsFromJSON("./assets/tool_data.json");
 
     // Spawn 10 random crops
-    foreach(i; 0 .. 50) {
+    foreach(i; 0 .. 10) {
         Factory.CreateRandomCrop();
     }
 
@@ -65,6 +61,16 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer) {
     foreach (toolType; Factory.mToolTypes) {
         Factory.CreateTool(toolType);
     }    
+
+    // add background trees
+    foreach(i; 0 .. 25) {
+        Factory.CreateBackgroundTree(   cast(int)(WORLD_WIDTH/2 - 2*i*(WORLD_WIDTH/50)) + cast(int)uniform(-32,32),        TILE_HEIGHT*MAP_HEIGHT/2 + cast(int)uniform(120, 140)); // back line 1
+        Factory.CreateBackgroundTree(   cast(int)(WORLD_WIDTH/2 - 2*i*(WORLD_WIDTH/50)) + cast(int)uniform(-32,32),        TILE_HEIGHT*MAP_HEIGHT/2 + cast(int)uniform(80, 110)); // back line 2
+    }
+    foreach(i; 0.. 50) {
+        Factory.CreateBackgroundTree( -(TILE_WIDTH*MAP_WIDTH/2 + cast(int)uniform(20, 100)),     cast(int)(WORLD_HEIGHT/2 - i*(WORLD_HEIGHT/50))); // left
+        Factory.CreateBackgroundTree(   TILE_WIDTH*MAP_WIDTH/2 + cast(int)uniform(20, 100),      cast(int)(WORLD_HEIGHT/2 - i*(WORLD_HEIGHT/50))); // right
+    }
 
     // GUI elements
     UIElement menuBut = new UIButton(renderer, SDL_FRect(850, 10, 100, 50), "Menu", 36);

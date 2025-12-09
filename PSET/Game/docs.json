@@ -1538,6 +1538,29 @@
       ],
       "endline" : 252,
       "endchar" : 5
+     },
+     {
+      "name" : "CreateBackgroundTree",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 254,
+      "char" : 23,
+      "storageClass" : [
+       "static"
+      ],
+      "deco" : "FiiZC10gameobject10GameObject",
+      "parameters" : [
+       {
+        "name" : "worldX",
+        "deco" : "i"
+       },
+       {
+        "name" : "worldY",
+        "deco" : "i"
+       }
+      ],
+      "endline" : 271,
+      "endchar" : 5
      }
     ]
    }
@@ -1702,7 +1725,7 @@
       "deco" : "PS3sdl6render12SDL_Renderer"
      }
     ],
-    "endline" : 75,
+    "endline" : 81,
     "endchar" : 1
    }
   ]

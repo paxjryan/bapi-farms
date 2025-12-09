@@ -99,8 +99,6 @@ struct TileMap {
     bool IsOccupied(int xIndex, int yIndex) {
         int mapXIndex = xIndex + MAP_WIDTH/2;
         int mapYIndex = yIndex + MAP_HEIGHT/2;
-        mapXIndex.writeln;
-        mapYIndex.writeln;
         return mOccupiedMap[mapXIndex][mapYIndex];
     }
 
