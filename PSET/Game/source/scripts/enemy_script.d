@@ -39,7 +39,7 @@ class EnemyScript : ScriptComponent {
         // DeltaTime for frame-independent movement (approx)
 
         // Check for nearby targets if bothersome/hostile
-        if(mEnemy.GetType().GetMobType() == MobType.Hostile || mEnemy.GetType().GetMobType() == MobType.Bothersome) {
+        if(mEnemy.GetEnemyType().GetMobType() == MobType.Hostile || mEnemy.GetEnemyType().GetMobType() == MobType.Bothersome) {
             attackTimer -= deltaTime;
             retargetTimer -= deltaTime;
             if(retargetTimer <= 0) {
@@ -64,13 +64,13 @@ class EnemyScript : ScriptComponent {
 
         GameObject go = *other;
 
-        if (is(go : Crop) && attackTimer <= 0 && (mEnemy.GetType().GetMobType() == MobType.Hostile || mEnemy.GetType().GetMobType() == MobType.Bothersome)) {
+        if (is(go : Crop) && attackTimer <= 0 && (mEnemy.GetEnemyType().GetMobType() == MobType.Hostile || mEnemy.GetEnemyType().GetMobType() == MobType.Bothersome)) {
             auto crop = cast(Crop)go;
             AttackTarget(crop);
             attackTimer = 1.0; // reset attack timer
             return;
         } 
-        if (go.GetType() == "player" && attackTimer <= 0 && (mEnemy.GetType().GetMobType() == MobType.Hostile)) {
+        if (go.GetType() == "player" && attackTimer <= 0 && (mEnemy.GetEnemyType().GetMobType() == MobType.Hostile)) {
             AttackTarget(go);
             attackTimer = 1.0; // reset attack timer
         }
@@ -92,7 +92,7 @@ class EnemyScript : ScriptComponent {
             wanderTimer = wanderDuration;
         }
 
-        float speed = mEnemy.GetType().GetSpeed();
+        float speed = mEnemy.GetEnemyType().GetSpeed();
         auto tc = cast(TransformComponent)mEnemy.GetComponent(ComponentType.TRANSFORM);
 
         float oldX = tc.GetX();
@@ -131,7 +131,7 @@ class EnemyScript : ScriptComponent {
             }
 
             // Check player if hostile
-            if(mEnemy.GetType().GetMobType() == MobType.Hostile && go.GetType() == "player") {
+            if(mEnemy.GetEnemyType().GetMobType() == MobType.Hostile && go.GetType() == "player") {
                 TransformComponent tc = cast(TransformComponent)(go.GetComponent(ComponentType.TRANSFORM));
                 float dist = mTC.DistanceTo(tc.GetX(), tc.GetY());
                 if(dist < closestDist) {
@@ -157,7 +157,7 @@ class EnemyScript : ScriptComponent {
             dy /= length;
         }
 
-        float speed = mEnemy.GetType().GetSpeed();
+        float speed = mEnemy.GetEnemyType().GetSpeed();
         eTC.SetPosition(
             eTC.GetX() + dx * speed * deltaTime,
             eTC.GetY() + dy * speed * deltaTime
@@ -189,13 +189,13 @@ class EnemyScript : ScriptComponent {
 
         if (is(tgt : Crop)) {
             auto crop = cast(Crop)tgt;
-            int dmg = mEnemy.GetType().GetPlantDamage();
+            int dmg = mEnemy.GetEnemyType().GetPlantDamage();
             if (dmg > 0) {
                 crop.Damage(dmg);
             }
         }
         else if (tgt.GetType() == "player") {
-            int dmg = mEnemy.GetType().GetPlayerDamage();
+            int dmg = mEnemy.GetEnemyType().GetPlayerDamage();
             if (dmg > 0) {
                 auto script = cast(PlayerScript)(tgt.GetComponent(ComponentType.SCRIPT));
                 if (script !is null) {

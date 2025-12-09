@@ -655,7 +655,7 @@
     "base" : "gameobject.GameObject",
     "members" : [
      {
-      "name" : "mType",
+      "name" : "mEnemyType",
       "kind" : "variable",
       "protection" : "private",
       "comment" : "< The static enemy type\n",
@@ -724,14 +724,14 @@
       "endchar" : 5
      },
      {
-      "name" : "GetType",
+      "name" : "GetEnemyType",
       "kind" : "function",
       "protection" : "public",
       "line" : 37,
       "char" : 15,
       "deco" : "FZC7enemies9enemytype9EnemyType",
       "endline" : 37,
-      "endchar" : 41
+      "endchar" : 51
      },
      {
       "name" : "GetHealth",
@@ -4425,7 +4425,7 @@
       "line" : 395,
       "char" : 17,
       "deco" : "i",
-      "init" : "90",
+      "init" : "990",
       "offset" : 128
      },
      {
@@ -4435,7 +4435,7 @@
       "line" : 396,
       "char" : 17,
       "deco" : "i",
-      "init" : "100",
+      "init" : "1000",
       "offset" : 132
      },
      {
@@ -4480,7 +4480,7 @@
         "deco" : "f"
        }
       ],
-      "endline" : 467,
+      "endline" : 465,
       "endchar" : 5,
       "overrides" : [
        "components.script_component.ScriptComponent.Update"
@@ -4490,7 +4490,7 @@
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 470,
+      "line" : 468,
       "char" : 10,
       "deco" : "FPC10gameobject10GameObjectZv",
       "parameters" : [
@@ -4499,17 +4499,17 @@
         "deco" : "PC10gameobject10GameObject"
        }
       ],
-      "endline" : 477,
+      "endline" : 487,
       "endchar" : 5
      },
      {
       "name" : "CheckToolContinuedCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 479,
+      "line" : 489,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 493,
+      "endline" : 503,
       "endchar" : 5
      },
      {
@@ -4517,7 +4517,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Reduces player health\n",
-      "line" : 496,
+      "line" : 506,
       "char" : 10,
       "deco" : "FiZv",
       "parameters" : [
@@ -4526,7 +4526,7 @@
         "deco" : "i"
        }
       ],
-      "endline" : 502,
+      "endline" : 512,
       "endchar" : 5
      },
      {
@@ -4534,10 +4534,10 @@
       "kind" : "function",
       "protection" : "private",
       "comment" : "Called when player dies\n",
-      "line" : 505,
+      "line" : 515,
       "char" : 18,
       "deco" : "FZv",
-      "endline" : 508,
+      "endline" : 518,
       "endchar" : 5
      },
      {
@@ -4545,10 +4545,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Get current health\n",
-      "line" : 511,
+      "line" : 521,
       "char" : 9,
       "deco" : "FZi",
-      "endline" : 511,
+      "endline" : 521,
       "endchar" : 39
      },
      {
@@ -4556,10 +4556,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Get max health\n",
-      "line" : 514,
+      "line" : 524,
       "char" : 9,
       "deco" : "FZi",
-      "endline" : 514,
+      "endline" : 524,
       "endchar" : 45
      }
     ]
@@ -4967,7 +4967,7 @@
     "base" : "gameobject.GameObject",
     "members" : [
      {
-      "name" : "mType",
+      "name" : "mToolType",
       "kind" : "variable",
       "protection" : "private",
       "line" : 13,
@@ -5002,14 +5002,14 @@
       "endchar" : 5
      },
      {
-      "name" : "GetType",
+      "name" : "GetToolType",
       "kind" : "function",
       "protection" : "public",
       "line" : 22,
       "char" : 14,
       "deco" : "FZC5tools8tooltype8ToolType",
       "endline" : 22,
-      "endchar" : 40
+      "endchar" : 48
      },
      {
       "name" : "DebugPrint",

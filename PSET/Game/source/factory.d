@@ -94,7 +94,7 @@ struct Factory
         auto anim = new AnimationComponent(enemy, mRenderer, mScene.mCamera, type.GetName() ~ "AnimData");
         enemy.AddComponent!(ComponentType.ANIMATION)(anim);
 
-        float zoom = enemy.GetType().GetCollZoom();
+        float zoom = enemy.GetEnemyType().GetCollZoom();
         // Collision component
         auto collision = new CollisionComponent(enemy, 0, 0, cast (int) (64 * zoom), cast (int) (64 * zoom)); // TODO: adjust size based on enemy type
         enemy.AddComponent!(ComponentType.COLLISION)(collision);
@@ -124,7 +124,7 @@ struct Factory
     {
         auto enemy = CreateEnemy(type);
         auto transform = cast(TransformComponent) enemy.GetComponent(ComponentType.TRANSFORM);
-        float zoom = enemy.GetType().GetTransZoom();
+        float zoom = enemy.GetEnemyType().GetTransZoom();
         transform.SetTransform(cast(float)x - (WORLD_WIDTH / 2), cast(float)y - (WORLD_HEIGHT / 2), cast (int) 64 * zoom, cast (int) 64 * zoom); // TODO: adjust size based on enemy type
         return enemy;
     }
