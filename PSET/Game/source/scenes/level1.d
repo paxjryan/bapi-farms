@@ -19,6 +19,8 @@ import resourcemanager;
 
 import scripts.block_script;
 import scripts.tool_script;
+import scripts.objective_script;
+import scripts.goals_ui;
 import enemies.enemy;
 import enemies.enemytype;
 
@@ -62,10 +64,6 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer, GameApplication* gameApp) {
     }
 
     // ---- GUI elements ----
-    // UIElement menuBut = new UIButton(renderer, SDL_FRect(850, 10, 100, 50), "Menu", 36, 150);
-    // menuBut.SetOnClickHandler(&GotoMenu);
-    // s.mUIElements ~= menuBut;
-
     UIElement healthLabel = new UIElement(renderer, SDL_Color(0, 0, 0, 100), SDL_FRect(25, 25, 100, 30));
     healthLabel.SetUIElementText("Health:", SDL_Color(255, 255, 255, 255), ResourceManager.LoadFontResource("scoreFont", 36), SDL_FRect(30, 25, 90, 30));
     s.mUIElements ~= healthLabel;
@@ -75,9 +73,38 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer, GameApplication* gameApp) {
 
     UIElement playerHealth = new UIElement(renderer, SDL_Color(0, 255, 0, 220), SDL_FRect(125, 25, 200, 30));
     s.mUIElements ~= playerHealth;
+
+    UIElement levelLabel = new UIElement(renderer, SDL_Color(0,0,0,0), SDL_FRect(SCREEN_WIDTH - 250, 20, 240, 40));
+    levelLabel.SetUIElementText("Level: 1", SDL_Color(255,255,255,255), ResourceManager.LoadFontResource("scoreFont", 36), SDL_FRect(SCREEN_WIDTH - 250, 20, 240, 40));
+    s.mUIElements ~= levelLabel;
     
+    // Goals UI
+    UIElement[] goalLines;
+
+    float startY = 70;
+    float height = 26;
+
+    foreach (i; 0 .. 10) {
+        auto el = new UIElement(
+            renderer,
+            SDL_Color(0,0,0,0),
+            SDL_FRect(20, startY + i * height, 420, height)
+        );
+
+        el.SetUIElementText(
+            "",
+            SDL_Color(255,255,255,255),
+            ResourceManager.LoadFontResource("scoreFont", 24),
+            SDL_FRect(20, startY + i * height, 420, height)
+        );
+
+        s.mUIElements ~= el;
+        goalLines ~= el;
+    }
+
     // ---- Players, enemies, and tools ----
-    GameObject player = Factory.CreatePlayer(playerHealth, 200);
+    GameObject player = Factory.CreatePlayer(playerHealth, 200, goalLines);
+
     FillRequiredObjects(s);
 
     // Spawn 5 random enemies

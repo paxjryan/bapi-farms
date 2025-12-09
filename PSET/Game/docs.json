@@ -1362,44 +1362,58 @@
     "protection" : "private"
    },
    {
-    "name" : "crops.crop",
+    "name" : "scripts.objective_script",
+    "kind" : "import",
+    "line" : 32,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scripts.goals_ui",
     "kind" : "import",
     "line" : 33,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "crops.croptype",
+    "name" : "crops.crop",
     "kind" : "import",
-    "line" : 34,
+    "line" : 35,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "enemies.enemy",
+    "name" : "crops.croptype",
     "kind" : "import",
     "line" : 36,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "enemies.enemytype",
+    "name" : "enemies.enemy",
     "kind" : "import",
-    "line" : 37,
+    "line" : 38,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "tools.tool",
+    "name" : "enemies.enemytype",
     "kind" : "import",
     "line" : 39,
     "char" : 8,
     "protection" : "private"
    },
    {
+    "name" : "tools.tool",
+    "kind" : "import",
+    "line" : 41,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
     "name" : "tools.tooltype",
     "kind" : "import",
-    "line" : 40,
+    "line" : 42,
     "char" : 8,
     "protection" : "private"
    },
@@ -1407,14 +1421,14 @@
     "name" : "Factory",
     "kind" : "struct",
     "protection" : "public",
-    "line" : 42,
+    "line" : 44,
     "char" : 1,
     "members" : [
      {
       "name" : "mRenderer",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 44,
+      "line" : 46,
       "char" : 26,
       "storageClass" : [
        "static"
@@ -1425,7 +1439,7 @@
       "name" : "mScene",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 45,
+      "line" : 47,
       "char" : 18,
       "storageClass" : [
        "static"
@@ -1437,7 +1451,7 @@
       "name" : "mCropTypes",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 47,
+      "line" : 49,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1448,7 +1462,7 @@
       "name" : "mEnemyTypes",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 48,
+      "line" : 50,
       "char" : 24,
       "storageClass" : [
        "static"
@@ -1459,7 +1473,7 @@
       "name" : "mToolTypes",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 49,
+      "line" : 51,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1471,7 +1485,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Crop Factory Methods\n",
-      "line" : 52,
+      "line" : 54,
       "char" : 17,
       "storageClass" : [
        "static"
@@ -1491,20 +1505,20 @@
         "deco" : "i"
        }
       ],
-      "endline" : 73,
+      "endline" : 75,
       "endchar" : 5
      },
      {
       "name" : "CreateRandomCrop",
       "kind" : "function",
       "protection" : "public",
-      "line" : 75,
+      "line" : 77,
       "char" : 17,
       "storageClass" : [
        "static"
       ],
       "deco" : "FZC5crops4crop4Crop",
-      "endline" : 82,
+      "endline" : 84,
       "endchar" : 5
      },
      {
@@ -1512,7 +1526,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Enemy Factory Methods\n",
-      "line" : 85,
+      "line" : 87,
       "char" : 18,
       "storageClass" : [
        "static"
@@ -1524,14 +1538,14 @@
         "deco" : "C7enemies9enemytype9EnemyType"
        }
       ],
-      "endline" : 121,
+      "endline" : 123,
       "endchar" : 5
      },
      {
       "name" : "CreateEnemyAt",
       "kind" : "function",
       "protection" : "public",
-      "line" : 123,
+      "line" : 125,
       "char" : 18,
       "storageClass" : [
        "static"
@@ -1551,14 +1565,14 @@
         "deco" : "C7enemies9enemytype9EnemyType"
        }
       ],
-      "endline" : 130,
+      "endline" : 132,
       "endchar" : 5
      },
      {
       "name" : "CreateRandomEnemy",
       "kind" : "function",
       "protection" : "public",
-      "line" : 132,
+      "line" : 134,
       "char" : 18,
       "storageClass" : [
        "static"
@@ -1570,7 +1584,7 @@
         "deco" : "C10gameobject10GameObject"
        }
       ],
-      "endline" : 148,
+      "endline" : 150,
       "endchar" : 5
      },
      {
@@ -1578,12 +1592,12 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Player factory methods\n",
-      "line" : 151,
+      "line" : 153,
       "char" : 23,
       "storageClass" : [
        "static"
       ],
-      "deco" : "FC10ui_element9UIElementiZC10gameobject10GameObject",
+      "deco" : "FC10ui_element9UIElementiAQzZC10gameobject10GameObject",
       "parameters" : [
        {
         "name" : "healthbar",
@@ -1592,16 +1606,21 @@
        {
         "name" : "maxWidth",
         "deco" : "i"
+       },
+       {
+        "name" : "goalLines",
+        "deco" : "AC10ui_element9UIElement",
+        "default" : "null"
        }
       ],
-      "endline" : 186,
+      "endline" : 199,
       "endchar" : 5
      },
      {
       "name" : "CreateBlock",
       "kind" : "function",
       "protection" : "public",
-      "line" : 188,
+      "line" : 201,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1629,14 +1648,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 211,
+      "endline" : 224,
       "endchar" : 5
      },
      {
       "name" : "CreateInvisBlock",
       "kind" : "function",
       "protection" : "public",
-      "line" : 213,
+      "line" : 226,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1664,14 +1683,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 230,
+      "endline" : 243,
       "endchar" : 5
      },
      {
       "name" : "CreateTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 232,
+      "line" : 245,
       "char" : 17,
       "storageClass" : [
        "static"
@@ -1691,14 +1710,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 280,
+      "endline" : 293,
       "endchar" : 5
      },
      {
       "name" : "CreateBackgroundTree",
       "kind" : "function",
       "protection" : "public",
-      "line" : 282,
+      "line" : 295,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1714,14 +1733,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 300,
+      "endline" : 313,
       "endchar" : 5
      },
      {
       "name" : "CreatePlanteable",
       "kind" : "function",
       "protection" : "public",
-      "line" : 302,
+      "line" : 315,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1741,14 +1760,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 325,
+      "endline" : 338,
       "endchar" : 5
      },
      {
       "name" : "CreateFullyGrown",
       "kind" : "function",
       "protection" : "public",
-      "line" : 327,
+      "line" : 340,
       "char" : 26,
       "storageClass" : [
        "static"
@@ -1772,10 +1791,208 @@
         "deco" : "i"
        }
       ],
-      "endline" : 349,
+      "endline" : 362,
       "endchar" : 5
      }
     ]
+   }
+  ]
+ },
+ {
+  "name" : "scenes.freeRoam",
+  "kind" : "module",
+  "file" : "source\\scenes\\freeRoam.d",
+  "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
+  "members" : [
+   {
+    "name" : "bindbc.sdl",
+    "kind" : "import",
+    "line" : 9,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.random",
+    "kind" : "import",
+    "line" : 10,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.stdio",
+    "kind" : "import",
+    "line" : 10,
+    "char" : 20,
+    "protection" : "private"
+   },
+   {
+    "name" : "gameapplication",
+    "kind" : "import",
+    "line" : 12,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scene",
+    "kind" : "import",
+    "line" : 13,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "tilemap",
+    "kind" : "import",
+    "line" : 14,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "gameobject",
+    "kind" : "import",
+    "line" : 15,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "engine_config",
+    "kind" : "import",
+    "line" : 16,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "ui_element",
+    "kind" : "import",
+    "line" : 17,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "resourcemanager",
+    "kind" : "import",
+    "line" : 18,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scripts.block_script",
+    "kind" : "import",
+    "line" : 20,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scripts.tool_script",
+    "kind" : "import",
+    "line" : 21,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scripts.objective_script",
+    "kind" : "import",
+    "line" : 22,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scripts.goals_ui",
+    "kind" : "import",
+    "line" : 23,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "enemies.enemy",
+    "kind" : "import",
+    "line" : 24,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "enemies.enemytype",
+    "kind" : "import",
+    "line" : 25,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "factory",
+    "kind" : "import",
+    "line" : 27,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "crops.crop",
+    "kind" : "import",
+    "line" : 28,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "crops.croptype",
+    "kind" : "import",
+    "line" : 29,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "tools.tool",
+    "kind" : "import",
+    "line" : 31,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "tools.tooltype",
+    "kind" : "import",
+    "line" : 32,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scenes.menu",
+    "kind" : "import",
+    "line" : 34,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "MakeFreeRoamScene",
+    "kind" : "function",
+    "protection" : "public",
+    "line" : 36,
+    "char" : 7,
+    "deco" : "FPS3sdl6render12SDL_RendererPS15gameapplication15GameApplicationZC5scene5Scene",
+    "parameters" : [
+     {
+      "name" : "renderer",
+      "deco" : "PS3sdl6render12SDL_Renderer"
+     },
+     {
+      "name" : "gameApp",
+      "deco" : "PS15gameapplication15GameApplication"
+     }
+    ],
+    "endline" : 96,
+    "endchar" : 1
+   },
+   {
+    "name" : "FillRequiredObjects",
+    "kind" : "function",
+    "protection" : "public",
+    "line" : 98,
+    "char" : 6,
+    "deco" : "FC5scene5SceneZv",
+    "parameters" : [
+     {
+      "name" : "s",
+      "deco" : "C5scene5Scene"
+     }
+    ],
+    "endline" : 122,
+    "endchar" : 1
    }
   ]
  },
@@ -1870,58 +2087,72 @@
     "protection" : "private"
    },
    {
-    "name" : "enemies.enemy",
+    "name" : "scripts.objective_script",
     "kind" : "import",
     "line" : 22,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "enemies.enemytype",
+    "name" : "scripts.goals_ui",
     "kind" : "import",
     "line" : 23,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "factory",
+    "name" : "enemies.enemy",
+    "kind" : "import",
+    "line" : 24,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "enemies.enemytype",
     "kind" : "import",
     "line" : 25,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "crops.crop",
-    "kind" : "import",
-    "line" : 26,
-    "char" : 8,
-    "protection" : "private"
-   },
-   {
-    "name" : "crops.croptype",
+    "name" : "factory",
     "kind" : "import",
     "line" : 27,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "tools.tool",
+    "name" : "crops.crop",
+    "kind" : "import",
+    "line" : 28,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "crops.croptype",
     "kind" : "import",
     "line" : 29,
     "char" : 8,
     "protection" : "private"
    },
    {
+    "name" : "tools.tool",
+    "kind" : "import",
+    "line" : 31,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
     "name" : "tools.tooltype",
     "kind" : "import",
-    "line" : 30,
+    "line" : 32,
     "char" : 8,
     "protection" : "private"
    },
    {
     "name" : "scenes.menu",
     "kind" : "import",
-    "line" : 32,
+    "line" : 34,
     "char" : 8,
     "protection" : "private"
    },
@@ -1929,7 +2160,7 @@
     "name" : "MakeLevel1Scene",
     "kind" : "function",
     "protection" : "public",
-    "line" : 34,
+    "line" : 36,
     "char" : 7,
     "deco" : "FPS3sdl6render12SDL_RendererPS15gameapplication15GameApplicationZC5scene5Scene",
     "parameters" : [
@@ -1942,14 +2173,14 @@
       "deco" : "PS15gameapplication15GameApplication"
      }
     ],
-    "endline" : 93,
+    "endline" : 120,
     "endchar" : 1
    },
    {
     "name" : "FillRequiredObjects",
     "kind" : "function",
     "protection" : "public",
-    "line" : 95,
+    "line" : 122,
     "char" : 6,
     "deco" : "FC5scene5SceneZv",
     "parameters" : [
@@ -1958,7 +2189,205 @@
       "deco" : "C5scene5Scene"
      }
     ],
-    "endline" : 119,
+    "endline" : 146,
+    "endchar" : 1
+   }
+  ]
+ },
+ {
+  "name" : "scenes.level2",
+  "kind" : "module",
+  "file" : "source\\scenes\\level2.d",
+  "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
+  "members" : [
+   {
+    "name" : "bindbc.sdl",
+    "kind" : "import",
+    "line" : 9,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.random",
+    "kind" : "import",
+    "line" : 10,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.stdio",
+    "kind" : "import",
+    "line" : 10,
+    "char" : 20,
+    "protection" : "private"
+   },
+   {
+    "name" : "gameapplication",
+    "kind" : "import",
+    "line" : 12,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scene",
+    "kind" : "import",
+    "line" : 13,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "tilemap",
+    "kind" : "import",
+    "line" : 14,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "gameobject",
+    "kind" : "import",
+    "line" : 15,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "engine_config",
+    "kind" : "import",
+    "line" : 16,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "ui_element",
+    "kind" : "import",
+    "line" : 17,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "resourcemanager",
+    "kind" : "import",
+    "line" : 18,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scripts.block_script",
+    "kind" : "import",
+    "line" : 20,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scripts.tool_script",
+    "kind" : "import",
+    "line" : 21,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scripts.objective_script",
+    "kind" : "import",
+    "line" : 22,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scripts.goals_ui",
+    "kind" : "import",
+    "line" : 23,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "enemies.enemy",
+    "kind" : "import",
+    "line" : 24,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "enemies.enemytype",
+    "kind" : "import",
+    "line" : 25,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "factory",
+    "kind" : "import",
+    "line" : 27,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "crops.crop",
+    "kind" : "import",
+    "line" : 28,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "crops.croptype",
+    "kind" : "import",
+    "line" : 29,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "tools.tool",
+    "kind" : "import",
+    "line" : 31,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "tools.tooltype",
+    "kind" : "import",
+    "line" : 32,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scenes.menu",
+    "kind" : "import",
+    "line" : 34,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "MakeLevel2Scene",
+    "kind" : "function",
+    "protection" : "public",
+    "line" : 36,
+    "char" : 7,
+    "deco" : "FPS3sdl6render12SDL_RendererPS15gameapplication15GameApplicationZC5scene5Scene",
+    "parameters" : [
+     {
+      "name" : "renderer",
+      "deco" : "PS3sdl6render12SDL_Renderer"
+     },
+     {
+      "name" : "gameApp",
+      "deco" : "PS15gameapplication15GameApplication"
+     }
+    ],
+    "endline" : 120,
+    "endchar" : 1
+   },
+   {
+    "name" : "FillRequiredObjects",
+    "kind" : "function",
+    "protection" : "public",
+    "line" : 122,
+    "char" : 6,
+    "deco" : "FC5scene5SceneZv",
+    "parameters" : [
+     {
+      "name" : "s",
+      "deco" : "C5scene5Scene"
+     }
+    ],
+    "endline" : 146,
     "endchar" : 1
    }
   ]
@@ -2338,10 +2767,24 @@
     "protection" : "private"
    },
    {
+    "name" : "scenes.level2",
+    "kind" : "import",
+    "line" : 18,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scenes.freeRoam",
+    "kind" : "import",
+    "line" : 19,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
     "name" : "sTileEditorPid",
     "kind" : "variable",
     "protection" : "public",
-    "line" : 20,
+    "line" : 22,
     "char" : 12,
     "storageClass" : [
      "static"
@@ -2353,7 +2796,7 @@
     "name" : "sIsEditorRunning",
     "kind" : "variable",
     "protection" : "public",
-    "line" : 21,
+    "line" : 23,
     "char" : 13,
     "storageClass" : [
      "static"
@@ -2366,17 +2809,17 @@
     "kind" : "function",
     "protection" : "public",
     "comment" : "Get the map of handler names to handler functions\n",
-    "line" : 24,
+    "line" : 26,
     "char" : 30,
     "deco" : "FZHAyaPFPvZv",
-    "endline" : 30,
+    "endline" : 32,
     "endchar" : 1
    },
    {
     "name" : "GotoLevel1",
     "kind" : "function",
     "protection" : "public",
-    "line" : 32,
+    "line" : 34,
     "char" : 6,
     "deco" : "FPvZv",
     "parameters" : [
@@ -2385,14 +2828,46 @@
       "deco" : "Pv"
      }
     ],
-    "endline" : 36,
+    "endline" : 38,
+    "endchar" : 1
+   },
+   {
+    "name" : "GotoLevel2",
+    "kind" : "function",
+    "protection" : "public",
+    "line" : 40,
+    "char" : 6,
+    "deco" : "FPvZv",
+    "parameters" : [
+     {
+      "name" : "app",
+      "deco" : "Pv"
+     }
+    ],
+    "endline" : 44,
+    "endchar" : 1
+   },
+   {
+    "name" : "GotoFreeRoam",
+    "kind" : "function",
+    "protection" : "public",
+    "line" : 46,
+    "char" : 6,
+    "deco" : "FPvZv",
+    "parameters" : [
+     {
+      "name" : "app",
+      "deco" : "Pv"
+     }
+    ],
+    "endline" : 50,
     "endchar" : 1
    },
    {
     "name" : "GotoLevelEditor",
     "kind" : "function",
     "protection" : "public",
-    "line" : 38,
+    "line" : 52,
     "char" : 6,
     "deco" : "FPvZv",
     "parameters" : [
@@ -2401,14 +2876,14 @@
       "deco" : "Pv"
      }
     ],
-    "endline" : 106,
+    "endline" : 120,
     "endchar" : 1
    },
    {
     "name" : "QuitGame",
     "kind" : "function",
     "protection" : "public",
-    "line" : 108,
+    "line" : 122,
     "char" : 6,
     "deco" : "FPvZv",
     "parameters" : [
@@ -2417,7 +2892,7 @@
       "deco" : "Pv"
      }
     ],
-    "endline" : 111,
+    "endline" : 125,
     "endchar" : 1
    }
   ]
@@ -3395,6 +3870,148 @@
   ]
  },
  {
+  "name" : "scripts.goals_ui",
+  "kind" : "module",
+  "file" : "source\\scripts\\goalsUI_script.d",
+  "members" : [
+   {
+    "name" : "std.conv",
+    "kind" : "import",
+    "line" : 3,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "components.script_component",
+    "kind" : "import",
+    "line" : 4,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "gameobject",
+    "kind" : "import",
+    "line" : 5,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scripts.player_script",
+    "kind" : "import",
+    "line" : 6,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scripts.objective_script",
+    "kind" : "import",
+    "line" : 7,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "ui_element",
+    "kind" : "import",
+    "line" : 8,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "bindbc.sdl",
+    "kind" : "import",
+    "line" : 9,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "GoalsUI",
+    "kind" : "class",
+    "protection" : "public",
+    "line" : 11,
+    "char" : 1,
+    "base" : "components.script_component.ScriptComponent",
+    "members" : [
+     {
+      "name" : "mLines",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 12,
+      "char" : 17,
+      "deco" : "AC10ui_element9UIElement",
+      "offset" : 24
+     },
+     {
+      "name" : "mObjective",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 13,
+      "char" : 21,
+      "deco" : "C7scripts16objective_script15ObjectiveScript",
+      "originalType" : "ObjectiveScript",
+      "offset" : 40
+     },
+     {
+      "name" : "this",
+      "kind" : "constructor",
+      "protection" : "public",
+      "line" : 15,
+      "char" : 5,
+      "deco" : "FC10gameobject10GameObjectC7scripts16objective_script15ObjectiveScriptAC10ui_element9UIElementZCQCr8goals_ui7GoalsUI",
+      "originalType" : "(GameObject owner, ObjectiveScript obj, UIElement[] lines)",
+      "parameters" : [
+       {
+        "name" : "owner",
+        "deco" : "C10gameobject10GameObject"
+       },
+       {
+        "name" : "obj",
+        "deco" : "C7scripts16objective_script15ObjectiveScript"
+       },
+       {
+        "name" : "lines",
+        "deco" : "AC10ui_element9UIElement"
+       }
+      ],
+      "endline" : 19,
+      "endchar" : 5
+     },
+     {
+      "name" : "Update",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 21,
+      "char" : 19,
+      "storageClass" : [
+       "override"
+      ],
+      "deco" : "FfZv",
+      "parameters" : [
+       {
+        "name" : "deltaTime",
+        "deco" : "f"
+       }
+      ],
+      "endline" : 23,
+      "endchar" : 5,
+      "overrides" : [
+       "components.script_component.ScriptComponent.Update"
+      ]
+     },
+     {
+      "name" : "UpdateText",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 25,
+      "char" : 10,
+      "deco" : "FZv",
+      "endline" : 56,
+      "endchar" : 5
+     }
+    ]
+   }
+  ]
+ },
+ {
   "name" : "scripts.healthbar_script",
   "kind" : "module",
   "file" : "source\\scripts\\healthbar_script.d",
@@ -3515,6 +4132,264 @@
       "overrides" : [
        "components.script_component.ScriptComponent.Update"
       ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name" : "scripts.objective_script",
+  "kind" : "module",
+  "file" : "source\\scripts\\objective_script.d",
+  "members" : [
+   {
+    "name" : "bindbc.sdl",
+    "kind" : "import",
+    "line" : 3,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.stdio",
+    "kind" : "import",
+    "line" : 4,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.algorithm",
+    "kind" : "import",
+    "line" : 5,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.random",
+    "kind" : "import",
+    "line" : 6,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.array",
+    "kind" : "import",
+    "line" : 7,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "std.conv",
+    "kind" : "import",
+    "line" : 8,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "gameobject",
+    "kind" : "import",
+    "line" : 9,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "component",
+    "kind" : "import",
+    "line" : 10,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "components",
+    "kind" : "import",
+    "line" : 11,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scene",
+    "kind" : "import",
+    "line" : 12,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "gameapplication",
+    "kind" : "import",
+    "line" : 13,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scenes.menu_handlers",
+    "kind" : "import",
+    "line" : 14,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scripts.player_script",
+    "kind" : "import",
+    "line" : 15,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "ui_element",
+    "kind" : "import",
+    "line" : 16,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "factory",
+    "kind" : "import",
+    "line" : 17,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "ObjectiveScript",
+    "kind" : "class",
+    "protection" : "public",
+    "line" : 19,
+    "char" : 1,
+    "base" : "components.script_component.ScriptComponent",
+    "members" : [
+     {
+      "name" : "mGoals",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 20,
+      "char" : 17,
+      "deco" : "HAyai",
+      "offset" : 24
+     },
+     {
+      "name" : "mInventory",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 21,
+      "char" : 17,
+      "deco" : "HAyai",
+      "offset" : 32
+     },
+     {
+      "name" : "mCompleted",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 22,
+      "char" : 10,
+      "deco" : "b",
+      "init" : "false",
+      "offset" : 40
+     },
+     {
+      "name" : "mPlayerScript",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 23,
+      "char" : 18,
+      "deco" : "C7scripts13player_script12PlayerScript",
+      "originalType" : "PlayerScript",
+      "offset" : 48
+     },
+     {
+      "name" : "mScene",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 24,
+      "char" : 11,
+      "deco" : "C5scene5Scene",
+      "originalType" : "Scene",
+      "offset" : 56
+     },
+     {
+      "name" : "this",
+      "kind" : "constructor",
+      "protection" : "public",
+      "line" : 26,
+      "char" : 5,
+      "deco" : "FC10gameobject10GameObjectZC7scripts16objective_script15ObjectiveScript",
+      "originalType" : "(GameObject owner)",
+      "parameters" : [
+       {
+        "name" : "owner",
+        "deco" : "C10gameobject10GameObject"
+       }
+      ],
+      "endline" : 32,
+      "endchar" : 5
+     },
+     {
+      "name" : "SetGoals",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 34,
+      "char" : 10,
+      "deco" : "FC5scene5SceneZv",
+      "parameters" : [
+       {
+        "name" : "scene",
+        "deco" : "C5scene5Scene",
+        "default" : "null"
+       }
+      ],
+      "endline" : 102,
+      "endchar" : 5
+     },
+     {
+      "name" : "Update",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 104,
+      "char" : 19,
+      "storageClass" : [
+       "override"
+      ],
+      "deco" : "FfZv",
+      "parameters" : [
+       {
+        "name" : "deltaTime",
+        "deco" : "f"
+       }
+      ],
+      "endline" : 113,
+      "endchar" : 5,
+      "overrides" : [
+       "components.script_component.ScriptComponent.Update"
+      ]
+     },
+     {
+      "name" : "CheckGoals",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 115,
+      "char" : 10,
+      "deco" : "FHAyaiZb",
+      "parameters" : [
+       {
+        "name" : "inventory",
+        "deco" : "HAyai"
+       }
+      ],
+      "endline" : 122,
+      "endchar" : 5
+     },
+     {
+      "name" : "Complete",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 124,
+      "char" : 10,
+      "deco" : "FC5scene5SceneZv",
+      "parameters" : [
+       {
+        "name" : "scene",
+        "deco" : "C5scene5Scene"
+       }
+      ],
+      "endline" : 153,
+      "endchar" : 5
      }
     ]
    }
@@ -4801,7 +5676,7 @@
       "line" : 455,
       "char" : 17,
       "deco" : "i",
-      "init" : "990",
+      "init" : "1000",
       "offset" : 136
      },
      {
@@ -4818,27 +5693,27 @@
       "name" : "mDamageCooldown",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 437,
+      "line" : 457,
       "char" : 17,
       "deco" : "i",
       "init" : "0",
-      "offset" : 136
+      "offset" : 144
      },
      {
       "name" : "mDamageCooldownLength",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 438,
+      "line" : 458,
       "char" : 17,
       "deco" : "i",
       "init" : "60",
-      "offset" : 140
+      "offset" : 148
      },
      {
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 458,
+      "line" : 460,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectC5scene5SceneZC7scripts13player_script12PlayerScript",
       "originalType" : "(GameObject owner, Scene scene)",
@@ -4852,14 +5727,14 @@
         "deco" : "C5scene5Scene"
        }
       ],
-      "endline" : 478,
+      "endline" : 480,
       "endchar" : 5
      },
      {
       "name" : "Update",
       "kind" : "function",
       "protection" : "public",
-      "line" : 479,
+      "line" : 481,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -4871,7 +5746,7 @@
         "deco" : "f"
        }
       ],
-      "endline" : 527,
+      "endline" : 531,
       "endchar" : 5,
       "overrides" : [
        "components.script_component.ScriptComponent.Update"
@@ -4881,7 +5756,7 @@
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 530,
+      "line" : 534,
       "char" : 10,
       "deco" : "FPC10gameobject10GameObjectZv",
       "parameters" : [
@@ -4890,17 +5765,17 @@
         "deco" : "PC10gameobject10GameObject"
        }
       ],
-      "endline" : 541,
+      "endline" : 545,
       "endchar" : 5
      },
      {
       "name" : "CheckToolContinuedCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 543,
+      "line" : 547,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 557,
+      "endline" : 561,
       "endchar" : 5
      },
      {
@@ -4908,7 +5783,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Reduces player health\n",
-      "line" : 560,
+      "line" : 564,
       "char" : 10,
       "deco" : "FiZv",
       "parameters" : [
@@ -4917,7 +5792,7 @@
         "deco" : "i"
        }
       ],
-      "endline" : 566,
+      "endline" : 571,
       "endchar" : 5
      },
      {
@@ -4925,10 +5800,10 @@
       "kind" : "function",
       "protection" : "private",
       "comment" : "Called when player dies\n",
-      "line" : 569,
+      "line" : 574,
       "char" : 18,
       "deco" : "FZv",
-      "endline" : 572,
+      "endline" : 577,
       "endchar" : 5
      },
      {
@@ -4936,10 +5811,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Get current health\n",
-      "line" : 575,
+      "line" : 580,
       "char" : 9,
       "deco" : "FZi",
-      "endline" : 575,
+      "endline" : 580,
       "endchar" : 39
      },
      {
@@ -4947,10 +5822,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Get max health\n",
-      "line" : 578,
+      "line" : 583,
       "char" : 9,
       "deco" : "FZi",
-      "endline" : 578,
+      "endline" : 583,
       "endchar" : 45
      }
     ]

@@ -15,6 +15,8 @@ import std.path;
 import gameapplication;
 import scene;
 import scenes.level1;
+import scenes.level2;
+import scenes.freeRoam;
 
 // Static variables to track tile editor process
 static Pid sTileEditorPid;
@@ -33,6 +35,18 @@ void GotoLevel1(void* app) {
     GameApplication* gameApp = cast(GameApplication*) app;
     Scene firstScene = MakeLevel1Scene(gameApp.mRenderer, gameApp);
     gameApp.SetActiveScene(firstScene);
+}
+
+void GotoLevel2(void* app) {
+    GameApplication* gameApp = cast(GameApplication*) app;
+    Scene secondScene = MakeLevel2Scene(gameApp.mRenderer, gameApp);
+    gameApp.SetActiveScene(secondScene);
+}
+
+void GotoFreeRoam(void* app) {
+    GameApplication* gameApp = cast(GameApplication*) app;
+    Scene freeRoamScene = MakeFreeRoamScene(gameApp.mRenderer, gameApp);
+    gameApp.SetActiveScene(freeRoamScene);
 }
 
 void GotoLevelEditor(void* app) {

@@ -29,6 +29,8 @@ import scripts.healthbar_script;
 import scripts.block_script;
 import scripts.tool_script;
 import scripts.enemy_script;
+import scripts.objective_script;
+import scripts.goals_ui;
 
 import crops.crop;
 import crops.croptype;
@@ -148,7 +150,7 @@ struct Factory
     }
 
     /// Player factory methods
-    static GameObject CreatePlayer(UIElement healthbar, int maxWidth)
+    static GameObject CreatePlayer(UIElement healthbar, int maxWidth, UIElement[] goalLines = null)
     {
         GameObject player = new GameObject("player");
 
@@ -180,6 +182,17 @@ struct Factory
         // Healthbar script
         auto healthbarScript = new HealthbarScript(player, healthbar, maxWidth);
         player.AddComponent!(ComponentType.SCRIPT)(healthbarScript);
+
+        // Objective script
+        auto objScript = new ObjectiveScript(player);
+        objScript.SetGoals(mScene);
+        player.AddComponent!(ComponentType.SCRIPT)(objScript);
+
+        // Goals UI
+        if (mScene.mName != "freeRoam") {
+            auto goalsUI = new GoalsUI(player, objScript, goalLines);
+            player.AddComponent!(ComponentType.SCRIPT)(goalsUI);
+        }
 
         mScene.AddGameObject(player);
         return player;

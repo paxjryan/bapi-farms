@@ -1,0 +1,154 @@
+module scripts.objective_script;
+
+import bindbc.sdl;
+import std.stdio;
+import std.algorithm;
+import std.random;
+import std.array;
+import std.conv;
+import gameobject;
+import component;
+import components;
+import scene;
+import gameapplication;
+import scenes.menu_handlers;
+import scripts.player_script;
+import ui_element;
+import factory;
+
+class ObjectiveScript : ScriptComponent {
+    int[string] mGoals;
+    int[string] mInventory;
+    bool mCompleted = false;
+    PlayerScript mPlayerScript;
+    Scene mScene;
+
+    this(GameObject owner) {
+        super(owner);
+        mGoals["default"] = 0;
+        mPlayerScript = owner.GetScript!(PlayerScript)();
+        mInventory = (cast(PickUpCommand)mPlayerScript.mPickUpCommand).mInventory;
+        mScene = null;
+    }
+
+    void SetGoals(Scene scene = null) {
+        if (mScene is null) {
+            if (scene is null) {
+                writeln("Warning: No scene provided to SetGoals; using owner's scene.");
+                scene = Factory.mScene;
+            }
+            mScene = scene;
+        }
+        auto cropNames = Factory.mCropTypes.map!(ct => ct.GetName()).array();
+
+        switch (mScene.mName) {
+            case "level1":
+            {
+                auto names = cropNames.dup;
+
+                // Pick first crop
+                auto a_idx = uniform(0, names.length);
+                auto a = names[a_idx];
+                names = names.remove(a_idx);
+
+                // Pick different second crop
+                auto b_idx = uniform(0, names.length);
+                auto b = names[b_idx];
+
+                mGoals[a] = cast(int)uniform(3, 6);
+                mGoals[b] = cast(int)uniform(3, 6);
+                break;
+            }
+
+            case "level2":
+            {
+                auto names = cropNames.dup;
+
+                // Pick first crop
+                auto a_idx = uniform(0, names.length);
+                auto a = names[a_idx];
+                names = names.remove(a_idx);
+
+                // Pick different second crop
+                auto b_idx = uniform(0, names.length);
+                auto b = names[b_idx];
+                names = names.remove(b_idx);
+
+                // Pick different third crop
+                auto c_idx = uniform(0, names.length);
+                auto c = names[c_idx];
+
+                // Random amounts between 5 and 10
+                mGoals[a] = cast(int)uniform(5, 11);
+                mGoals[b] = cast(int)uniform(5, 11);
+                mGoals[c] = cast(int)uniform(5, 11);
+                break;
+            }
+
+            case "freeRoam":
+            {
+                mGoals["freeRoam"] = 1;
+                break;
+            }
+
+            default:
+            {
+                mGoals["default"] = 0;
+                break;
+            }
+        }
+
+        writeln("Goals set: ", mGoals);
+    }
+
+    override void Update(float deltaTime) {
+        if (mCompleted) return;
+
+        mInventory = (cast(PickUpCommand)mPlayerScript.mPickUpCommand).mInventory;
+
+        if (CheckGoals(mInventory)) {
+            writeln(CheckGoals(mInventory));
+            Complete(mScene);
+        }
+    }
+
+    bool CheckGoals(int[string] inventory) {
+        foreach (crop, needed; mGoals) {
+            if (crop == "default") continue;
+            if (!(crop in inventory)) return false;
+            if (inventory[crop] < needed) return false;
+        }
+        return true;
+    }
+
+    void Complete(Scene scene) {
+        if (mCompleted) return;
+        mCompleted = true;
+
+        writeln("Objective complete!");
+
+        auto app = scene.mGameApp;
+
+        // For now, just reload level 1 or go to level2
+        switch (scene.mName) {
+            case "level1":
+            {
+                GotoLevel2(app);
+                break;
+            }
+
+            case "level2":
+            {
+                GotoFreeRoam(app);
+                break;
+            }
+
+            default:
+            {
+                // Should never get here
+                assert(false, "No completion action defined for scene "~scene.mName);
+                break;
+            }
+        }
+    }
+}
