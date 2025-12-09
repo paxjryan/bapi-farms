@@ -60,17 +60,39 @@ void GotoLevelEditor(void* app) {
             // Process has ended or doesn't exist, allow new one to spawn
             sIsEditorRunning = false;
         } else {
-            // On Unix, send signal 0 to check if process exists
+            // On Unix, check if process is still alive
             import core.sys.posix.signal;
             import core.sys.posix.sys.types;
+            import core.sys.posix.sys.wait;
             // Access the underlying process ID from the Pid struct
             pid_t pid = cast(pid_t)sTileEditorPid.processID;
-            if (kill(pid, 0) == 0) {
+            
+            // First try waitpid with WNOHANG to check process status without blocking
+            int status;
+            pid_t waitResult = waitpid(pid, &status, WNOHANG);
+            
+            if (waitResult == pid) {
+                // Process has ended (waitpid successfully reaped it)
+                writeln("Previous tile editor process has ended, allowing new instance");
+                sIsEditorRunning = false;
+            } else if (waitResult == 0) {
+                // Process is still running (WNOHANG returned 0 means process exists)
                 writeln("Tile editor is already running");
                 return;
+            } else {
+                // waitpid failed (process doesn't exist or was already reaped)
+                // Use kill as a double-check to verify process status
+                int killResult = kill(pid, 0);
+                if (killResult == 0) {
+                    // Process is still alive
+                    writeln("Tile editor is already running");
+                    return;
+                } else {
+                    // Process has ended or doesn't exist
+                    writeln("Previous tile editor process has ended, allowing new instance");
+                    sIsEditorRunning = false;
+                }
             }
-            // Process has ended (errno == ESRCH) or doesn't exist, allow new one to spawn
-            sIsEditorRunning = false;
         }
     }
     

@@ -3,6 +3,8 @@
     "Sprites": {
         "menuBackground": "./assets/sprites/inventory_ui/Settings.bmp",
         "uiTest": "./assets/sprites/inventory_ui/Buttons.bmp",
+        "title": "./assets/sprites/inventory_ui/title_light.bmp",
+        "titleBanner": "./assets/sprites/inventory_ui/title_banner.bmp",
         "player": "./assets/sprites/player.bmp",
         "wheat": "./assets/sprites/crops.bmp",
         "carrot": "./assets/sprites/crops.bmp",
