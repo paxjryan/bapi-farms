@@ -25,6 +25,7 @@ import enemies.enemytype;
 import crops.crop;
 import crops.croptype;
 
+import goal_indicator;
 
 interface ICommand {
     void Execute();
@@ -49,7 +50,6 @@ class PickUpCommand : ICommand {
     GameApplication* mGameApplication;
     GameObject mPicked;
     RotationHelper mRotationHelper;
-    int[string] mInventory;
 
     private float mStoreCooldown = 20;
     private float mStoreTimer = -1;
@@ -78,8 +78,9 @@ class PickUpCommand : ICommand {
         if (mStoreTimer == 0) {
             if (mPicked !is null) {
                 string typeName = mPicked.GetType();
-                mInventory[typeName] += 1;
-                writeln(mInventory);
+                // mPlayerScript.mInventory[typeName] += 1;
+                mPlayerScript.CollectCrop(typeName);
+                writeln(mPlayerScript.mInventory);
                 mScene.RemoveGameObject(mPicked.GetID());
             }
             ResetHolding();
@@ -457,6 +458,9 @@ class PlayerScript : ScriptComponent {
     private int mDamageCooldown = 0;
     private int mDamageCooldownLength = 60;
 
+    int[string] mInventory;
+    GoalIndicator[] mGoalIndicators;
+
     this(GameObject owner, Scene scene) {
         super(owner);
 
@@ -558,6 +562,22 @@ class PlayerScript : ScriptComponent {
         } else {
             mPickupable = null;
         }
+    }
+
+    void CollectCrop(string cropName) {
+        mInventory[cropName] += 1;
+        
+        bool metLevelRequirements = true;
+
+        foreach(goalInd; mGoalIndicators) {
+            if (goalInd.mCropName in mInventory)
+                goalInd.IncrementCurrentYield();
+            if (!goalInd.MetRequiredYield)
+                metLevelRequirements = false;
+        }
+
+        if (metLevelRequirements)
+            "finished level!".writeln;
     }
 
     /// Reduces player health

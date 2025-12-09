@@ -16,7 +16,9 @@ import gameobject;
 import engine_config;
 import ui_element;
 import resourcemanager;
+import goal_indicator;
 
+import scripts.player_script;
 import scripts.block_script;
 import scripts.tool_script;
 import scripts.objective_script;
@@ -65,7 +67,7 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer, GameApplication* gameApp) {
 
     // ---- GUI elements ----
     UIElement healthLabel = new UIElement(renderer, SDL_Color(0, 0, 0, 100), SDL_FRect(25, 25, 100, 30));
-    healthLabel.SetUIElementText("Health:", SDL_Color(255, 255, 255, 255), ResourceManager.LoadFontResource("scoreFont", 36), SDL_FRect(30, 25, 90, 30));
+    healthLabel.SetUIElementText("health ", SDL_Color(255, 255, 255, 255), ResourceManager.LoadFontResource("scoreFont", 36), SDL_FRect(30, 25, 90, 30));
     s.mUIElements ~= healthLabel;
 
     UIElement playerMaxHealth = new UIElement(renderer, SDL_Color(255, 0, 0, 150), SDL_FRect(125, 25, 200, 30));
@@ -107,11 +109,17 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer, GameApplication* gameApp) {
 
     FillRequiredObjects(s);
 
+    // Add goal indicators after player so we can add them to player script
+    GoalIndicator tomatoGoalIndicator = new GoalIndicator(renderer, s, SDL_FRect(25, 75, 48, 48), "tomato", SDL_FRect(96, 32, 16, 16), 5);
+    GoalIndicator carrotGoalIndicator = new GoalIndicator(renderer, s, SDL_FRect(200, 75, 48, 48), "carrot", SDL_FRect(96, 64, 16, 16), 4);
+    PlayerScript playerScr = player.GetScript!PlayerScript();
+    playerScr.mGoalIndicators ~= tomatoGoalIndicator;
+    playerScr.mGoalIndicators ~= carrotGoalIndicator;
+
     // Spawn 5 random enemies
     foreach(i; 0 .. 5) {
         Factory.CreateRandomEnemy(player);
     }
-    // Spawn each tool type
 
     // Hide the mouse cursor
     SDL_HideCursor();
