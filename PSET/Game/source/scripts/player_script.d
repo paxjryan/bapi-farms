@@ -48,7 +48,7 @@ class PickUpCommand : ICommand {
     GameApplication* mGameApplication;
     GameObject mPicked;
     RotationHelper mRotationHelper;
-    FullGrownCrop[] mInventory;
+    int[string] mInventory;
 
     private float mStoreCooldown = 20;
     private float mStoreTimer = -1;
@@ -76,6 +76,10 @@ class PickUpCommand : ICommand {
         }
         if (mStoreTimer == 0) {
             if (mPicked !is null) {
+                string typeName = mPicked.GetType();
+                writeln(typeName);
+                mInventory[typeName] += 1;
+                writeln(mInventory);
                 mScene.RemoveGameObject(mPicked.GetID());
             }
             ResetHolding();

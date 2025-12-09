@@ -89,10 +89,10 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer) {
     // }
     // Spawn each tool type
     foreach (toolType; Factory.mToolTypes) {
-        Factory.CreateTool(toolType, 100);
+        Factory.CreateTool(toolType, 200);
     }    
     foreach (plantType; Factory.mCropTypes) {
-        Factory.CreatePlanteable(plantType, 40);
+        Factory.CreatePlanteable(plantType, 200);
     }    
 
     return s;
