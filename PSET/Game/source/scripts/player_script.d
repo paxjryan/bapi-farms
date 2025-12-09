@@ -19,7 +19,8 @@ import engine_config;
 import scripts.tool_script;
 import tools.tool;
 import tools.tooltype;
-
+import enemies.enemy;
+import enemies.enemytype;
 
 interface ICommand {
     void Execute();
@@ -61,6 +62,7 @@ class PickUpCommand : ICommand {
         auto toolTrans = cast(TransformComponent) tool.GetComponent(ComponentType.TRANSFORM);
         auto toolAnim = cast(AnimationComponent) tool.GetComponent(ComponentType.ANIMATION);
         toolAnim.willRender = true;
+        toolAnim.mFrameInSequence = 0;
 
         toolTrans.RotateTo(0);
 
@@ -103,7 +105,7 @@ class ToolUseCommand : ICommand {
 
         auto offset = mRotationHelper.ForwardOffset(mGridSize);
         tTransform.SetPosition(sTransform.mRectangle.x + offset[0], sTransform.mRectangle.y + offset[1]);
-        tTransform.RotateTo(sTransform.mRotation);
+        tTransform.RotateTo((mRotationHelper.mRotation > 90 && mRotationHelper.mRotation < 270) ? mRotationHelper.mRotation + 180 : -mRotationHelper.mRotation);
     }
 
     override void Execute() {
@@ -113,15 +115,12 @@ class ToolUseCommand : ICommand {
                 toolScript.UseTool();
                 auto type = mTool.GetType(); 
                 auto name = type.GetName();
-                writeln(name);
                 mAnimHelper.PlayToolAnimation(name);
                 break;
             }
         }
     }
 }
-
-
 
 class MovementHelper {
     private GameObject mOwner;
@@ -162,12 +161,12 @@ class MovementHelper {
         );
     }
 
-    void ClampPosition(float worldWidth, float worldHeight) {
+    void ClampPosition(float mapWidth, float mapHeight) {
         TransformComponent transform = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
         auto collisionBox = (cast(CollisionComponent)mOwner.GetComponent(ComponentType.COLLISION)).GetHitbox;
 
-        float camXBound = worldWidth/2;
-        float camYBound = worldHeight/2;
+        float camXBound = mapWidth/2;
+        float camYBound = mapHeight/2;
 
         float x = collisionBox.x;
         float y = collisionBox.y;
@@ -278,7 +277,7 @@ class AnimationHelper {
         anim.SetFlipMode(flip);
 
         mPendingToolAnim = toolName ~ "_" ~ direction;
-        mToolCooldown = 10;
+        mToolCooldown = 15;
 
         anim.PlayAnimSequence(mPendingToolAnim);
 
@@ -441,9 +440,9 @@ class PlayerScript : ScriptComponent {
                 rotationInput += rotate.mDr;
             }
 
-            ToolUseCommand plant = cast(ToolUseCommand) command;
-            if (plant !is null && plant.mTool !is null){
-                plant.Execute();
+            ToolUseCommand tool = cast(ToolUseCommand) command;
+            if (tool !is null && tool.mTool !is null){
+                tool.Execute();
             }
             PickUpCommand grab = cast(PickUpCommand) command;
             if (grab !is null) {
@@ -453,7 +452,7 @@ class PlayerScript : ScriptComponent {
         }
 
         mMovementHelper.Move(inputX, inputY, deltaTime);
-        mMovementHelper.ClampPosition(WORLD_WIDTH, WORLD_HEIGHT);
+        mMovementHelper.ClampPosition(MAP_WIDTH*TILE_WIDTH, MAP_HEIGHT*TILE_HEIGHT);
 
         mRotationHelper.SnapToDirection(inputX, inputY);
         mAnimationHelper.Update();
@@ -465,14 +464,14 @@ class PlayerScript : ScriptComponent {
     }
 
 
-void OnCollision(GameObject* other) {
-    if (other is null) return;
+    void OnCollision(GameObject* other) {
+        if (other is null) return;
 
-    auto toolPtr = cast(Tool*) other;
-    if (toolPtr !is null && toolPtr.GetThing() == "tool") {
-        mCollidingTool = *toolPtr;
+        auto toolPtr = cast(Tool*) other;
+        if (toolPtr !is null && toolPtr.GetThing() == "tool") {
+            mCollidingTool = *toolPtr;
+        }
     }
-}
 
     void CheckToolContinuedCollision(){
         auto playerComp = cast(CollisionComponent) mOwner.GetComponent(ComponentType.COLLISION);

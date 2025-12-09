@@ -19,6 +19,7 @@ struct ResourceManager {
     static SDL_Texture* LoadTextureResource(string resourceName, SDL_Renderer* renderer) {
         import std.string;
         const char* filepath = mResourceNames[resourceName].toStringz;
+        resourceName.writeln;
 
         if (filepath !in mTextureResourceMap) {
             SDL_Surface* mSurface = SDL_LoadBMP(filepath);

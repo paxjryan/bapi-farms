@@ -35,42 +35,47 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer) {
     Scene s = new Scene("level1"); 
         
     // Load all tilesets
-    TileSet grassTileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles_final/Grass.bmp", 4, 4, 16, 16, 4);
-    TileSet dirtTileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles_final/dirt.bmp", 4, 4, 16, 16, 4);
-    TileSet cobblestoneTileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles_final/cobblestone.bmp", 4, 4, 16, 16, 4);
-    TileSet waterTileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles_final/water.bmp", 4, 4, 16, 16, 4);
+    TileSet grassTileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles_final/Grass.bmp", 4, 4, 16, 16);
+    TileSet dirtTileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles_final/dirt.bmp", 4, 4, 16, 16);
+    TileSet cobblestoneTileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles_final/cobblestone.bmp", 4, 4, 16, 16);
+    TileSet waterTileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles_final/water.bmp", 4, 4, 16, 16);
     
     s.mTileMap = new TileMap(grassTileSet, dirtTileSet, cobblestoneTileSet, waterTileSet, "./assets/maps/default_map.json");
 
     // Initialize factory
     Factory.mScene = s;
+    Factory.mRenderer = renderer;
 
-    GameObject player = Factory.CreatePlayer(renderer);
-    Factory.CreateBlock(renderer, 288, 288, 64, 64);
-    // GameObject plantingTool2 = CreatePlantingTool("tool", 100, 100, 64, 64, renderer, s);
+    GameObject player = Factory.CreatePlayer();
+    Factory.CreateBlock(288, 288, 64, 64);
 
-    // Load CropType data
-    CropType[] cropTypes = CropType.LoadCropsFromJSON("./assets/crop_data.json");
-
-    // Load EnemyType data
-    EnemyType[] enemyTypes = EnemyType.LoadEnemiesFromJSON("./assets/enemy_data.json");
-
-    ToolType[] toolTypes = ToolType.LoadToolsFromJSON("./assets/tool_data.json");
+    // Load types data for this level into factory
+    Factory.mCropTypes = CropType.LoadCropsFromJSON("./assets/crop_data.json");
+    Factory.mEnemyTypes = EnemyType.LoadEnemiesFromJSON("./assets/enemy_data.json");
+    Factory.mToolTypes = ToolType.LoadToolsFromJSON("./assets/tool_data.json");
 
     // Spawn 10 random crops
     foreach(i; 0 .. 10) {
-        Factory.CreateRandomCrop(renderer, cropTypes[uniform(0, cropTypes.length)]);
+        Factory.CreateRandomCrop();
     }
 
     // Spawn 5 random enemies
     foreach(i; 0 .. 5) {
-        Factory.CreateRandomEnemy(renderer, enemyTypes[uniform(0, enemyTypes.length)], player);
+        Factory.CreateRandomEnemy(player);
     }
-    foreach (toolType; toolTypes) {
-        Factory.CreateTool(renderer, toolType);
-    }
+    foreach (toolType; Factory.mToolTypes) {
+        Factory.CreateTool(toolType);
+    }    
 
-    
+    // add background trees
+    foreach(i; 0 .. 25) {
+        Factory.CreateBackgroundTree(   cast(int)(WORLD_WIDTH/2 - 2*i*(WORLD_WIDTH/50)) + cast(int)uniform(-32,32),        TILE_HEIGHT*MAP_HEIGHT/2 + cast(int)uniform(120, 140)); // back line 1
+        Factory.CreateBackgroundTree(   cast(int)(WORLD_WIDTH/2 - 2*i*(WORLD_WIDTH/50)) + cast(int)uniform(-32,32),        TILE_HEIGHT*MAP_HEIGHT/2 + cast(int)uniform(80, 110)); // back line 2
+    }
+    foreach(i; 0.. 50) {
+        Factory.CreateBackgroundTree( -(TILE_WIDTH*MAP_WIDTH/2 + cast(int)uniform(20, 100)),     cast(int)(WORLD_HEIGHT/2 - i*(WORLD_HEIGHT/50))); // left
+        Factory.CreateBackgroundTree(   TILE_WIDTH*MAP_WIDTH/2 + cast(int)uniform(20, 100),      cast(int)(WORLD_HEIGHT/2 - i*(WORLD_HEIGHT/50))); // right
+    }
 
     // GUI elements
     UIElement menuBut = new UIButton(renderer, SDL_FRect(850, 10, 100, 50), "Menu", 36);

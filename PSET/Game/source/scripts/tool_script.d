@@ -14,6 +14,8 @@ import tilemap;
 
 import factory;
 
+import crops.croptype;
+
 abstract class ToolScript : ScriptComponent {
     /// Tilemap which this tool can be used on
     TileMap* mTileMap;
@@ -23,7 +25,7 @@ abstract class ToolScript : ScriptComponent {
         mTileMap = t;
     }
 
-    override void Update(float deltaTime) {}
+    override void Update(float deltaTime) { }
     
     void UseTool() { }
 
@@ -92,25 +94,9 @@ class WateringCanScript : ToolScript {
         TransformComponent trans = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
         int[] snapCoords = mTileMap.WorldToTile(trans.mRectangle.x, trans.mRectangle.y);
         
-        // float snapX = (floor(mTrans.mRectangle.x / mGridSize) * mGridSize) + mGridSize/2;
-        // float snapY = (floor(mTrans.mRectangle.y / mGridSize) * mGridSize) + mGridSize/2;
-
-        
-        // GameObject plant = new GameObject("plant");
-        // TransformComponent plantTransform = new TransformComponent(plant, cast(int) snapX, cast(int) snapY, mGridSize, mGridSize);
-        // plant.AddComponent!(ComponentType.TRANSFORM)(plantTransform);
-
-        // TextureComponent tex = new TextureComponent(plant, mGameApp.mRenderer, "playerSprite");
-        // plant.AddComponent!(ComponentType.TEXTURE)(tex);
-
-        // AnimationComponent anim = new AnimationComponent(plant, mGameApp.mRenderer, mGameApp.mScene.mCamera, "playerAnimData");
-        // plant.AddComponent!(ComponentType.ANIMATION)(anim);
-
-        // mGameApp.mScene.AddGameObject(plant);
-
-
-        // Note: Commented out because factory method changed. Must also pass the renderer and the crop type.
-        // Factory.CreateCropAt(snapCoords[0], snapCoords[1]);
+        // create a random crop in the square being watered
+        import std.random;
+        Factory.CreateCrop(Factory.mCropTypes[uniform(0, Factory.mCropTypes.length)], snapCoords[0], snapCoords[1]);
     }
 
 

@@ -39,19 +39,28 @@ import tools.tooltype;
 
 struct Factory
 {
+    static SDL_Renderer* mRenderer;
     static Scene mScene;
 
+    static CropType[] mCropTypes;
+    static EnemyType[] mEnemyTypes;
+    static ToolType[] mToolTypes;
+    
     /// Crop Factory Methods
-    static Crop CreateCrop(SDL_Renderer* renderer, CropType type)
+    static Crop CreateCrop(CropType type, int row, int col)
     {
-        auto crop = new Crop(type, mScene.mTileMap, mScene, 0, 0);
+        // can't double plant
+        if (mScene.mTileMap.IsOccupied(row, col)) return null;
+        mScene.mTileMap.SetOccupied(row, col, true);
+
+        auto crop = new Crop(mScene, type, mScene.mTileMap, row, col);
 
         // Texture component
-        auto tex = new TextureComponent(crop, renderer, type.GetName() ~ "Sprite");
+        auto tex = new TextureComponent(crop, mRenderer, type.GetName() ~ "Sprite");
         crop.AddComponent!(ComponentType.TEXTURE)(tex);
 
         // Animation component
-        auto anim = new AnimationComponent(crop, renderer, mScene.mCamera, type.GetName() ~ "AnimData");
+        auto anim = new AnimationComponent(crop, mRenderer, mScene.mCamera, type.GetName() ~ "AnimData");
         crop.AddComponent!(ComponentType.ANIMATION)(anim);
         anim.mCurrentAnimationName = (type.GetName() ~ "_seed");
 
@@ -61,40 +70,26 @@ struct Factory
         return crop;
     }
 
-    static Crop CreateCropAt(SDL_Renderer* renderer, int row, int col, CropType type)
+    static Crop CreateRandomCrop()
     {
-        auto crop = CreateCrop(renderer, type);
+        int row = uniform(-MAP_WIDTH/2, MAP_WIDTH/2-1);
+        int col = uniform(-MAP_HEIGHT/2, MAP_HEIGHT/2-1);
+        CropType type = mCropTypes[uniform(0, mCropTypes.length)];
 
-        // Set transform component
-        auto transform = cast(TransformComponent) crop.GetComponent(ComponentType.TRANSFORM);
-
-        // Convert tile coords → world coords
-        float worldX = (col * mScene.mTileMap.mTileSize) - (WORLD_WIDTH / 2);
-        float worldY = (row * mScene.mTileMap.mTileSize) - (WORLD_HEIGHT / 2);
-        transform.SetTransform(worldX, worldY, mScene.mTileMap.mTileSize, mScene.mTileMap.mTileSize, 0, 0);
-
-        return crop;
-    }
-
-    static Crop CreateRandomCrop(SDL_Renderer* renderer, CropType type)
-    {
-        int row = uniform(0, mScene.mTileMap.mMapHeight);
-        int col = uniform(0, mScene.mTileMap.mMapWidth);
-
-        return CreateCropAt(renderer, row, col, type);
+        return CreateCrop(type, row, col);
     }
     
     /// Enemy Factory Methods
-    static Enemy CreateEnemy(SDL_Renderer* renderer, EnemyType type)
+    static Enemy CreateEnemy(EnemyType type)
     {
         auto enemy = new Enemy(type, 0, 0, mScene);
 
         // Texture component
-        auto tex = new TextureComponent(enemy, renderer, type.GetName() ~ "Sprite");
+        auto tex = new TextureComponent(enemy, mRenderer, type.GetName() ~ "Sprite");
         enemy.AddComponent!(ComponentType.TEXTURE)(tex);
 
         // Animation component
-        auto anim = new AnimationComponent(enemy, renderer, mScene.mCamera, type.GetName() ~ "AnimData");
+        auto anim = new AnimationComponent(enemy, mRenderer, mScene.mCamera, type.GetName() ~ "AnimData");
         enemy.AddComponent!(ComponentType.ANIMATION)(anim);
 
         float zoom = enemy.GetType().GetCollZoom();
@@ -123,17 +118,19 @@ struct Factory
         return enemy;
     }
 
-    static Enemy CreateEnemyAt(SDL_Renderer* renderer, int x, int y, EnemyType type)
+    static Enemy CreateEnemyAt(int x, int y, EnemyType type)
     {
-        auto enemy = CreateEnemy(renderer, type);
+        auto enemy = CreateEnemy(type);
         auto transform = cast(TransformComponent) enemy.GetComponent(ComponentType.TRANSFORM);
         float zoom = enemy.GetType().GetTransZoom();
         transform.SetTransform(cast(float)x - (WORLD_WIDTH / 2), cast(float)y - (WORLD_HEIGHT / 2), cast (int) 64 * zoom, cast (int) 64 * zoom); // TODO: adjust size based on enemy type
         return enemy;
     }
 
-    static Enemy CreateRandomEnemy(SDL_Renderer* renderer, EnemyType type, GameObject player)
+    static Enemy CreateRandomEnemy(GameObject player)
     {
+        EnemyType type = mEnemyTypes[uniform(0, mEnemyTypes.length)];
+
         float px = (cast(TransformComponent)player.GetComponent(ComponentType.TRANSFORM)).GetX();
         float py = (cast(TransformComponent)player.GetComponent(ComponentType.TRANSFORM)).GetY();
         int x, y;
@@ -145,11 +142,11 @@ struct Factory
                 break;
             }
         }
-        return CreateEnemyAt(renderer, x, y, type);
+        return CreateEnemyAt(x, y, type);
     }
 
     /// Player factory methods
-    static GameObject CreatePlayer(SDL_Renderer* renderer)
+    static GameObject CreatePlayer()
     {
         GameObject player = new GameObject("player");
 
@@ -162,11 +159,11 @@ struct Factory
         player.AddComponent!(ComponentType.SCRIPT)(script);
 
         // Texture
-        auto tex = new TextureComponent(player, renderer, "playerSprite");
+        auto tex = new TextureComponent(player, mRenderer, "playerSprite");
         player.AddComponent!(ComponentType.TEXTURE)(tex);
 
         // Animation
-        auto anim = new AnimationComponent(player, renderer, mScene.mCamera, "playerAnimData");
+        auto anim = new AnimationComponent(player, mRenderer, mScene.mCamera, "playerAnimData");
         player.AddComponent!(ComponentType.ANIMATION)(anim);
 
         // Collision
@@ -182,7 +179,7 @@ struct Factory
         return player;
     }
 
-    static GameObject CreateBlock(SDL_Renderer* renderer, int x, int y, int w, int h){
+    static GameObject CreateBlock(int x, int y, int w, int h){
         GameObject block = new GameObject("block");
 
         auto transform = new TransformComponent(block, x, y, w, h);
@@ -191,10 +188,10 @@ struct Factory
         auto collision = new CollisionComponent(block, 0, 0, w, h);
         block.AddComponent!(ComponentType.COLLISION)(collision);
 
-        auto texture = new TextureComponent(block, renderer, "playerSprite");
+        auto texture = new TextureComponent(block, mRenderer, "playerSprite");
         block.AddComponent!(ComponentType.TEXTURE)(texture);
 
-        auto animation = new AnimationComponent(block, renderer, mScene.mCamera, "playerAnimData");
+        auto animation = new AnimationComponent(block, mRenderer, mScene.mCamera, "playerAnimData");
         block.AddComponent!(ComponentType.ANIMATION)(animation);
 
         auto script = new BlockScript(block);
@@ -207,7 +204,7 @@ struct Factory
         return block;
     }
 
-    static Tool CreateTool(SDL_Renderer* renderer, ToolType type){
+    static Tool CreateTool(ToolType type){
         auto tool = new Tool(type);
 
         // Transform
@@ -221,11 +218,11 @@ struct Factory
         tool.AddComponent!(ComponentType.COLLISION)(collision);
 
         // Texture
-        auto texture = new TextureComponent(tool, renderer, type.GetName() ~ "Sprite");
+        auto texture = new TextureComponent(tool, mRenderer, type.GetName() ~ "Sprite");
         tool.AddComponent!(ComponentType.TEXTURE)(texture);
 
         // Animation
-        auto animation = new AnimationComponent(tool, renderer, mScene.mCamera, type.GetName() ~ "AnimData");
+        auto animation = new AnimationComponent(tool, mRenderer, mScene.mCamera, type.GetName() ~ "AnimData");
         animation.mCurrentAnimationName = type.GetName();
         tool.AddComponent!(ComponentType.ANIMATION)(animation);
 
@@ -252,6 +249,25 @@ struct Factory
         // Add to scene
         mScene.AddGameObject(tool);
         return tool;
+    }
+
+    static GameObject CreateBackgroundTree(int worldX, int worldY) {
+        GameObject tree = new GameObject("backgroundTree");
+
+        // Transform
+        auto transform = new TransformComponent(tree, worldX, worldY, 128, 320);
+        tree.AddComponent!(ComponentType.TRANSFORM)(transform);
+
+        // Texture
+        auto tex = new TextureComponent(tree, mRenderer, "backgroundTreeSprite");
+        tree.AddComponent!(ComponentType.TEXTURE)(tex);
+
+        // Animation
+        auto anim = new AnimationComponent(tree, mRenderer, mScene.mCamera, "backgroundTreeAnimData");
+        tree.AddComponent!(ComponentType.ANIMATION)(anim);
+
+        mScene.AddGameObject(tree);
+        return tree;
     }
 
 

@@ -14,8 +14,7 @@ import std.string;
 import gameobject;
 import camera;
 
-const int MAP_WIDTH = 20;
-const int MAP_HEIGHT = 20;
+import engine_config;
 
 /// Enum for tile types
 enum TileType {
@@ -32,7 +31,7 @@ struct Tile {
     TileType tileType = TileType.grass;  // Default to grass for backward compatibility
 }
 
-/// Struct for storing and rendering a set of tiles which can be placed in a TileMap.
+/// Struct for storing and rendering a set of tiles from a tilesheet which can be placed in a TileMap.
 struct TileSet {
     /// Texture containing the full tilesheet
     SDL_Texture* mTexture;
@@ -40,13 +39,11 @@ struct TileSet {
     Camera* mCamera;
     /// Dimensions of tilesheet, in tiles (e.g. 8 tiles wide, 4 tiles tall)
     int mTileRowLength, mTileColLength;
-    /// Dimensions of an individualw tile, in pixels
+    /// Dimensions of an individual tile in tilesheet, in pixels
     int mTileWidth, mTileHeight;
-    /// Zoom factor when rendering. For example, a factor of 2 will cause a tile to render with width 2*mTileWidth and height 2*mTileHeight
-    int mZoomFactor;
 
     /// Constructor
-    this(SDL_Renderer* renderer, Camera* cam, string filepath, int tileRowLength, int tileColLength, int tileWidth, int tileHeight, int zoomFactor = 1) {
+    this(SDL_Renderer* renderer, Camera* cam, string filepath, int tileRowLength, int tileColLength, int tileWidth, int tileHeight) {
         SDL_Surface* image = SDL_LoadBMP(filepath.ptr);
         mTexture = SDL_CreateTextureFromSurface(renderer, image);
         SDL_DestroySurface(image);
@@ -60,7 +57,6 @@ struct TileSet {
         mTileColLength = tileColLength;
         mTileWidth = tileWidth;
         mTileHeight = tileHeight;
-        mZoomFactor = zoomFactor;
     }
 
     /// Helper function to get the rectangle of the given tile in the tilesheet (likely for rendering)
@@ -75,12 +71,11 @@ struct TileSet {
     /// Render the given tile at (xPos, yPos) in world space
     void RenderTile(SDL_Renderer* renderer, Tile tile, int xPos, int yPos) {
         SDL_FRect srcRect = GetTileRect(tile);
-        // writeln("AAAAAAAAAAAAAAAAAAA");
         SDL_FPoint screenPt = mCamera.WorldPointToScreen(SDL_FPoint(xPos, yPos));
         
         // Round coordinates to integers for pixel-perfect rendering
         // This ensures tiles align exactly to pixel boundaries
-        float tileSize = cast(float)(mTileWidth * mZoomFactor);
+        float tileSize = cast(float)TILE_WIDTH;
         SDL_FRect destRect = SDL_FRect(
             cast(float)cast(int)(screenPt.x + 0.5f),  // Round to nearest integer
             cast(float)cast(int)(screenPt.y + 0.5f),  // Round to nearest integer
@@ -89,7 +84,9 @@ struct TileSet {
         );
         
         SDL_RenderTexture(renderer, mTexture, &srcRect, &destRect);
-        // writeln("DDDDDDDDDDDDDDDDDDD");
+        if (HITBOXES_VISIBLE) {
+            SDL_RenderRect(renderer, &destRect);
+        }
     }
 }
 
@@ -110,6 +107,8 @@ struct TileMap {
     Tile[MAP_WIDTH][MAP_HEIGHT] mMap;
     
     int mTileSize;
+    /// 2d array to hold whether a tile is already occupied by a game object
+    bool[MAP_WIDTH][MAP_HEIGHT] mOccupiedMap;
 
     /// Helper to get the appropriate tileset based on tile type
     TileSet* GetTileSet(TileType tileType) {
@@ -133,7 +132,7 @@ struct TileMap {
         mDirtTileSet = dirtTileSet;
         mCobblestoneTileSet = cobblestoneTileSet;
         mWaterTileSet = waterTileSet;
-        mTileSize = mGrassTileSet.mTileWidth*mGrassTileSet.mZoomFactor;
+        mTileSize = TILE_WIDTH;
 
         // Initialize mMap with dirt tiles (default)
         for (int x = -MAP_WIDTH/2; x < MAP_WIDTH/2; x++) {
@@ -149,7 +148,7 @@ struct TileMap {
         mDirtTileSet = dirtTileSet;
         mCobblestoneTileSet = cobblestoneTileSet;
         mWaterTileSet = waterTileSet;
-        mTileSize = mGrassTileSet.mTileWidth*mGrassTileSet.mZoomFactor;
+        mTileSize = TILE_WIDTH;
 
         // Try to load from JSON file
         if (exists(jsonFilepath)) {
@@ -163,6 +162,19 @@ struct TileMap {
             }
         }
     }
+
+    bool IsOccupied(int xIndex, int yIndex) {
+        int mapXIndex = xIndex + MAP_WIDTH/2;
+        int mapYIndex = yIndex + MAP_HEIGHT/2;
+        return mOccupiedMap[mapXIndex][mapYIndex];
+    }
+
+    void SetOccupied(int xIndex, int yIndex, bool occupied) {
+        int mapXIndex = xIndex + MAP_WIDTH/2;
+        int mapYIndex = yIndex + MAP_HEIGHT/2;
+        mOccupiedMap[mapXIndex][mapYIndex] = occupied;
+    }
+
 
     /// Sets the tile map slot at (xIndex, yIndex) to tile
     void SetTile(Tile tile, int xIndex, int yIndex) {
@@ -184,29 +196,21 @@ struct TileMap {
     }
 
     int[] WorldToTile(float x, float y){
-        int tileX = cast(int) floor((x-mTileSize/2) / mTileSize);
-        int tileY = cast(int) floor((y+mTileSize/2) / mTileSize);
+        int tileX = cast(int) floor(x / TILE_WIDTH);
+        int tileY = cast(int) floor(y / TILE_HEIGHT);
         return [tileX, tileY];
     }
-
-    /// Get tile at array coordinates (not world coordinates)
-    // Tile GetTileAt(int arrayX, int arrayY) {
-    //     if (arrayX >= 0 && arrayX < MAP_WIDTH && arrayY >= 0 && arrayY < MAP_HEIGHT) {
-    //         return mMap[arrayX][arrayY];
-    //     }
-    //     return Tile(0, 0); // Return default tile if out of bounds
-    // }
 
     /// Save the tile map to a JSON file
     void SaveToJson(string filepath) {
         JSONValue json = JSONValue.init;
-        json["width"] = mMapWidth;
-        json["height"] = mMapHeight;
+        json["width"] = MAP_WIDTH;
+        json["height"] = MAP_HEIGHT;
         
         JSONValue[] rows;
-        for (int y = 0; y < mMapHeight; y++) {
+        for (int y = 0; y < MAP_HEIGHT; y++) {
             JSONValue[] row;
-            for (int x = 0; x < mMapWidth; x++) {
+            for (int x = 0; x < MAP_WIDTH; x++) {
                 JSONValue tileJson = JSONValue.init;
                 tileJson["xIndex"] = mMap[x][y].xIndex;
                 tileJson["yIndex"] = mMap[x][y].yIndex;
@@ -267,9 +271,9 @@ struct TileMap {
         
         // Load tiles
         auto tilesArray = json["tiles"].array;
-        for (int y = 0; y < mMapHeight; y++) {
+        for (int y = 0; y < MAP_HEIGHT; y++) {
             auto row = tilesArray[y].array;
-            for (int x = 0; x < mMapWidth; x++) {
+            for (int x = 0; x < MAP_WIDTH; x++) {
                 auto tileJson = row[x];
                 int xIndex = cast(int)tileJson["xIndex"].integer;
                 int yIndex = cast(int)tileJson["yIndex"].integer;

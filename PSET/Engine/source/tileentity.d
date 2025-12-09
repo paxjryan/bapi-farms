@@ -13,31 +13,28 @@ import components;
 import tilemap;
 import scene;
 
-enum EntityType { EMPTY, PLANT, CROP, ROCK }
+import engine_config;
 
-/// TODO: THIS SHOULD BE A SCRIPT NOT A SUBCLASS
-/// Represents a game object contained within a tile of the garden
+/// Represents a game object contained within a tile of the farm (crop, water, etc)
 class TileEntity : GameObject {
-    EntityType mEntityType;
-
     /// The position of this tile entity in the tile grid
-    uint mRow, mCol;
+    int mRow, mCol;
+    /// A reference to the tilemap with which this tile entity is associated
     TileMap* mTileMap;
-    Scene mScene;
 
-    this(string objectType, EntityType entityType, TileMap* tileMap, Scene scene, int row, int col) {
-        mEntityType = entityType;
+    this(string objectType, TileMap* tileMap, int row, int col) {
+        super(objectType);
+
         mTileMap = tileMap;
-        mScene = scene;
         mRow = row;
         mCol = col;
 
-        mTileMap.SetTile(Tile(1,1), mRow, mCol);
-        super(objectType);
-    }
+        // Set transform component
+        auto transform = cast(TransformComponent)GetComponent(ComponentType.TRANSFORM);
 
-    void RemoveTile() {
-        mTileMap.SetTile(Tile(3,3), mRow, mCol);
-        mScene.RemoveGameObject(GetID());
+        // Set transform to position determined by the tile entity's row and col in the tile map
+        float worldX = ((row + 0.5) * TILE_WIDTH);
+        float worldY = ((col + 0.5) * TILE_HEIGHT);
+        transform.SetTransform(worldX, worldY, TILE_WIDTH, TILE_HEIGHT, 0, 0);
     }
 }
