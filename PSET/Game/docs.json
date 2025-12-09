@@ -4721,10 +4721,30 @@
       "offset" : 132
      },
      {
+      "name" : "mDamageCooldown",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 437,
+      "char" : 17,
+      "deco" : "i",
+      "init" : "0",
+      "offset" : 136
+     },
+     {
+      "name" : "mDamageCooldownLength",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 438,
+      "char" : 17,
+      "deco" : "i",
+      "init" : "60",
+      "offset" : 140
+     },
+     {
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 438,
+      "line" : 440,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectC5scene5SceneZC7scripts13player_script12PlayerScript",
       "originalType" : "(GameObject owner, Scene scene)",
@@ -4738,14 +4758,14 @@
         "deco" : "C5scene5Scene"
        }
       ],
-      "endline" : 457,
+      "endline" : 459,
       "endchar" : 5
      },
      {
       "name" : "Update",
       "kind" : "function",
       "protection" : "public",
-      "line" : 458,
+      "line" : 460,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -4757,7 +4777,7 @@
         "deco" : "f"
        }
       ],
-      "endline" : 503,
+      "endline" : 507,
       "endchar" : 5,
       "overrides" : [
        "components.script_component.ScriptComponent.Update"
@@ -4767,7 +4787,7 @@
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 506,
+      "line" : 510,
       "char" : 10,
       "deco" : "FPC10gameobject10GameObjectZv",
       "parameters" : [
@@ -4776,17 +4796,17 @@
         "deco" : "PC10gameobject10GameObject"
        }
       ],
-      "endline" : 517,
+      "endline" : 521,
       "endchar" : 5
      },
      {
       "name" : "CheckToolContinuedCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 519,
+      "line" : 523,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 533,
+      "endline" : 537,
       "endchar" : 5
      },
      {
@@ -4794,7 +4814,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Reduces player health\n",
-      "line" : 536,
+      "line" : 540,
       "char" : 10,
       "deco" : "FiZv",
       "parameters" : [
@@ -4803,7 +4823,7 @@
         "deco" : "i"
        }
       ],
-      "endline" : 542,
+      "endline" : 547,
       "endchar" : 5
      },
      {
@@ -4811,10 +4831,10 @@
       "kind" : "function",
       "protection" : "private",
       "comment" : "Called when player dies\n",
-      "line" : 545,
+      "line" : 550,
       "char" : 18,
       "deco" : "FZv",
-      "endline" : 548,
+      "endline" : 553,
       "endchar" : 5
      },
      {
@@ -4822,10 +4842,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Get current health\n",
-      "line" : 551,
+      "line" : 556,
       "char" : 9,
       "deco" : "FZi",
-      "endline" : 551,
+      "endline" : 556,
       "endchar" : 39
      },
      {
@@ -4833,10 +4853,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Get max health\n",
-      "line" : 554,
+      "line" : 559,
       "char" : 9,
       "deco" : "FZi",
-      "endline" : 554,
+      "endline" : 559,
       "endchar" : 45
      }
     ]
@@ -5489,7 +5509,7 @@
   "name" : "tools.tooltype",
   "kind" : "module",
   "file" : "source/tools/tooltype.d",
-  "comment" : "@file: tools/toolType.d\n@brief Represents a static tool type (data loaded from JSON)\n\nEach `ToolType` describes a specific usable tool in the game.\nThe JSON file should include fields like:\nname\n",
+  "comment" : "@file: tools/toolType.d\n@brief Represents a static tool type (data loaded from JSON)\n\nEach `ToolType` describes a specific usable tool in the game.\nThe JSON file should include fields like:\n    name\n",
   "members" : [
    {
     "name" : "std.stdio",
