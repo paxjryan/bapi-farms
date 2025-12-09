@@ -1313,10 +1313,21 @@
     "char" : 1,
     "members" : [
      {
-      "name" : "mScene",
+      "name" : "mRenderer",
       "kind" : "variable",
       "protection" : "public",
       "line" : 42,
+      "char" : 26,
+      "storageClass" : [
+       "static"
+      ],
+      "deco" : "PS3sdl6render12SDL_Renderer"
+     },
+     {
+      "name" : "mScene",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 43,
       "char" : 18,
       "storageClass" : [
        "static"
@@ -1325,21 +1336,50 @@
       "originalType" : "Scene"
      },
      {
+      "name" : "mCropTypes",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 45,
+      "char" : 23,
+      "storageClass" : [
+       "static"
+      ],
+      "deco" : "AC5crops8croptype8CropType"
+     },
+     {
+      "name" : "mEnemyTypes",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 46,
+      "char" : 24,
+      "storageClass" : [
+       "static"
+      ],
+      "deco" : "AC7enemies9enemytype9EnemyType"
+     },
+     {
+      "name" : "mToolTypes",
+      "kind" : "variable",
+      "protection" : "public",
+      "line" : 47,
+      "char" : 23,
+      "storageClass" : [
+       "static"
+      ],
+      "deco" : "AC5tools8tooltype8ToolType"
+     },
+     {
       "name" : "CreateCrop",
       "kind" : "function",
       "protection" : "public",
       "comment" : "Crop Factory Methods\n",
-      "line" : 45,
+      "line" : 50,
       "char" : 17,
       "storageClass" : [
        "static"
       ],
-      "deco" : "FPS3sdl6render12SDL_RendererC5crops8croptype8CropTypeiiZCQBc4crop4Crop",
+      "deco" : "FC5crops8croptype8CropTypeiiZCQBc4crop4Crop",
       "parameters" : [
-       {
-        "name" : "renderer",
-        "deco" : "PS3sdl6render12SDL_Renderer"
-       },
        {
         "name" : "type",
         "deco" : "C5crops8croptype8CropType"
@@ -1353,30 +1393,20 @@
         "deco" : "i"
        }
       ],
-      "endline" : 62,
+      "endline" : 69,
       "endchar" : 5
      },
      {
       "name" : "CreateRandomCrop",
       "kind" : "function",
       "protection" : "public",
-      "line" : 64,
+      "line" : 71,
       "char" : 17,
       "storageClass" : [
        "static"
       ],
-      "deco" : "FPS3sdl6render12SDL_RendererC5crops8croptype8CropTypeZCQBa4crop4Crop",
-      "parameters" : [
-       {
-        "name" : "renderer",
-        "deco" : "PS3sdl6render12SDL_Renderer"
-       },
-       {
-        "name" : "type",
-        "deco" : "C5crops8croptype8CropType"
-       }
-      ],
-      "endline" : 72,
+      "deco" : "FZC5crops4crop4Crop",
+      "endline" : 80,
       "endchar" : 5
      },
      {
@@ -1384,40 +1414,32 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Enemy Factory Methods\n",
-      "line" : 75,
+      "line" : 83,
       "char" : 18,
       "storageClass" : [
        "static"
       ],
-      "deco" : "FPS3sdl6render12SDL_RendererC7enemies9enemytype9EnemyTypeZCQBe5enemy5Enemy",
+      "deco" : "FC7enemies9enemytype9EnemyTypeZCQBe5enemy5Enemy",
       "parameters" : [
-       {
-        "name" : "renderer",
-        "deco" : "PS3sdl6render12SDL_Renderer"
-       },
        {
         "name" : "type",
         "deco" : "C7enemies9enemytype9EnemyType"
        }
       ],
-      "endline" : 111,
+      "endline" : 119,
       "endchar" : 5
      },
      {
       "name" : "CreateEnemyAt",
       "kind" : "function",
       "protection" : "public",
-      "line" : 113,
+      "line" : 121,
       "char" : 18,
       "storageClass" : [
        "static"
       ],
-      "deco" : "FPS3sdl6render12SDL_RendereriiC7enemies9enemytype9EnemyTypeZCQBe5enemy5Enemy",
+      "deco" : "FiiC7enemies9enemytype9EnemyTypeZCQBe5enemy5Enemy",
       "parameters" : [
-       {
-        "name" : "renderer",
-        "deco" : "PS3sdl6render12SDL_Renderer"
-       },
        {
         "name" : "x",
         "deco" : "i"
@@ -1431,34 +1453,26 @@
         "deco" : "C7enemies9enemytype9EnemyType"
        }
       ],
-      "endline" : 120,
+      "endline" : 128,
       "endchar" : 5
      },
      {
       "name" : "CreateRandomEnemy",
       "kind" : "function",
       "protection" : "public",
-      "line" : 122,
+      "line" : 130,
       "char" : 18,
       "storageClass" : [
        "static"
       ],
-      "deco" : "FPS3sdl6render12SDL_RendererC7enemies9enemytype9EnemyTypeC10gameobject10GameObjectZCQCd5enemy5Enemy",
+      "deco" : "FC10gameobject10GameObjectZC7enemies5enemy5Enemy",
       "parameters" : [
-       {
-        "name" : "renderer",
-        "deco" : "PS3sdl6render12SDL_Renderer"
-       },
-       {
-        "name" : "type",
-        "deco" : "C7enemies9enemytype9EnemyType"
-       },
        {
         "name" : "player",
         "deco" : "C10gameobject10GameObject"
        }
       ],
-      "endline" : 136,
+      "endline" : 146,
       "endchar" : 5
      },
      {
@@ -1466,36 +1480,26 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Player factory methods\n",
-      "line" : 139,
+      "line" : 149,
       "char" : 23,
       "storageClass" : [
        "static"
       ],
-      "deco" : "FPS3sdl6render12SDL_RendererZC10gameobject10GameObject",
-      "parameters" : [
-       {
-        "name" : "renderer",
-        "deco" : "PS3sdl6render12SDL_Renderer"
-       }
-      ],
-      "endline" : 170,
+      "deco" : "FZC10gameobject10GameObject",
+      "endline" : 180,
       "endchar" : 5
      },
      {
       "name" : "CreateBlock",
       "kind" : "function",
       "protection" : "public",
-      "line" : 172,
+      "line" : 182,
       "char" : 23,
       "storageClass" : [
        "static"
       ],
-      "deco" : "FPS3sdl6render12SDL_RendereriiiiZC10gameobject10GameObject",
+      "deco" : "FiiiiZC10gameobject10GameObject",
       "parameters" : [
-       {
-        "name" : "renderer",
-        "deco" : "PS3sdl6render12SDL_Renderer"
-       },
        {
         "name" : "x",
         "deco" : "i"
@@ -1513,30 +1517,26 @@
         "deco" : "i"
        }
       ],
-      "endline" : 195,
+      "endline" : 205,
       "endchar" : 5
      },
      {
       "name" : "CreateTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 197,
+      "line" : 207,
       "char" : 17,
       "storageClass" : [
        "static"
       ],
-      "deco" : "FPS3sdl6render12SDL_RendererC5tools8tooltype8ToolTypeZCQBa4tool4Tool",
+      "deco" : "FC5tools8tooltype8ToolTypeZCQBa4tool4Tool",
       "parameters" : [
-       {
-        "name" : "renderer",
-        "deco" : "PS3sdl6render12SDL_Renderer"
-       },
        {
         "name" : "type",
         "deco" : "C5tools8tooltype8ToolType"
        }
       ],
-      "endline" : 242,
+      "endline" : 252,
       "endchar" : 5
      }
     ]
@@ -1702,7 +1702,7 @@
       "deco" : "PS3sdl6render12SDL_Renderer"
      }
     ],
-    "endline" : 76,
+    "endline" : 75,
     "endchar" : 1
    }
   ]
@@ -3584,20 +3584,32 @@
       "line" : 100,
       "char" : 10,
       "deco" : "FZv",
+<<<<<<< HEAD
       "endline" : 110,
+=======
+      "endline" : 108,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 5
      },
      {
       "name" : "Execute",
       "kind" : "function",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 112,
+=======
+      "line" : 110,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 19,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZv",
+<<<<<<< HEAD
       "endline" : 123,
+=======
+      "endline" : 121,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 5,
       "overrides" : [
        "scripts.player_script.ICommand.Execute"
@@ -3609,14 +3621,22 @@
     "name" : "MovementHelper",
     "kind" : "class",
     "protection" : "public",
+<<<<<<< HEAD
     "line" : 126,
+=======
+    "line" : 124,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
     "char" : 1,
     "members" : [
      {
       "name" : "mOwner",
       "kind" : "variable",
       "protection" : "private",
+<<<<<<< HEAD
       "line" : 127,
+=======
+      "line" : 125,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 24,
       "deco" : "C10gameobject10GameObject",
       "originalType" : "GameObject",
@@ -3626,7 +3646,11 @@
       "name" : "mVelX",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 129,
+=======
+      "line" : 127,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 11,
       "deco" : "f",
       "init" : "0.0F",
@@ -3636,7 +3660,11 @@
       "name" : "mVelY",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 130,
+=======
+      "line" : 128,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 11,
       "deco" : "f",
       "init" : "0.0F",
@@ -3646,7 +3674,11 @@
       "name" : "mAccel",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 131,
+=======
+      "line" : 129,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 11,
       "deco" : "f",
       "offset" : 32
@@ -3655,7 +3687,11 @@
       "name" : "mMaxSpeed",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 132,
+=======
+      "line" : 130,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 11,
       "deco" : "f",
       "offset" : 36
@@ -3664,7 +3700,11 @@
       "name" : "mDrag",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 133,
+=======
+      "line" : 131,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 11,
       "deco" : "f",
       "offset" : 40
@@ -3673,7 +3713,11 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 135,
+=======
+      "line" : 133,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectfffZC7scripts13player_script14MovementHelper",
       "originalType" : "(GameObject owner, float accel, float maxSpeed, float drag)",
@@ -3695,14 +3739,22 @@
         "deco" : "f"
        }
       ],
+<<<<<<< HEAD
       "endline" : 140,
+=======
+      "endline" : 138,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 5
      },
      {
       "name" : "Move",
       "kind" : "function",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 142,
+=======
+      "line" : 140,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 10,
       "deco" : "FfffZv",
       "parameters" : [
@@ -3719,14 +3771,22 @@
         "deco" : "f"
        }
       ],
+<<<<<<< HEAD
       "endline" : 163,
+=======
+      "endline" : 161,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 5
      },
      {
       "name" : "ClampPosition",
       "kind" : "function",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 165,
+=======
+      "line" : 163,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 10,
       "deco" : "FffZv",
       "parameters" : [
@@ -3739,7 +3799,11 @@
         "deco" : "f"
        }
       ],
+<<<<<<< HEAD
       "endline" : 194,
+=======
+      "endline" : 192,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 5
      }
     ]
@@ -3748,14 +3812,22 @@
     "name" : "RotationHelper",
     "kind" : "class",
     "protection" : "public",
+<<<<<<< HEAD
     "line" : 196,
+=======
+    "line" : 194,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
     "char" : 1,
     "members" : [
      {
       "name" : "mOwner",
       "kind" : "variable",
       "protection" : "private",
+<<<<<<< HEAD
       "line" : 197,
+=======
+      "line" : 195,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 24,
       "deco" : "C10gameobject10GameObject",
       "originalType" : "GameObject",
@@ -3765,7 +3837,11 @@
       "name" : "mRotation",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 198,
+=======
+      "line" : 196,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 11,
       "deco" : "f",
       "init" : "0.0F",
@@ -3775,7 +3851,11 @@
       "name" : "mVelRotation",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 199,
+=======
+      "line" : 197,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 11,
       "deco" : "f",
       "init" : "0.0F",
@@ -3785,7 +3865,11 @@
       "name" : "mAccelRotation",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 200,
+=======
+      "line" : 198,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 11,
       "deco" : "f",
       "offset" : 32
@@ -3794,7 +3878,11 @@
       "name" : "mMaxRotationSpeed",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 201,
+=======
+      "line" : 199,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 11,
       "deco" : "f",
       "offset" : 36
@@ -3803,7 +3891,11 @@
       "name" : "mDragRotation",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 202,
+=======
+      "line" : 200,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 11,
       "deco" : "f",
       "offset" : 40
@@ -3812,7 +3904,11 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 204,
+=======
+      "line" : 202,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectfffZC7scripts13player_script14RotationHelper",
       "originalType" : "(GameObject owner, float accel, float maxSpeed, float drag)",
@@ -3834,14 +3930,22 @@
         "deco" : "f"
        }
       ],
+<<<<<<< HEAD
       "endline" : 209,
+=======
+      "endline" : 207,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 5
      },
      {
       "name" : "SnapToDirection",
       "kind" : "function",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 211,
+=======
+      "line" : 209,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 10,
       "deco" : "FffZv",
       "parameters" : [
@@ -3854,14 +3958,22 @@
         "deco" : "f"
        }
       ],
+<<<<<<< HEAD
       "endline" : 218,
+=======
+      "endline" : 216,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 5
      },
      {
       "name" : "ForwardOffset",
       "kind" : "function",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 221,
+=======
+      "line" : 219,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 13,
       "deco" : "FfZAf",
       "parameters" : [
@@ -3870,17 +3982,28 @@
         "deco" : "f"
        }
       ],
+<<<<<<< HEAD
       "endline" : 226,
+=======
+      "endline" : 224,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 5
      },
      {
       "name" : "ApplyToTransform",
       "kind" : "function",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 229,
       "char" : 10,
       "deco" : "FZv",
       "endline" : 242,
+=======
+      "line" : 227,
+      "char" : 10,
+      "deco" : "FZv",
+      "endline" : 240,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 5
      }
     ]
@@ -3889,14 +4012,22 @@
     "name" : "AnimationHelper",
     "kind" : "class",
     "protection" : "public",
+<<<<<<< HEAD
     "line" : 245,
+=======
+    "line" : 243,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
     "char" : 1,
     "members" : [
      {
       "name" : "mOwner",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 246,
+=======
+      "line" : 244,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 16,
       "deco" : "C10gameobject10GameObject",
       "originalType" : "GameObject",
@@ -3906,7 +4037,11 @@
       "name" : "mMovementHelper",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 247,
+=======
+      "line" : 245,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 20,
       "deco" : "C7scripts13player_script14MovementHelper",
       "originalType" : "MovementHelper",
@@ -3916,7 +4051,11 @@
       "name" : "mRotationHelper",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 248,
+=======
+      "line" : 246,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 20,
       "deco" : "C7scripts13player_script14RotationHelper",
       "originalType" : "RotationHelper",
@@ -3926,7 +4065,11 @@
       "name" : "mToolUseComm",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 249,
+=======
+      "line" : 247,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 20,
       "deco" : "C7scripts13player_script14ToolUseCommand",
       "originalType" : "ToolUseCommand",
@@ -3936,7 +4079,11 @@
       "name" : "mToolCooldown",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 251,
+=======
+      "line" : 249,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 9,
       "deco" : "i",
       "init" : "0",
@@ -3946,7 +4093,11 @@
       "name" : "mPendingToolAnim",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 252,
+=======
+      "line" : 250,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 12,
       "deco" : "Aya",
       "offset" : 56
@@ -3955,7 +4106,11 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 254,
+=======
+      "line" : 252,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectC7scripts13player_script14MovementHelperCQBoQBj14RotationHelperZCQCmQCh15AnimationHelper",
       "originalType" : "(GameObject owner, MovementHelper movementHelper, RotationHelper rotationHelper)",
@@ -3973,14 +4128,22 @@
         "deco" : "C7scripts13player_script14RotationHelper"
        }
       ],
+<<<<<<< HEAD
       "endline" : 258,
+=======
+      "endline" : 256,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 5
      },
      {
       "name" : "SetToolCommand",
       "kind" : "function",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 259,
+=======
+      "line" : 257,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 10,
       "deco" : "FC7scripts13player_script8ICommandZv",
       "parameters" : [
@@ -3989,14 +4152,22 @@
         "deco" : "C7scripts13player_script8ICommand"
        }
       ],
+<<<<<<< HEAD
       "endline" : 261,
+=======
+      "endline" : 259,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 5
      },
      {
       "name" : "PlayToolAnimation",
       "kind" : "function",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 263,
+=======
+      "line" : 261,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 10,
       "deco" : "FAyaZv",
       "parameters" : [
@@ -4005,17 +4176,28 @@
         "deco" : "Aya"
        }
       ],
+<<<<<<< HEAD
       "endline" : 289,
+=======
+      "endline" : 287,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 5
      },
      {
       "name" : "Update",
       "kind" : "function",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 291,
       "char" : 10,
       "deco" : "FZv",
       "endline" : 329,
+=======
+      "line" : 289,
+      "char" : 10,
+      "deco" : "FZv",
+      "endline" : 327,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 5
      }
     ]
@@ -4024,14 +4206,22 @@
     "name" : "PlayerInputHandler",
     "kind" : "class",
     "protection" : "public",
+<<<<<<< HEAD
     "line" : 332,
+=======
+    "line" : 330,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
     "char" : 1,
     "members" : [
      {
       "name" : "mPlayer",
       "kind" : "variable",
       "protection" : "private",
+<<<<<<< HEAD
       "line" : 333,
+=======
+      "line" : 331,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 26,
       "deco" : "C7scripts13player_script12PlayerScript",
       "originalType" : "PlayerScript",
@@ -4041,7 +4231,11 @@
       "name" : "mToolUseCoolDown",
       "kind" : "variable",
       "protection" : "private",
+<<<<<<< HEAD
       "line" : 335,
+=======
+      "line" : 333,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 19,
       "deco" : "f",
       "init" : "20.0F",
@@ -4051,7 +4245,11 @@
       "name" : "mToolUseTimer",
       "kind" : "variable",
       "protection" : "private",
+<<<<<<< HEAD
       "line" : 336,
+=======
+      "line" : 334,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 19,
       "deco" : "f",
       "init" : "0.0F",
@@ -4061,7 +4259,11 @@
       "name" : "mToolGrabCooldown",
       "kind" : "variable",
       "protection" : "private",
+<<<<<<< HEAD
       "line" : 338,
+=======
+      "line" : 336,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 19,
       "deco" : "f",
       "init" : "20.0F",
@@ -4071,7 +4273,11 @@
       "name" : "mToolGrabTimer",
       "kind" : "variable",
       "protection" : "private",
+<<<<<<< HEAD
       "line" : 339,
+=======
+      "line" : 337,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 19,
       "deco" : "f",
       "init" : "0.0F",
@@ -4081,7 +4287,11 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 342,
+=======
+      "line" : 340,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 5,
       "deco" : "FC7scripts13player_script12PlayerScriptZCQBnQBi18PlayerInputHandler",
       "originalType" : "(PlayerScript player)",
@@ -4091,17 +4301,28 @@
         "deco" : "C7scripts13player_script12PlayerScript"
        }
       ],
+<<<<<<< HEAD
       "endline" : 344,
+=======
+      "endline" : 342,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 5
      },
      {
       "name" : "HandleInput",
       "kind" : "function",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 346,
       "char" : 16,
       "deco" : "FZAC7scripts13player_script8ICommand",
       "endline" : 373,
+=======
+      "line" : 344,
+      "char" : 16,
+      "deco" : "FZAC7scripts13player_script8ICommand",
+      "endline" : 371,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 5
      }
     ]
@@ -4110,7 +4331,11 @@
     "name" : "PlayerScript",
     "kind" : "class",
     "protection" : "public",
+<<<<<<< HEAD
     "line" : 376,
+=======
+    "line" : 374,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
     "char" : 1,
     "base" : "components.script_component.ScriptComponent",
     "members" : [
@@ -4118,7 +4343,11 @@
       "name" : "mMoveUp",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 377,
+=======
+      "line" : 375,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 14,
       "deco" : "C7scripts13player_script8ICommand",
       "originalType" : "ICommand",
@@ -4128,7 +4357,11 @@
       "name" : "mMoveDown",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 378,
+=======
+      "line" : 376,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 14,
       "deco" : "C7scripts13player_script8ICommand",
       "originalType" : "ICommand",
@@ -4138,7 +4371,11 @@
       "name" : "mMoveLeft",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 379,
+=======
+      "line" : 377,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 14,
       "deco" : "C7scripts13player_script8ICommand",
       "originalType" : "ICommand",
@@ -4148,7 +4385,11 @@
       "name" : "mMoveRight",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 380,
+=======
+      "line" : 378,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 14,
       "deco" : "C7scripts13player_script8ICommand",
       "originalType" : "ICommand",
@@ -4158,7 +4399,11 @@
       "name" : "mRotateLeft",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 382,
+=======
+      "line" : 380,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 14,
       "deco" : "C7scripts13player_script8ICommand",
       "originalType" : "ICommand",
@@ -4168,7 +4413,11 @@
       "name" : "mRotateRight",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 383,
+=======
+      "line" : 381,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 14,
       "deco" : "C7scripts13player_script8ICommand",
       "originalType" : "ICommand",
@@ -4178,7 +4427,11 @@
       "name" : "mToolCommand",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 385,
+=======
+      "line" : 383,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 14,
       "deco" : "C7scripts13player_script8ICommand",
       "originalType" : "ICommand",
@@ -4188,7 +4441,11 @@
       "name" : "mPickUpCommand",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 387,
+=======
+      "line" : 385,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 14,
       "deco" : "C7scripts13player_script8ICommand",
       "originalType" : "ICommand",
@@ -4198,7 +4455,11 @@
       "name" : "mInputHandler",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 389,
+=======
+      "line" : 387,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 24,
       "deco" : "C7scripts13player_script18PlayerInputHandler",
       "originalType" : "PlayerInputHandler",
@@ -4208,7 +4469,11 @@
       "name" : "mMovementHelper",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 390,
+=======
+      "line" : 388,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 20,
       "deco" : "C7scripts13player_script14MovementHelper",
       "originalType" : "MovementHelper",
@@ -4218,7 +4483,11 @@
       "name" : "mRotationHelper",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 391,
+=======
+      "line" : 389,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 20,
       "deco" : "C7scripts13player_script14RotationHelper",
       "originalType" : "RotationHelper",
@@ -4228,7 +4497,11 @@
       "name" : "mAnimationHelper",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 392,
+=======
+      "line" : 390,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 21,
       "deco" : "C7scripts13player_script15AnimationHelper",
       "originalType" : "AnimationHelper",
@@ -4238,7 +4511,11 @@
       "name" : "mCollidingTool",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 394,
+=======
+      "line" : 392,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 10,
       "deco" : "C5tools4tool4Tool",
       "originalType" : "Tool",
@@ -4249,7 +4526,11 @@
       "name" : "mHealth",
       "kind" : "variable",
       "protection" : "private",
+<<<<<<< HEAD
       "line" : 396,
+=======
+      "line" : 394,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 17,
       "deco" : "i",
       "init" : "10",
@@ -4259,7 +4540,11 @@
       "name" : "inventory",
       "kind" : "variable",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 398,
+=======
+      "line" : 396,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 18,
       "deco" : "AC10gameobject10GameObject",
       "offset" : 136
@@ -4268,7 +4553,11 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 400,
+=======
+      "line" : 398,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectZC7scripts13player_script12PlayerScript",
       "originalType" : "(GameObject owner)",
@@ -4278,14 +4567,22 @@
         "deco" : "C10gameobject10GameObject"
        }
       ],
+<<<<<<< HEAD
       "endline" : 417,
+=======
+      "endline" : 415,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 5
      },
      {
       "name" : "Update",
       "kind" : "function",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 419,
+=======
+      "line" : 417,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 19,
       "storageClass" : [
        "override"
@@ -4297,7 +4594,11 @@
         "deco" : "f"
        }
       ],
+<<<<<<< HEAD
       "endline" : 465,
+=======
+      "endline" : 463,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 5,
       "overrides" : [
        "components.script_component.ScriptComponent.Update"
@@ -4307,7 +4608,11 @@
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 468,
+=======
+      "line" : 466,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 10,
       "deco" : "FPC10gameobject10GameObjectZv",
       "parameters" : [
@@ -4316,17 +4621,28 @@
         "deco" : "PC10gameobject10GameObject"
        }
       ],
+<<<<<<< HEAD
       "endline" : 475,
+=======
+      "endline" : 473,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 5
      },
      {
       "name" : "CheckToolContinuedCollision",
       "kind" : "function",
       "protection" : "public",
+<<<<<<< HEAD
       "line" : 477,
       "char" : 10,
       "deco" : "FZv",
       "endline" : 491,
+=======
+      "line" : 475,
+      "char" : 10,
+      "deco" : "FZv",
+      "endline" : 489,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 5
      },
      {
@@ -4334,7 +4650,11 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Reduces player health\n",
+<<<<<<< HEAD
       "line" : 494,
+=======
+      "line" : 492,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "char" : 10,
       "deco" : "FiZv",
       "parameters" : [
@@ -4343,7 +4663,11 @@
         "deco" : "i"
        }
       ],
+<<<<<<< HEAD
       "endline" : 500,
+=======
+      "endline" : 498,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 5
      },
      {
@@ -4351,10 +4675,17 @@
       "kind" : "function",
       "protection" : "private",
       "comment" : "Called when player dies\n",
+<<<<<<< HEAD
       "line" : 503,
       "char" : 18,
       "deco" : "FZv",
       "endline" : 506,
+=======
+      "line" : 501,
+      "char" : 18,
+      "deco" : "FZv",
+      "endline" : 504,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 5
      },
      {
@@ -4362,10 +4693,17 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Get current health\n",
+<<<<<<< HEAD
       "line" : 509,
       "char" : 9,
       "deco" : "FZi",
       "endline" : 509,
+=======
+      "line" : 507,
+      "char" : 9,
+      "deco" : "FZi",
+      "endline" : 507,
+>>>>>>> ef18844 ([temporary] spawn random plant wherever watering can is used)
       "endchar" : 39
      }
     ]
@@ -4482,10 +4820,17 @@
     "protection" : "private"
    },
    {
+    "name" : "crops.croptype",
+    "kind" : "import",
+    "line" : 17,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
     "name" : "ToolScript",
     "kind" : "class",
     "protection" : "public",
-    "line" : 17,
+    "line" : 19,
     "char" : 10,
     "base" : "components.script_component.ScriptComponent",
     "members" : [
@@ -4494,7 +4839,7 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "Tilemap which this tool can be used on\n",
-      "line" : 19,
+      "line" : 21,
       "char" : 14,
       "deco" : "PS7tilemap7TileMap",
       "offset" : 24
@@ -4503,7 +4848,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 21,
+      "line" : 23,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectPS7tilemap7TileMapZC7scripts11tool_script10ToolScript",
       "originalType" : "(GameObject owner, TileMap* t)",
@@ -4517,14 +4862,14 @@
         "deco" : "PS7tilemap7TileMap"
        }
       ],
-      "endline" : 24,
+      "endline" : 26,
       "endchar" : 5
      },
      {
       "name" : "Update",
       "kind" : "function",
       "protection" : "public",
-      "line" : 26,
+      "line" : 28,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -4536,8 +4881,8 @@
         "deco" : "f"
        }
       ],
-      "endline" : 26,
-      "endchar" : 44,
+      "endline" : 28,
+      "endchar" : 45,
       "overrides" : [
        "components.script_component.ScriptComponent.Update"
       ]
@@ -4546,17 +4891,17 @@
       "name" : "UseTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 28,
+      "line" : 30,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 28,
+      "endline" : 30,
       "endchar" : 22
      },
      {
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 30,
+      "line" : 32,
       "char" : 10,
       "deco" : "FPC10gameobject10GameObjectPS15gameapplication15GameApplicationZv",
       "parameters" : [
@@ -4569,7 +4914,7 @@
         "deco" : "PS15gameapplication15GameApplication"
        }
       ],
-      "endline" : 30,
+      "endline" : 32,
       "endchar" : 64
      }
     ]
@@ -4578,7 +4923,7 @@
     "name" : "HoeScript",
     "kind" : "class",
     "protection" : "public",
-    "line" : 33,
+    "line" : 35,
     "char" : 1,
     "base" : "scripts.tool_script.ToolScript",
     "members" : [
@@ -4586,7 +4931,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 34,
+      "line" : 36,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectPS7tilemap7TileMapZC7scripts11tool_script9HoeScript",
       "originalType" : "(GameObject owner, TileMap* t)",
@@ -4600,20 +4945,20 @@
         "deco" : "PS7tilemap7TileMap"
        }
       ],
-      "endline" : 36,
+      "endline" : 38,
       "endchar" : 5
      },
      {
       "name" : "UseTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 38,
+      "line" : 40,
       "char" : 19,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZv",
-      "endline" : 69,
+      "endline" : 71,
       "endchar" : 5,
       "overrides" : [
        "scripts.tool_script.ToolScript.UseTool"
@@ -4623,7 +4968,7 @@
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 72,
+      "line" : 74,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -4639,7 +4984,7 @@
         "deco" : "PS15gameapplication15GameApplication"
        }
       ],
-      "endline" : 76,
+      "endline" : 78,
       "endchar" : 5,
       "overrides" : [
        "scripts.tool_script.ToolScript.OnCollision"
@@ -4651,7 +4996,7 @@
     "name" : "WateringCanScript",
     "kind" : "class",
     "protection" : "public",
-    "line" : 78,
+    "line" : 80,
     "char" : 1,
     "base" : "scripts.tool_script.ToolScript",
     "members" : [
@@ -4659,7 +5004,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 79,
+      "line" : 81,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectPS7tilemap7TileMapZC7scripts11tool_script17WateringCanScript",
       "originalType" : "(GameObject owner, TileMap* t)",
@@ -4673,20 +5018,20 @@
         "deco" : "PS7tilemap7TileMap"
        }
       ],
-      "endline" : 81,
+      "endline" : 83,
       "endchar" : 5
      },
      {
       "name" : "UseTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 83,
+      "line" : 85,
       "char" : 19,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZv",
-      "endline" : 114,
+      "endline" : 101,
       "endchar" : 5,
       "overrides" : [
        "scripts.tool_script.ToolScript.UseTool"
@@ -4696,7 +5041,7 @@
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 117,
+      "line" : 104,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -4712,7 +5057,7 @@
         "deco" : "PS15gameapplication15GameApplication"
        }
       ],
-      "endline" : 121,
+      "endline" : 108,
       "endchar" : 5,
       "overrides" : [
        "scripts.tool_script.ToolScript.OnCollision"

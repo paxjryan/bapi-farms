@@ -105,7 +105,6 @@ class ToolUseCommand : ICommand {
 
         auto offset = mRotationHelper.ForwardOffset(mGridSize);
         tTransform.SetPosition(sTransform.mRectangle.x + offset[0], sTransform.mRectangle.y + offset[1]);
-        writeln(mRotationHelper.mRotation);
         tTransform.RotateTo((mRotationHelper.mRotation > 90 && mRotationHelper.mRotation < 270) ? mRotationHelper.mRotation + 180 : -mRotationHelper.mRotation);
     }
 

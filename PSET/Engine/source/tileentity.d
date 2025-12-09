@@ -33,8 +33,8 @@ class TileEntity : GameObject {
         auto transform = cast(TransformComponent)GetComponent(ComponentType.TRANSFORM);
 
         // Set transform to position determined by the tile entity's row and col in the tile map
-        float worldX = ((row - mTileMap.mMapWidth/2 + 0.5) * mTileMap.mTileSize);
-        float worldY = ((col - mTileMap.mMapHeight/2 + 0.5) * mTileMap.mTileSize);
+        float worldX = ((row + 0.5) * mTileMap.mTileSize);
+        float worldY = ((col + 0.5) * mTileMap.mTileSize);
         transform.SetTransform(worldX, worldY, mTileMap.mTileSize, mTileMap.mTileSize, 0, 0);
     }
 }

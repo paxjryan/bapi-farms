@@ -131,8 +131,8 @@ struct TileMap {
     }
 
     int[] WorldToTile(float x, float y){
-        int tileX = cast(int) floor((x-mTileSize/2) / mTileSize);
-        int tileY = cast(int) floor((y+mTileSize/2) / mTileSize);
+        int tileX = cast(int) floor(x / mTileSize);
+        int tileY = cast(int) floor(y / mTileSize);
         return [tileX, tileY];
     }
 
