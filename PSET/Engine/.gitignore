@@ -4,4 +4,6 @@ docs/*
 __dummy.html
 prog_sdl
 libprog_sdl.a
+
 docs.json
+venv/
