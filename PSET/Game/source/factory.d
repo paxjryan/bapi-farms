@@ -251,5 +251,24 @@ struct Factory
         return tool;
     }
 
+    static GameObject CreateBackgroundTree(int worldX, int worldY) {
+        GameObject tree = new GameObject("backgroundTree");
+
+        // Transform
+        auto transform = new TransformComponent(tree, worldX, worldY, 128, 320);
+        tree.AddComponent!(ComponentType.TRANSFORM)(transform);
+
+        // Texture
+        auto tex = new TextureComponent(tree, mRenderer, "backgroundTreeSprite");
+        tree.AddComponent!(ComponentType.TEXTURE)(tex);
+
+        // Animation
+        auto anim = new AnimationComponent(tree, mRenderer, mScene.mCamera, "backgroundTreeAnimData");
+        tree.AddComponent!(ComponentType.ANIMATION)(anim);
+
+        mScene.AddGameObject(tree);
+        return tree;
+    }
+
 
 }

@@ -11,8 +11,8 @@
         "shroom": "./assets/sprites/shroom.bmp",
         "cow": "./assets/sprites/cow.bmp",
         "hoe": "./assets/sprites/tools.bmp",
-        "wateringCan": "./assets/sprites/tools.bmp"
-
+        "wateringCan": "./assets/sprites/tools.bmp",
+        "backgroundTree": "./assets/sprites/bckTree.bmp"
     },
     "AnimationData": {
         "background": "./assets/sprites/background.json",
@@ -24,7 +24,8 @@
         "shroom": "./assets/sprites/shroom.json",
         "cow": "./assets/sprites/cow.json",
         "hoe": "./assets/sprites/tools.json",
-        "wateringCan": "./assets/sprites/tools.json"
+        "wateringCan": "./assets/sprites/tools.json",
+        "backgroundTree": "./assets/sprites/bckTree.json"
 
     },
     "Sounds": {

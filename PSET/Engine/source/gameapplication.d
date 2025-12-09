@@ -173,8 +173,8 @@ struct GameApplication {
 
     /// Render all visual elements of the scene in order, using the painter's algorithm.
     void Render() {
-        // Set the render draw color (sky blue background)
-        SDL_SetRenderDrawColor(mRenderer,100,190,255,SDL_ALPHA_OPAQUE);
+        // Set the render draw color (forest green background)
+        SDL_SetRenderDrawColor(mRenderer,50,150,75,SDL_ALPHA_OPAQUE);
 
         // Clear the renderer each time we render
         SDL_RenderClear(mRenderer);
