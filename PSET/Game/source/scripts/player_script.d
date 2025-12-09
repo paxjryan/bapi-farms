@@ -413,7 +413,7 @@ class PlayerScript : ScriptComponent {
         mMoveDown = new MoveCommand(owner, 0, -1);
         mMoveLeft = new MoveCommand(owner, -1, 0);
         mMoveRight = new MoveCommand(owner, 1, 0);
-        mMovementHelper = new MovementHelper(owner, 2, 8, .9);
+        mMovementHelper = new MovementHelper(owner, 2, 8, .8);
 
         mRotateLeft = new RotateCommand(owner, -1);
         mRotateRight = new RotateCommand(owner, 1);
@@ -423,7 +423,6 @@ class PlayerScript : ScriptComponent {
 
         mAnimationHelper = new AnimationHelper(owner, mMovementHelper, mRotationHelper, cast(PickUpCommand)mPickUpCommand);
         mToolCommand = new ToolUseCommand(mOwner, mAnimationHelper, cast(PickUpCommand)mPickUpCommand);
-
     }
 
     override void Update(float deltaTime) {

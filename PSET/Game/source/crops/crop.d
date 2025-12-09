@@ -11,6 +11,7 @@ import component;
 import std.json;
 import bindbc.sdl;
 import components.texture_component, components.animation_component;
+import factory;
 
 enum GrowthStage {
     Seed,
@@ -43,7 +44,7 @@ class Crop : TileEntity {
         // Add multiplier to growth timer
         growthTimer += deltaTime * mGrowthMultiplier;
 
-        if (growthTimer < 3.0f) return;
+        if (growthTimer < 1.0f) return;
         growthTimer = 0.0f;
         mCurrentGrowth++;
 
@@ -85,7 +86,17 @@ class Crop : TileEntity {
         if (mStage == GrowthStage.Mature) {
             int yield = mCropType.GetYieldAmount();
             mScene.RemoveGameObject(GetID());
+            for (int i = 0; i < yield; i++) {
+                Factory.CreateFullyGrown(mCropType, mRow*mTileMap.mTileSize, mCol*mTileMap.mTileSize, 64);
+            }
+            mTileMap.SetEntityAt(mRow, mCol, null);
+            mTileMap.SetOccupied(mRow, mCol, false);
+
+            
             return yield;
+        }
+        else{
+            Damage(100);
         }
         return 0;
     }

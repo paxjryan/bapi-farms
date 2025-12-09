@@ -51,6 +51,12 @@ class HoeScript : ToolScript {
         TransformComponent trans = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
         int[] snapCoords = mTileMap.WorldToTile(trans.mRectangle.x, trans.mRectangle.y);
         
+        GameObject obj =  mTileMap.GetEntityAt(snapCoords[0], snapCoords[1]);
+        if (obj is null) return;
+        auto crop = cast(Crop) obj;
+        if (crop is null) return;
+        crop.Harvest();
+
         // float snapX = (floor(mTrans.mRectangle.x / mGridSize) * mGridSize) + mGridSize/2;
         // float snapY = (floor(mTrans.mRectangle.y / mGridSize) * mGridSize) + mGridSize/2;
 

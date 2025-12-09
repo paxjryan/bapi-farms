@@ -305,4 +305,31 @@ struct Factory
 
         return seedBag;
     }
+
+    static GameObject CreateFullyGrown(CropType type, int x, int y, int range){
+        x = x + uniform(-range, range + 1);
+        y = y + uniform(-range, range + 1);
+
+        GameObject fullyGrown = new GameObject(type.GetName());
+
+        auto transform = new TransformComponent(fullyGrown, x, y, 32, 32);
+        fullyGrown.AddComponent!(ComponentType.TRANSFORM)(transform);
+
+        auto collision = new CollisionComponent(fullyGrown, 0, 0, 32, 32);
+        fullyGrown.AddComponent!(ComponentType.COLLISION)(collision);
+            
+        auto texture = new TextureComponent(fullyGrown, mRenderer, type.GetName() ~ "Sprite");
+        fullyGrown.AddComponent!(ComponentType.TEXTURE)(texture);
+
+        auto animation = new AnimationComponent(fullyGrown, mRenderer, mScene.mCamera, type.GetName() ~ "AnimData");
+        fullyGrown.AddComponent!(ComponentType.ANIMATION)(animation);
+        animation.mCurrentAnimationName = (type.GetName() ~ "_whole");
+        
+        auto script = new PlantingScript(fullyGrown, mScene.mTileMap);
+        fullyGrown.AddComponent!(ComponentType.SCRIPT)(script);
+
+        mScene.AddGameObject(fullyGrown);
+
+        return fullyGrown;
+    }
 }
