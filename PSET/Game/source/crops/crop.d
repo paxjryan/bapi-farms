@@ -21,7 +21,7 @@ enum GrowthStage {
 
 class Crop : TileEntity {
     this(Scene s, CropType type, TileMap* tilemap, int row, int col) {
-        super("crop", tilemap, row, col);
+        super(type.GetName(), tilemap, row, col);
 
         mScene = s;
 

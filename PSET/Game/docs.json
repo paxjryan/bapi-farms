@@ -1407,20 +1407,20 @@
         "deco" : "i"
        }
       ],
-      "endline" : 76,
+      "endline" : 73,
       "endchar" : 5
      },
      {
       "name" : "CreateRandomCrop",
       "kind" : "function",
       "protection" : "public",
-      "line" : 78,
+      "line" : 75,
       "char" : 17,
       "storageClass" : [
        "static"
       ],
       "deco" : "FZC5crops4crop4Crop",
-      "endline" : 85,
+      "endline" : 82,
       "endchar" : 5
      },
      {
@@ -1428,7 +1428,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Enemy Factory Methods\n",
-      "line" : 88,
+      "line" : 85,
       "char" : 18,
       "storageClass" : [
        "static"
@@ -1440,14 +1440,14 @@
         "deco" : "C7enemies9enemytype9EnemyType"
        }
       ],
-      "endline" : 124,
+      "endline" : 121,
       "endchar" : 5
      },
      {
       "name" : "CreateEnemyAt",
       "kind" : "function",
       "protection" : "public",
-      "line" : 126,
+      "line" : 123,
       "char" : 18,
       "storageClass" : [
        "static"
@@ -1467,14 +1467,14 @@
         "deco" : "C7enemies9enemytype9EnemyType"
        }
       ],
-      "endline" : 133,
+      "endline" : 130,
       "endchar" : 5
      },
      {
       "name" : "CreateRandomEnemy",
       "kind" : "function",
       "protection" : "public",
-      "line" : 135,
+      "line" : 132,
       "char" : 18,
       "storageClass" : [
        "static"
@@ -1486,7 +1486,7 @@
         "deco" : "C10gameobject10GameObject"
        }
       ],
-      "endline" : 151,
+      "endline" : 148,
       "endchar" : 5
      },
      {
@@ -1494,7 +1494,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Player factory methods\n",
-      "line" : 154,
+      "line" : 151,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1510,14 +1510,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 189,
+      "endline" : 186,
       "endchar" : 5
      },
      {
       "name" : "CreateBlock",
       "kind" : "function",
       "protection" : "public",
-      "line" : 191,
+      "line" : 188,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1545,14 +1545,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 214,
+      "endline" : 211,
       "endchar" : 5
      },
      {
       "name" : "CreateTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 216,
+      "line" : 213,
       "char" : 17,
       "storageClass" : [
        "static"
@@ -1564,14 +1564,14 @@
         "deco" : "C5tools8tooltype8ToolType"
        }
       ],
-      "endline" : 261,
+      "endline" : 258,
       "endchar" : 5
      },
      {
       "name" : "CreateBackgroundTree",
       "kind" : "function",
       "protection" : "public",
-      "line" : 263,
+      "line" : 260,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1587,7 +1587,7 @@
         "deco" : "i"
        }
       ],
-      "endline" : 280,
+      "endline" : 277,
       "endchar" : 5
      }
     ]
@@ -1753,7 +1753,7 @@
       "deco" : "PS3sdl6render12SDL_Renderer"
      }
     ],
-    "endline" : 97,
+    "endline" : 96,
     "endchar" : 1
    }
   ]
@@ -4503,17 +4503,17 @@
         "deco" : "PC10gameobject10GameObject"
        }
       ],
-      "endline" : 484,
+      "endline" : 487,
       "endchar" : 5
      },
      {
       "name" : "CheckToolContinuedCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 486,
+      "line" : 489,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 500,
+      "endline" : 503,
       "endchar" : 5
      },
      {
@@ -4521,7 +4521,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Reduces player health\n",
-      "line" : 503,
+      "line" : 506,
       "char" : 10,
       "deco" : "FiZv",
       "parameters" : [
@@ -4530,7 +4530,7 @@
         "deco" : "i"
        }
       ],
-      "endline" : 509,
+      "endline" : 512,
       "endchar" : 5
      },
      {
@@ -4538,10 +4538,10 @@
       "kind" : "function",
       "protection" : "private",
       "comment" : "Called when player dies\n",
-      "line" : 512,
+      "line" : 515,
       "char" : 18,
       "deco" : "FZv",
-      "endline" : 515,
+      "endline" : 518,
       "endchar" : 5
      },
      {
@@ -4549,10 +4549,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Get current health\n",
-      "line" : 518,
+      "line" : 521,
       "char" : 9,
       "deco" : "FZi",
-      "endline" : 518,
+      "endline" : 521,
       "endchar" : 39
      },
      {
@@ -4560,10 +4560,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Get max health\n",
-      "line" : 521,
+      "line" : 524,
       "char" : 9,
       "deco" : "FZi",
-      "endline" : 521,
+      "endline" : 524,
       "endchar" : 45
      }
     ]
@@ -5033,7 +5033,7 @@
   "name" : "tools.tooltype",
   "kind" : "module",
   "file" : "source/tools/tooltype.d",
-  "comment" : "@file: tools/toolType.d\n@brief Represents a static tool type (data loaded from JSON)\n\nEach `ToolType` describes a specific usable tool in the game.\nThe JSON file should include fields like:\n    name\n",
+  "comment" : "@file: tools/toolType.d\n@brief Represents a static tool type (data loaded from JSON)\n\nEach `ToolType` describes a specific usable tool in the game.\nThe JSON file should include fields like:\nname\n",
   "members" : [
    {
     "name" : "std.stdio",

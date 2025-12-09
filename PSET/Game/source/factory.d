@@ -67,9 +67,6 @@ struct Factory
         anim.mCurrentAnimationName = (type.GetName() ~ "_seed");
 
         // Optionally, can add a collision component if needed for rendering/etc.
-        // Make collision slightly smaller than tile
-        auto collision = new CollisionComponent(crop, 0, 0, TILE_WIDTH-16, TILE_HEIGHT-16);
-        crop.AddComponent!(ComponentType.COLLISION)(collision);
 
         mScene.AddGameObject(crop);
         return crop;
