@@ -185,21 +185,21 @@ struct Factory
         return player;
     }
 
-    static GameObject CreateBlock(int x, int y, int w, int h){
-        GameObject block = new GameObject("block");
+    static GameObject CreateBlock(string data, int x, int y, int w, int h){
+        GameObject block = new GameObject(data);
 
         auto transform = new TransformComponent(block, x, y, w, h);
         block.AddComponent!(ComponentType.TRANSFORM)(transform);
 
         auto collision = new CollisionComponent(block, 0, 0, w, h);
         block.AddComponent!(ComponentType.COLLISION)(collision);
-
-        auto texture = new TextureComponent(block, mRenderer, "playerSprite");
+            
+        auto texture = new TextureComponent(block, mRenderer, data ~ "Sprite");
         block.AddComponent!(ComponentType.TEXTURE)(texture);
 
-        auto animation = new AnimationComponent(block, mRenderer, mScene.mCamera, "playerAnimData");
+        auto animation = new AnimationComponent(block, mRenderer, mScene.mCamera, data ~ "AnimData");
         block.AddComponent!(ComponentType.ANIMATION)(animation);
-
+    
         auto script = new BlockScript(block);
         block.AddComponent!(ComponentType.SCRIPT)(script);
 
@@ -273,6 +273,7 @@ struct Factory
         tree.AddComponent!(ComponentType.ANIMATION)(anim);
 
         mScene.AddGameObject(tree);
+        
         return tree;
     }
 

@@ -59,7 +59,7 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer) {
     foreach(i; 0.. 50) {
         Factory.CreateBackgroundTree( -(TILE_WIDTH*MAP_WIDTH/2 + cast(int)uniform(20, 100)),     cast(int)(WORLD_HEIGHT/2 - i*(WORLD_HEIGHT/50))); // left
         Factory.CreateBackgroundTree(   TILE_WIDTH*MAP_WIDTH/2 + cast(int)uniform(20, 100),      cast(int)(WORLD_HEIGHT/2 - i*(WORLD_HEIGHT/50))); // right
-    }
+    }   
 
     // ---- GUI elements ----
     UIElement menuBut = new UIButton(renderer, SDL_FRect(850, 10, 100, 50), "Menu", 36, 150);

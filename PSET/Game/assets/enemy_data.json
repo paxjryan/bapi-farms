@@ -22,7 +22,7 @@
             "plant_damage": 2,
             "player_damage": 1,
             "transZoom": "2.5",
-            "collZoom": "2.5"
+            "collZoom": "1"
         },
         {
             "name": "cow",
@@ -32,7 +32,7 @@
             "height": 6,
             "width": 6,
             "transZoom": "2",
-            "collZoom": "2"
+            "collZoom": "1.6"
 
         }
     ]

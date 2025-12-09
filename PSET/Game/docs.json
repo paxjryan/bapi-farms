@@ -1522,8 +1522,12 @@
       "storageClass" : [
        "static"
       ],
-      "deco" : "FiiiiZC10gameobject10GameObject",
+      "deco" : "FAyaiiiiZC10gameobject10GameObject",
       "parameters" : [
+       {
+        "name" : "data",
+        "deco" : "Aya"
+       },
        {
         "name" : "x",
         "deco" : "i"
@@ -1583,7 +1587,7 @@
         "deco" : "i"
        }
       ],
-      "endline" : 277,
+      "endline" : 278,
       "endchar" : 5
      }
     ]
@@ -1749,7 +1753,7 @@
       "deco" : "PS3sdl6render12SDL_Renderer"
      }
     ],
-    "endline" : 96,
+    "endline" : 97,
     "endchar" : 1
    }
   ]
