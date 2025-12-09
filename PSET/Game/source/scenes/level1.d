@@ -34,7 +34,7 @@ import scenes.menu;
 Scene MakeLevel1Scene(SDL_Renderer* renderer) {
     Scene s = new Scene("level1"); 
         
-    TileSet tileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles_final/Grass_final.bmp", 4, 4, 16, 16, 4);
+    TileSet tileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles_final/Grass.bmp", 4, 4, 16, 16, 4);
     s.mTileMap = new TileMap(tileSet, "./assets/maps/default_map.json");
 
     // Initialize factory
