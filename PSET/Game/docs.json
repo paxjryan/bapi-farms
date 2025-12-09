@@ -222,14 +222,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 38,
+      "endline" : 40,
       "endchar" : 5
      },
      {
       "name" : "UpdateGrowth",
       "kind" : "function",
       "protection" : "public",
-      "line" : 40,
+      "line" : 42,
       "char" : 10,
       "deco" : "FfZv",
       "parameters" : [
@@ -238,24 +238,45 @@
         "deco" : "f"
        }
       ],
-      "endline" : 65,
+      "endline" : 76,
+      "endchar" : 5
+     },
+     {
+      "name" : "SetTemporaryGrowthMultiplier",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 78,
+      "char" : 10,
+      "deco" : "FfiZv",
+      "parameters" : [
+       {
+        "name" : "multiplier",
+        "deco" : "f"
+       },
+       {
+        "name" : "durationTicks",
+        "deco" : "i",
+        "default" : "20"
+       }
+      ],
+      "endline" : 82,
       "endchar" : 5
      },
      {
       "name" : "Harvest",
       "kind" : "function",
       "protection" : "public",
-      "line" : 66,
+      "line" : 84,
       "char" : 9,
       "deco" : "FZi",
-      "endline" : 73,
+      "endline" : 91,
       "endchar" : 5
      },
      {
       "name" : "Damage",
       "kind" : "function",
       "protection" : "public",
-      "line" : 75,
+      "line" : 93,
       "char" : 10,
       "deco" : "FiZv",
       "parameters" : [
@@ -264,54 +285,54 @@
         "deco" : "i"
        }
       ],
-      "endline" : 80,
+      "endline" : 98,
       "endchar" : 5
      },
      {
       "name" : "GetHealth",
       "kind" : "function",
       "protection" : "public",
-      "line" : 83,
+      "line" : 100,
       "char" : 9,
       "deco" : "FZi",
-      "endline" : 83,
+      "endline" : 100,
       "endchar" : 39
      },
      {
       "name" : "GetStage",
       "kind" : "function",
       "protection" : "public",
-      "line" : 84,
+      "line" : 101,
       "char" : 17,
       "deco" : "FZE5crops4crop11GrowthStage",
-      "endline" : 84,
+      "endline" : 101,
       "endchar" : 45
      },
      {
       "name" : "GetCropType",
       "kind" : "function",
       "protection" : "public",
-      "line" : 85,
+      "line" : 102,
       "char" : 14,
       "deco" : "FZC5crops8croptype8CropType",
-      "endline" : 85,
+      "endline" : 102,
       "endchar" : 48
      },
      {
       "name" : "DebugPrint",
       "kind" : "function",
       "protection" : "public",
-      "line" : 87,
+      "line" : 104,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 92,
+      "endline" : 110,
       "endchar" : 5
      },
      {
       "name" : "mScene",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 96,
+      "line" : 113,
       "char" : 11,
       "deco" : "C5scene5Scene",
       "originalType" : "Scene",
@@ -321,7 +342,7 @@
       "name" : "mCropType",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 98,
+      "line" : 114,
       "char" : 14,
       "deco" : "C5crops8croptype8CropType",
       "originalType" : "CropType",
@@ -331,7 +352,7 @@
       "name" : "mHealth",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 100,
+      "line" : 115,
       "char" : 9,
       "deco" : "i",
       "offset" : 96
@@ -340,7 +361,7 @@
       "name" : "mX",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 101,
+      "line" : 116,
       "char" : 9,
       "deco" : "i",
       "offset" : 100
@@ -349,7 +370,7 @@
       "name" : "mY",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 101,
+      "line" : 116,
       "char" : 13,
       "deco" : "i",
       "offset" : 104
@@ -358,7 +379,7 @@
       "name" : "mStage",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 103,
+      "line" : 117,
       "char" : 17,
       "deco" : "E5crops4crop11GrowthStage",
       "offset" : 108
@@ -367,7 +388,7 @@
       "name" : "growthTimer",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 104,
+      "line" : 118,
       "char" : 11,
       "deco" : "f",
       "offset" : 112
@@ -376,10 +397,39 @@
       "name" : "mCurrentGrowth",
       "kind" : "variable",
       "protection" : "private",
-      "line" : 105,
+      "line" : 119,
       "char" : 9,
       "deco" : "i",
       "offset" : 116
+     },
+     {
+      "name" : "mGrowthMultiplier",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 121,
+      "char" : 11,
+      "deco" : "f",
+      "offset" : 120
+     },
+     {
+      "name" : "mTempMultiplierActive",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 123,
+      "char" : 10,
+      "deco" : "b",
+      "init" : "false",
+      "offset" : 124
+     },
+     {
+      "name" : "mTempMultiplierTimer",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 124,
+      "char" : 9,
+      "deco" : "i",
+      "init" : "0",
+      "offset" : 128
      }
     ]
    }
@@ -4714,10 +4764,17 @@
     "protection" : "private"
    },
    {
+    "name" : "crops.crop",
+    "kind" : "import",
+    "line" : 18,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
     "name" : "ToolScript",
     "kind" : "class",
     "protection" : "public",
-    "line" : 19,
+    "line" : 21,
     "char" : 10,
     "base" : "components.script_component.ScriptComponent",
     "members" : [
@@ -4726,7 +4783,7 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "Tilemap which this tool can be used on\n",
-      "line" : 21,
+      "line" : 23,
       "char" : 14,
       "deco" : "PS7tilemap7TileMap",
       "offset" : 24
@@ -4735,7 +4792,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 23,
+      "line" : 25,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectPS7tilemap7TileMapZC7scripts11tool_script10ToolScript",
       "originalType" : "(GameObject owner, TileMap* t)",
@@ -4749,14 +4806,14 @@
         "deco" : "PS7tilemap7TileMap"
        }
       ],
-      "endline" : 26,
+      "endline" : 28,
       "endchar" : 5
      },
      {
       "name" : "Update",
       "kind" : "function",
       "protection" : "public",
-      "line" : 28,
+      "line" : 30,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -4768,7 +4825,7 @@
         "deco" : "f"
        }
       ],
-      "endline" : 28,
+      "endline" : 30,
       "endchar" : 45,
       "overrides" : [
        "components.script_component.ScriptComponent.Update"
@@ -4778,17 +4835,17 @@
       "name" : "UseTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 30,
+      "line" : 32,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 30,
+      "endline" : 32,
       "endchar" : 22
      },
      {
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 32,
+      "line" : 34,
       "char" : 10,
       "deco" : "FPC10gameobject10GameObjectPS15gameapplication15GameApplicationZv",
       "parameters" : [
@@ -4801,7 +4858,7 @@
         "deco" : "PS15gameapplication15GameApplication"
        }
       ],
-      "endline" : 32,
+      "endline" : 34,
       "endchar" : 64
      }
     ]
@@ -4810,7 +4867,7 @@
     "name" : "HoeScript",
     "kind" : "class",
     "protection" : "public",
-    "line" : 35,
+    "line" : 37,
     "char" : 1,
     "base" : "scripts.tool_script.ToolScript",
     "members" : [
@@ -4818,7 +4875,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 36,
+      "line" : 38,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectPS7tilemap7TileMapZC7scripts11tool_script9HoeScript",
       "originalType" : "(GameObject owner, TileMap* t)",
@@ -4832,20 +4889,20 @@
         "deco" : "PS7tilemap7TileMap"
        }
       ],
-      "endline" : 38,
+      "endline" : 40,
       "endchar" : 5
      },
      {
       "name" : "UseTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 40,
+      "line" : 42,
       "char" : 19,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZv",
-      "endline" : 71,
+      "endline" : 73,
       "endchar" : 5,
       "overrides" : [
        "scripts.tool_script.ToolScript.UseTool"
@@ -4855,7 +4912,7 @@
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 74,
+      "line" : 76,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -4871,7 +4928,7 @@
         "deco" : "PS15gameapplication15GameApplication"
        }
       ],
-      "endline" : 78,
+      "endline" : 80,
       "endchar" : 5,
       "overrides" : [
        "scripts.tool_script.ToolScript.OnCollision"
@@ -4883,7 +4940,7 @@
     "name" : "WateringCanScript",
     "kind" : "class",
     "protection" : "public",
-    "line" : 80,
+    "line" : 82,
     "char" : 1,
     "base" : "scripts.tool_script.ToolScript",
     "members" : [
@@ -4891,7 +4948,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 81,
+      "line" : 83,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectPS7tilemap7TileMapZC7scripts11tool_script17WateringCanScript",
       "originalType" : "(GameObject owner, TileMap* t)",
@@ -4905,20 +4962,20 @@
         "deco" : "PS7tilemap7TileMap"
        }
       ],
-      "endline" : 83,
+      "endline" : 85,
       "endchar" : 5
      },
      {
       "name" : "UseTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 85,
+      "line" : 87,
       "char" : 19,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZv",
-      "endline" : 100,
+      "endline" : 106,
       "endchar" : 5,
       "overrides" : [
        "scripts.tool_script.ToolScript.UseTool"
@@ -4928,7 +4985,7 @@
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 103,
+      "line" : 109,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -4944,7 +5001,7 @@
         "deco" : "PS15gameapplication15GameApplication"
        }
       ],
-      "endline" : 107,
+      "endline" : 113,
       "endchar" : 5,
       "overrides" : [
        "scripts.tool_script.ToolScript.OnCollision"
@@ -4956,7 +5013,7 @@
     "name" : "PlantingScript",
     "kind" : "class",
     "protection" : "public",
-    "line" : 110,
+    "line" : 116,
     "char" : 1,
     "base" : "scripts.tool_script.ToolScript",
     "members" : [
@@ -4964,7 +5021,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 111,
+      "line" : 117,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectPS7tilemap7TileMapZC7scripts11tool_script14PlantingScript",
       "originalType" : "(GameObject owner, TileMap* t)",
@@ -4978,20 +5035,20 @@
         "deco" : "PS7tilemap7TileMap"
        }
       ],
-      "endline" : 113,
+      "endline" : 119,
       "endchar" : 5
      },
      {
       "name" : "UseTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 115,
+      "line" : 121,
       "char" : 19,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZv",
-      "endline" : 133,
+      "endline" : 139,
       "endchar" : 5,
       "overrides" : [
        "scripts.tool_script.ToolScript.UseTool"
@@ -5001,7 +5058,7 @@
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 136,
+      "line" : 142,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -5017,7 +5074,7 @@
         "deco" : "PS15gameapplication15GameApplication"
        }
       ],
-      "endline" : 141,
+      "endline" : 147,
       "endchar" : 5,
       "overrides" : [
        "scripts.tool_script.ToolScript.OnCollision"

@@ -51,13 +51,13 @@ struct Factory
     /// Crop Factory Methods
     static Crop CreateCrop(CropType type, int row, int col)
     {
-        writeln("brokeHere");
+        writeln("worked");
         // can't double plant
         if (!mScene.mTileMap.IsInBounds(row, col) || mScene.mTileMap.IsOccupied(row, col)) return null;
-        writeln("brokeHere");
-        mScene.mTileMap.SetOccupied(row, col, true);
 
         auto crop = new Crop(mScene, type, mScene.mTileMap, row, col);
+        mScene.mTileMap.SetEntityAt(row, col, crop);
+        writeln("worked");
 
         // Texture component
         auto tex = new TextureComponent(crop, mRenderer, type.GetName() ~ "Sprite");

@@ -84,9 +84,9 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer) {
     //     Factory.CreateRandomCrop();
     // }
     // Spawn 5 random enemies
-    foreach(i; 0 .. 5) {
-        Factory.CreateRandomEnemy(player);
-    }
+    // foreach(i; 0 .. 5) {
+    //     Factory.CreateRandomEnemy(player);
+    // }
     // Spawn each tool type
     foreach (toolType; Factory.mToolTypes) {
         Factory.CreateTool(toolType, 100);

@@ -33,14 +33,17 @@ class Crop : TileEntity {
         mStage = GrowthStage.Seed;
         growthTimer = 0.0f;
 
+        mGrowthMultiplier = 1;
+
         auto cropScript = new CropScript(this);
         AddComponent!(ComponentType.SCRIPT)(cropScript);
     }
 
     void UpdateGrowth(float deltaTime) {
-        // Enforce growth to accumulate every second
-        growthTimer += deltaTime;
-        if (growthTimer < 2.0f) return;
+        // Add multiplier to growth timer
+        growthTimer += deltaTime * mGrowthMultiplier;
+
+        if (growthTimer < 3.0f) return;
         growthTimer = 0.0f;
         mCurrentGrowth++;
 
@@ -62,7 +65,22 @@ class Crop : TileEntity {
             case GrowthStage.Mature: stageName = "mature"; break;
         }
         anim.PlayAnimSequence(mCropType.GetName()~"_"~stageName);
+
+        if (mTempMultiplierActive) {
+            mTempMultiplierTimer -= 1;
+            if (mTempMultiplierTimer <= 0) {
+                mGrowthMultiplier = mGrowthMultiplier;
+                mTempMultiplierActive = false;
+            }
+        }
     }
+
+    void SetTemporaryGrowthMultiplier(float multiplier, int durationTicks = 20) {
+        mGrowthMultiplier = multiplier;
+        mTempMultiplierTimer = durationTicks;
+        mTempMultiplierActive = true;
+    }
+
     int Harvest() {
         if (mStage == GrowthStage.Mature) {
             int yield = mCropType.GetYieldAmount();
@@ -79,7 +97,6 @@ class Crop : TileEntity {
         }
     }
 
-
     int GetHealth() { return mHealth; }
     GrowthStage GetStage() { return mStage; }
     CropType GetCropType() { return mCropType; }
@@ -88,19 +105,21 @@ class Crop : TileEntity {
         writeln("Crop Instance at (", mX, ", ", mY, ")",
                 " type: ", mCropType.GetName(),
                 " growth: ", mCurrentGrowth, "/", mCropType.GetGrowthTime(),
-                " stage: ", mStage);
+                " stage: ", mStage,
+                " multiplier: ", mGrowthMultiplier);
     }
-    
+
     private:
-    // reference to Scene (for removing self when harvested or damaged)
     Scene mScene;
-
     CropType mCropType;
-
     int mHealth;
     int mX, mY;
-    
     GrowthStage mStage;
     float growthTimer;
     int mCurrentGrowth;
+
+    float mGrowthMultiplier;
+
+    bool mTempMultiplierActive = false;
+    int mTempMultiplierTimer = 0;
 }

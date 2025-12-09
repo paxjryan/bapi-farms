@@ -15,6 +15,8 @@ import tilemap;
 import factory;
 
 import crops.croptype;
+import crops.crop;
+
 
 abstract class ToolScript : ScriptComponent {
     /// Tilemap which this tool can be used on
@@ -95,8 +97,12 @@ class WateringCanScript : ToolScript {
         int[] snapCoords = mTileMap.WorldToTile(trans.mRectangle.x, trans.mRectangle.y);
         
         // create a random crop in the square being watered
-        import std.random;
-        Factory.CreateCrop(Factory.mCropTypes[uniform(0, Factory.mCropTypes.length)], snapCoords[0], snapCoords[1]);
+        GameObject obj =  mTileMap.GetEntityAt(snapCoords[0], snapCoords[1]);
+        if (obj is null) return;
+        auto crop = cast(Crop) obj;
+        if (crop is null) return;
+        crop.SetTemporaryGrowthMultiplier(5);
+
     }
 
 

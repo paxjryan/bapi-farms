@@ -105,6 +105,8 @@ struct TileMap {
 
     /// 2d array to hold which tile is in each tile map slot
     Tile[MAP_WIDTH][MAP_HEIGHT] mMap;
+
+    GameObject[MAP_WIDTH][MAP_HEIGHT] mGameObjectMap;
     
     int mTileSize;
     /// 2d array to hold whether a tile is already occupied by a game object
@@ -205,6 +207,21 @@ struct TileMap {
         int tileY = cast(int) floor(y / TILE_HEIGHT);
         return [tileX, tileY];
     }
+    GameObject GetEntityAt(int row, int col) {
+        if (!IsInBounds(row, col)) return null;
+        int correctedRow = row + MAP_WIDTH / 2;
+        int correctedCol = col + MAP_HEIGHT / 2;
+        return mGameObjectMap[correctedRow][correctedCol];
+    }
+
+    void SetEntityAt(int row, int col, GameObject obj) {
+        if (!IsInBounds(row, col)) return;
+        int correctedRow = row + MAP_WIDTH / 2;
+        int correctedCol = col + MAP_HEIGHT / 2;
+        mGameObjectMap[correctedRow][correctedCol] = obj;
+        SetOccupied(row, col, true);
+    }
+
 
     /// Save the tile map to a JSON file
     void SaveToJson(string filepath) {
