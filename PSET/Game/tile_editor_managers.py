@@ -140,30 +140,6 @@ class TilesheetManager:
     def clear_cache(cls):
         """Clear the tilesheet cache"""
         cls._cache.clear()
-    
-    @classmethod
-    def get_icon(cls, filepath: Path, row: int, col: int, size: int = 24) -> Optional[QPixmap]:
-        """Extract an icon from the spritesheet at the given row and column."""
-        iconsheet = cls.load_iconsheet(filepath)
-        if iconsheet is None or iconsheet.isNull():
-            return None
-        
-        src_x = col * cls.ICON_SIZE
-        src_y = row * cls.ICON_SIZE
-        src_rect = QRect(src_x, src_y, cls.ICON_SIZE, cls.ICON_SIZE)
-        
-        icon = iconsheet.copy(src_rect)
-        
-        if size != cls.ICON_SIZE:
-            icon = icon.scaled(size, size, Qt.AspectRatioMode.KeepAspectRatio, 
-                              Qt.TransformationMode.SmoothTransformation)
-        
-        return icon
-    
-    @classmethod
-    def clear_cache(cls):
-        """Clear the iconsheet cache"""
-        cls._iconsheet_cache = None
 
 
 class MapFileManager:
