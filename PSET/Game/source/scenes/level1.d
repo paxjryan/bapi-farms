@@ -31,8 +31,8 @@ import tools.tooltype;
 
 import scenes.menu;
 
-Scene MakeLevel1Scene(SDL_Renderer* renderer) {
-    Scene s = new Scene("level1"); 
+Scene MakeLevel1Scene(SDL_Renderer* renderer, GameApplication* gameApp) {
+    Scene s = new Scene("level1", gameApp); 
         
     // Load all tilesets
     TileSet grassTileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles_final/Grass.bmp", 4, 4, 16, 16);
@@ -62,9 +62,9 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer) {
     }
 
     // ---- GUI elements ----
-    UIElement menuBut = new UIButton(renderer, SDL_FRect(850, 10, 100, 50), "Menu", 36, 150);
-    menuBut.SetOnClickHandler(&GotoMenu);
-    s.mUIElements ~= menuBut;
+    // UIElement menuBut = new UIButton(renderer, SDL_FRect(850, 10, 100, 50), "Menu", 36, 150);
+    // menuBut.SetOnClickHandler(&GotoMenu);
+    // s.mUIElements ~= menuBut;
 
     UIElement healthLabel = new UIElement(renderer, SDL_Color(0, 0, 0, 100), SDL_FRect(25, 25, 100, 30));
     healthLabel.SetUIElementText("Health:", SDL_Color(255, 255, 255, 255), ResourceManager.LoadFontResource("scoreFont", 36), SDL_FRect(30, 25, 90, 30));
@@ -85,6 +85,9 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer) {
         Factory.CreateRandomEnemy(player);
     }
     // Spawn each tool type
+
+    // Hide the mouse cursor
+    SDL_HideCursor();
        
     return s;
 }

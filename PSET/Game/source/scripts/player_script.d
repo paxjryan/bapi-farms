@@ -13,6 +13,7 @@ import bindbc.sdl;
 
 import gameapplication, gameobject, inputmanager;
 import scene;
+import scenes.menu;
 import component;
 import components;
 import engine_config;
@@ -158,6 +159,20 @@ class ToolUseCommand : ICommand {
                 break;
             }
         }
+    }
+}
+
+class OpenMenuCommand : ICommand {
+    GameObject mPlayer;
+    Scene mScene;
+
+    this(GameObject player, Scene scene) {
+        mPlayer = player;
+        mScene = scene;
+    }
+
+    override void Execute() {
+        GotoMenu(mScene.mGameApp);
     }
 }
 
@@ -404,9 +419,12 @@ class PlayerInputHandler {
             mToolGrabTimer = mToolGrabCooldown;
         }
         
-        if (InputManager.IsPressed(SDL_SCANCODE_SPACE) && mToolUseTimer <= 0) {
+        if (InputManager.MouseIsClicked() && mToolUseTimer <= 0) {
             commands ~= mPlayer.mToolCommand;
             mToolUseTimer = mToolUseCoolDown;
+        }
+        if (InputManager.IsPressed(SDL_SCANCODE_ESCAPE)) {
+            commands ~= mPlayer.mOpenMenuCommand;
         }
         return commands;
     }
@@ -425,6 +443,8 @@ class PlayerScript : ScriptComponent {
 
     ICommand mPickUpCommand;
 
+    ICommand mOpenMenuCommand;
+
     PlayerInputHandler mInputHandler;
     MovementHelper mMovementHelper;
     RotationHelper mRotationHelper;
@@ -432,8 +452,10 @@ class PlayerScript : ScriptComponent {
 
     GameObject mPickupable = null;
 
-    private int mHealth = 990;
+    private int mHealth = 1000;
     private int mMaxHealth = 1000;
+    private int mDamageCooldown = 0;
+    private int mDamageCooldownLength = 60;
 
     this(GameObject owner, Scene scene) {
         super(owner);
@@ -454,6 +476,7 @@ class PlayerScript : ScriptComponent {
 
         mAnimationHelper = new AnimationHelper(owner, mMovementHelper, mRotationHelper, cast(PickUpCommand)mPickUpCommand);
         mToolCommand = new ToolUseCommand(mOwner, mAnimationHelper, cast(PickUpCommand)mPickUpCommand);
+        mOpenMenuCommand = new OpenMenuCommand(mOwner, scene);
     }
     override void Update(float deltaTime) {
         if ((cast(PickUpCommand) mPickUpCommand).mPicked !is null){
@@ -486,7 +509,10 @@ class PlayerScript : ScriptComponent {
             if (tool !is null){
                 tool.Execute();
             }
-
+            OpenMenuCommand menuCmd = cast(OpenMenuCommand) command;
+            if (menuCmd !is null){
+                menuCmd.Execute();
+            }
 
         }
 
@@ -500,6 +526,8 @@ class PlayerScript : ScriptComponent {
         if (mPickupable !is null) {
             CheckToolContinuedCollision();
         }
+
+        if (mDamageCooldown > 0) mDamageCooldown--;
     }
 
 
@@ -507,9 +535,9 @@ class PlayerScript : ScriptComponent {
         if (other is null) return;
 
         auto enemyPtr = cast(Enemy*) other;
-        if (enemyPtr !is null && enemyPtr.GetType() == "enemy" && 
+        if (enemyPtr !is null && enemyPtr.GetType() == "enemy" && mDamageCooldown <= 0 &&
                 (enemyPtr.GetEnemyType.GetMobType == MobType.Hostile || enemyPtr.GetEnemyType.GetMobType == MobType.Bothersome) ) {
-            TakeDamage(1);
+            TakeDamage(50);
             return;
         }
         if (other.GetType() == "block" ||other.GetType() == "invis") return;
@@ -535,6 +563,7 @@ class PlayerScript : ScriptComponent {
     /// Reduces player health
     void TakeDamage(int dmg) {
         mHealth -= dmg;
+        mDamageCooldown = mDamageCooldownLength;
         if (mHealth <= 0) {
             mHealth = 0;
             OnDeath();

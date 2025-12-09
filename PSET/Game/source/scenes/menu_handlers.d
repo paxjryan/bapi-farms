@@ -31,7 +31,7 @@ void function(void*)[string] getMenuHandlers() {
 
 void GotoLevel1(void* app) {
     GameApplication* gameApp = cast(GameApplication*) app;
-    Scene firstScene = MakeLevel1Scene(gameApp.mRenderer);
+    Scene firstScene = MakeLevel1Scene(gameApp.mRenderer, gameApp);
     gameApp.SetActiveScene(firstScene);
 }
 

@@ -15,7 +15,7 @@ import scenes.menu;
 void main()
 {
 	GameApplication app = GameApplication("Farming sim");
-	Scene firstScene = MakeMenuScene(app.mRenderer);
+	Scene firstScene = MakeMenuScene(app.mRenderer, &app);
 	app.SetActiveScene(firstScene);
 
 	app.RunLoop();
