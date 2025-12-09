@@ -22,6 +22,10 @@
 		"hoe_side": [43],
 		"hoe_down": [49],
 		"hoe_up": [55],
+		"axe_side": [43],
+		"axe_down": [49],
+		"axe_up": [55],
+
 		"wateringCan_side": [64],
 		"wateringCan_down": [70],
 		"wateringCan_up": [76]

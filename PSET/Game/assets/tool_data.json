@@ -10,6 +10,11 @@
             "name": "wateringCan",
             "offsetX": 0,
             "offsetY": 0
+        },
+        {
+            "name": "axe",
+            "offsetX": 0,
+            "offsetY": 0
         }
     ]
 }

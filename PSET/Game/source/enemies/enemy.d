@@ -40,7 +40,7 @@ class Enemy : GameObject {
 
     void TakeDamage(int dmg) {
         if (mEnemyType.GetHealth() == 0) return; // invulnerable
-
+        writeln("AMHIT");
         mHealth -= dmg;
 
         if (mHealth <= 0) {

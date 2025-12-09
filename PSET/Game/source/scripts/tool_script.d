@@ -17,6 +17,8 @@ import factory;
 import crops.croptype;
 import crops.crop;
 
+import enemies.enemytype;
+import enemies.enemy;
 
 abstract class ToolScript : ScriptComponent {
     /// Tilemap which this tool can be used on
@@ -31,7 +33,7 @@ abstract class ToolScript : ScriptComponent {
     
     void UseTool() { }
 
-    void OnCollision(GameObject* other, GameApplication* app) {}
+    void OnCollision(GameObject* other) {}
 }
 
 class HoeScript : ToolScript {
@@ -79,7 +81,7 @@ class HoeScript : ToolScript {
     }
 
 
-    override void OnCollision(GameObject* other, GameApplication* app){
+    override void OnCollision(GameObject* other){
         if (other.GetType() == "player"){
 
         }
@@ -112,9 +114,57 @@ class WateringCanScript : ToolScript {
     }
 
 
-    override void OnCollision(GameObject* other, GameApplication* app){
+    override void OnCollision(GameObject* other){
         if (other.GetType() == "player"){
 
+        }
+    }
+}
+class AxeScript : ToolScript {
+    Enemy mEnemy;
+
+    this(GameObject owner, TileMap* t) {
+        super(owner, t);
+    }
+
+    override void UseTool() {
+        if (mEnemy is null) return;
+        CheckToolContinuedCollision();
+        if (mEnemy is null) return;
+        mEnemy.TakeDamage(100);
+    }
+    override void Update(){
+        CheckToolContinuedCollision();
+    }
+
+    override void OnCollision(GameObject* other) {
+        if (other is null) return;
+
+        auto enemyPtr = cast(Enemy*) other;
+        if (enemyPtr !is null &&
+            enemyPtr.GetType() == "enemy" &&
+            (enemyPtr.GetEnemyType().GetMobType() == MobType.Hostile ||
+             enemyPtr.GetEnemyType().GetMobType() == MobType.Bothersome)) {
+
+            mEnemy = *enemyPtr;
+            return;
+        }
+    }
+
+    void CheckToolContinuedCollision() {
+        auto axeComp = cast(CollisionComponent) mOwner.GetComponent(ComponentType.COLLISION);
+        if (mEnemy is null) return;
+        auto enemyComp = cast(CollisionComponent) mEnemy.GetComponent(ComponentType.COLLISION);
+
+        if (axeComp !is null && enemyComp !is null) {
+            SDL_FRect axeBox = axeComp.GetHitbox();
+            SDL_FRect enemyBox = enemyComp.GetHitbox();
+
+            if (!SDL_HasRectIntersectionFloat(&axeBox, &enemyBox)) {
+                mEnemy = null;
+            }
+        } else {
+            mEnemy = null;
         }
     }
 }
@@ -145,7 +195,7 @@ class PlantingScript : ToolScript {
     }
 
 
-    override void OnCollision(GameObject* other, GameApplication* app){
+    override void OnCollision(GameObject* other){
         if (other.GetType() == "player"){
 
         }

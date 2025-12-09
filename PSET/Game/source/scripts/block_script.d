@@ -22,6 +22,7 @@ class BlockScript : ScriptComponent {
     }
 
     void OnCollision(GameObject* other) {
+        if (other.GetType() == "invis" || other.GetType() == "block") return;
         auto otherTransform = cast(TransformComponent)other.GetComponent(ComponentType.TRANSFORM);
         if (otherTransform is null) return;
 
@@ -35,7 +36,7 @@ class BlockScript : ScriptComponent {
         float overlapX = (ownerHit.w / 2 + otherHit.w / 2) - abs(ownerHit.x - otherHit.x);
         float overlapY = (ownerHit.h / 2 + otherHit.h / 2) - abs(ownerHit.y - otherHit.y);
 
-        if (overlapX < overlapY) {
+        if (overlapX <= overlapY) {
             if (otherHit.x > ownerHit.x) {
                 otherTransform.SetXPosition(ownerHit.x + ownerHit.w / 2 + otherHit.w / 2);
             } else {

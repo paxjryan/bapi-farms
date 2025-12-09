@@ -51,13 +51,11 @@ struct Factory
     /// Crop Factory Methods
     static Crop CreateCrop(CropType type, int row, int col)
     {
-        writeln("worked");
         // can't double plant
         if (!mScene.mTileMap.IsInBounds(row, col) || mScene.mTileMap.IsOccupied(row, col)) return null;
 
         auto crop = new Crop(mScene, type, mScene.mTileMap, row, col);
         mScene.mTileMap.SetEntityAt(row, col, crop);
-        writeln("worked");
 
         // Texture component
         auto tex = new TextureComponent(crop, mRenderer, type.GetName() ~ "Sprite");
@@ -212,12 +210,27 @@ struct Factory
         return block;
     }
 
-    static Tool CreateTool(ToolType type, int range){
-        auto tool = new Tool(type);
+    static GameObject CreateInvisBlock(string data, int x, int y, int w, int h){
+        GameObject block = new GameObject(data);
 
-        // Transform
-        int x = uniform(-range, range + 1);
-        int y = uniform(-range, range + 1);
+        auto transform = new TransformComponent(block, x, y, w, h);
+        block.AddComponent!(ComponentType.TRANSFORM)(transform);
+
+        auto collision = new CollisionComponent(block, 0, 0, w, h);
+        block.AddComponent!(ComponentType.COLLISION)(collision);
+
+        auto script = new BlockScript(block);
+        block.AddComponent!(ComponentType.SCRIPT)(script);
+
+        collision.SetCollideHandler((other, _) { script.OnCollision(other); });
+        
+        mScene.AddGameObject(block);
+
+        return block;
+    }
+
+    static Tool CreateTool(ToolType type, int x, int y){
+        auto tool = new Tool(type);
 
         auto transform = new TransformComponent(tool, x, y, 128, 128);
         tool.AddComponent!(ComponentType.TRANSFORM)(transform);
@@ -245,16 +258,23 @@ struct Factory
             case "wateringCan":
                 script = new WateringCanScript(tool, mScene.mTileMap);
                 break;
+            
+            case "axe":
+                script = new AxeScript(tool, mScene.mTileMap);
+                break;
 
             default:
                 writeln("WARNING: No script found for tool: ", type.GetName());
                 break;
         }
 
-        if (script !is null)
-            tool.AddComponent!(ComponentType.SCRIPT)(script);
+        auto toolScript = cast(ToolScript) script;
 
-        // Add to scene
+        if (toolScript !is null) {
+            tool.AddComponent!(ComponentType.SCRIPT)(toolScript);
+            collision.SetCollideHandler((other, _) { toolScript.OnCollision(other); });
+        }
+
         mScene.AddGameObject(tool);
         return tool;
     }
@@ -279,9 +299,7 @@ struct Factory
         return tree;
     }
 
-    static GameObject CreatePlanteable(CropType type, int range){
-        int x = uniform(-range, range + 1);
-        int y = uniform(-range, range + 1);
+    static GameObject CreatePlanteable(CropType type, int x, int y){
 
         GameObject seedBag = new GameObject(type.GetName());
 

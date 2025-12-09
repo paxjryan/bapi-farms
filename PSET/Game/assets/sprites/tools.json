@@ -9,8 +9,8 @@
   	"frames": {
     	"idle": [0],
 		"hoe": [42],
-		"wateringCan": [60]
-
+		"wateringCan": [60],
+		"axe": [6]
   	}
 }
 

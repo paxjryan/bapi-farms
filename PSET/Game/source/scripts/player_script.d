@@ -77,7 +77,6 @@ class PickUpCommand : ICommand {
         if (mStoreTimer == 0) {
             if (mPicked !is null) {
                 string typeName = mPicked.GetType();
-                writeln(typeName);
                 mInventory[typeName] += 1;
                 writeln(mInventory);
                 mScene.RemoveGameObject(mPicked.GetID());
@@ -513,6 +512,7 @@ class PlayerScript : ScriptComponent {
             TakeDamage(1);
             return;
         }
+        if (other.GetType() == "block" ||other.GetType() == "invis") return;
         mPickupable = *other;
     }
 

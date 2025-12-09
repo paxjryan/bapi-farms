@@ -78,22 +78,39 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer) {
     
     // ---- Players, enemies, and tools ----
     GameObject player = Factory.CreatePlayer(playerHealth, 200);
+    FillRequiredObjects(s);
 
-    // Spawn 10 random crops
-    // foreach(i; 0 .. 10) {
-    //     Factory.CreateRandomCrop();
-    // }
     // Spawn 5 random enemies
-    // foreach(i; 0 .. 5) {
-    //     Factory.CreateRandomEnemy(player);
-    // }
+    foreach(i; 0 .. 5) {
+        Factory.CreateRandomEnemy(player);
+    }
     // Spawn each tool type
-    foreach (toolType; Factory.mToolTypes) {
-        Factory.CreateTool(toolType, 200);
-    }    
-    foreach (plantType; Factory.mCropTypes) {
-        Factory.CreatePlanteable(plantType, 200);
-    }    
-
+       
     return s;
+}
+
+void FillRequiredObjects(Scene s){
+    int toolIndex = 0;
+    int plantIndex = 0;
+
+    for (int x = 0; x < s.mTileMap.mMapWidth; x++) {
+        for (int y = 0; y < s.mTileMap.mMapHeight; y++) {
+            TileType type = s.mTileMap.mMap[x][y].tileType;
+            int worldX = (x - MAP_WIDTH/2) * s.mTileMap.mTileSize;
+            int worldY = -(y - MAP_HEIGHT/2) * s.mTileMap.mTileSize;
+
+            if (type == TileType.water) {
+                auto block = Factory.CreateInvisBlock("invis", worldX, worldY, s.mTileMap.mTileSize, s.mTileMap.mTileSize);
+                s.mTileMap.SetEntityAt(x, y, block);
+            } else if ((type == TileType.dirt || type == TileType.grass) && (y > s.mTileMap.mMapHeight/4 && x > s.mTileMap.mMapWidth/4)) {
+                if (toolIndex < Factory.mToolTypes.length) {
+                    auto tool = Factory.CreateTool(Factory.mToolTypes[toolIndex], worldX, worldY);
+                    toolIndex++;
+                } else if (plantIndex < Factory.mCropTypes.length) {
+                    auto crop = Factory.CreatePlanteable(Factory.mCropTypes[plantIndex], worldX, worldY);
+                    plantIndex++;
+                }
+            }
+        }
+    }
 }
