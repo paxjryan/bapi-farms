@@ -277,7 +277,7 @@ class AnimationHelper {
         anim.SetFlipMode(flip);
 
         mPendingToolAnim = toolName ~ "_" ~ direction;
-        mToolCooldown = 15;
+        mToolCooldown = 10;
 
         anim.PlayAnimSequence(mPendingToolAnim);
 
