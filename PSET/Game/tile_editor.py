@@ -671,15 +671,15 @@ class TileEditorWindow(QMainWindow):
         # Set application-wide style
         self.setStyleSheet("""
             QMainWindow {
-                background-color: #f5f0e8;
+                background-color: #E4D7A1;
             }
             QGroupBox {
                 font-weight: bold;
-                border: 2px solid #8b7355;
+                border: 2px solid #5a4a3a;
                 border-radius: 8px;
                 margin-top: 10px;
                 padding-top: 15px;
-                background-color: #fff8f0;
+                background-color: #8b7355;
             }
             QGroupBox::title {
                 subcontrol-origin: margin;
@@ -730,9 +730,8 @@ class TileEditorWindow(QMainWindow):
         title_frame.setMaximumHeight(50)  # Limit the height to make it thinner
         title_frame.setStyleSheet("""
             QFrame {
-                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #098b40, stop:1 #098b40);
-                border: 3px solid #8b7355;
+                background: #3E8948;
+                border: 3px solid #5a4a3a;
                 border-radius: 10px;
                 padding: 3px;
             }
@@ -814,7 +813,7 @@ class TileEditorWindow(QMainWindow):
         panel.setFixedWidth(280)
         panel.setStyleSheet("""
             QWidget {
-                background-color: #f5f0e8;
+                background-color: #E4D7A1;
             }
         """)
         layout = QVBoxLayout()
@@ -865,7 +864,7 @@ class TileEditorWindow(QMainWindow):
         tool_layout.addWidget(self.dirt_btn)
         
         # Grass tool button with farm theme
-        self.grass_btn = QPushButton("Plant Grass")
+        self.grass_btn = QPushButton("Grass")
         self.grass_btn.setCheckable(True)
         self.grass_btn.clicked.connect(lambda: self._set_tool(Tool.GRASS))
         self.grass_btn.setMinimumHeight(50)
@@ -992,28 +991,29 @@ class TileEditorWindow(QMainWindow):
         self.erase_btn.setStyleSheet("""
             QPushButton {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #cd853f, stop:1 #a0522d);
+                    stop:0 #c85a4a, stop:1 #b84a3a);
                 color: white;
                 font-weight: bold;
                 font-size: 14px;
                 padding: 12px;
                 padding-left: 45px;
-                border: 3px solid #8b4513;
+                border: 3px solid #a83a2a;
                 border-radius: 8px;
                 text-align: left;
             }
             QPushButton:hover {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #dd954f, stop:1 #b0623d);
+                    stop:0 #d86a5a, stop:1 #c85a4a);
+                border: 3px solid #b84a3a;
             }
             QPushButton:checked {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #a0522d, stop:1 #8b4513);
-                border: 4px solid #6b3413;
+                    stop:0 #b84a3a, stop:1 #a83a2a);
+                border: 4px solid #983a1a;
             }
             QPushButton:pressed {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #8b4513, stop:1 #6b3413);
+                    stop:0 #a83a2a, stop:1 #983a1a);
             }
         """)
         tool_layout.addWidget(self.erase_btn)
@@ -1026,9 +1026,9 @@ class TileEditorWindow(QMainWindow):
         file_layout.setSpacing(10)
         file_group.setLayout(file_layout)
         
-        # Load button
+        # Load button - Golden wheat/harvest theme
         load_btn = QPushButton("Load Map")
-        load_btn.setMinimumHeight(40)
+        load_btn.setMinimumHeight(45)
         load_btn.clicked.connect(self._load_map_dialog)
         load_btn.setStyleSheet("""
             QPushButton {
@@ -1036,23 +1036,26 @@ class TileEditorWindow(QMainWindow):
                     stop:0 #cd853f, stop:1 #a0522d);
                 color: white;
                 font-weight: bold;
-                border: 2px solid #3572a5;
-                border-radius: 6px;
+                font-size: 14px;
+                padding: 10px 15px;
+                border: 3px solid #8b4513;
+                border-radius: 8px;
             }
             QPushButton:hover {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #97deeb, stop:1 #5682c4);
+                    stop:0 #dd954f, stop:1 #b0623d);
+                border: 3px solid #9b5533;
             }
             QPushButton:pressed {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #6798c4, stop:1 #3572a5);
+                    stop:0 #a0522d, stop:1 #8b4513);
+                border: 3px solid #6b3413;
             }
         """)
         file_layout.addWidget(load_btn)
         
-        # Save button
         save_btn = QPushButton("Save Map")
-        save_btn.setMinimumHeight(40)
+        save_btn.setMinimumHeight(45)
         save_btn.clicked.connect(self._save_map_dialog)
         save_btn.setStyleSheet("""
             QPushButton {
@@ -1060,23 +1063,27 @@ class TileEditorWindow(QMainWindow):
                     stop:0 #cd853f, stop:1 #a0522d);
                 color: white;
                 font-weight: bold;
-                border: 2px solid #228b22;
-                border-radius: 6px;
+                font-size: 14px;
+                padding: 10px 15px;
+                border: 3px solid #8b4513;
+                border-radius: 8px;
             }
             QPushButton:hover {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #cd853f, stop:1 #a0522d);
+                    stop:0 #dd954f, stop:1 #b0623d);
+                border: 3px solid #9b5533;
             }
             QPushButton:pressed {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #70ce70, stop:1 #228b22);
+                    stop:0 #a0522d, stop:1 #8b4513);
+                border: 3px solid #6b3413;
             }
         """)
         file_layout.addWidget(save_btn)
         
-        # Save As button
+        # Save As button - Warm terracotta/barn red theme
         save_as_btn = QPushButton("Save As...")
-        save_as_btn.setMinimumHeight(40)
+        save_as_btn.setMinimumHeight(45)
         save_as_btn.clicked.connect(self._save_as_map_dialog)
         save_as_btn.setStyleSheet("""
             QPushButton {
@@ -1084,16 +1091,20 @@ class TileEditorWindow(QMainWindow):
                     stop:0 #cd853f, stop:1 #a0522d);
                 color: white;
                 font-weight: bold;
-                border: 2px solid #9932cc;
-                border-radius: 6px;
+                font-size: 14px;
+                padding: 10px 15px;
+                border: 3px solid #8b4513;
+                border-radius: 8px;
             }
             QPushButton:hover {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #eda0ed, stop:1 #ca65e3);
+                    stop:0 #dd954f, stop:1 #b0623d);
+                border: 3px solid #9b5533;
             }
             QPushButton:pressed {
                 background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
-                    stop:0 #bd80bd, stop:1 #9932cc);
+                    stop:0 #a0522d, stop:1 #8b4513);
+                border: 3px solid #6b3413;
             }
         """)
         file_layout.addWidget(save_as_btn)
@@ -1114,7 +1125,7 @@ class TileEditorWindow(QMainWindow):
         instructions.setStyleSheet("""
             QLabel {
                 padding: 12px;
-                background-color: #fff8f0;
+                background-color: #E4D7A1;
                 border-radius: 6px;
                 color: #5a4a3a;
                 font-size: 12px;
