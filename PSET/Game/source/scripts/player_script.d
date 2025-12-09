@@ -13,6 +13,7 @@ import bindbc.sdl;
 
 import gameapplication, gameobject, inputmanager;
 import scene;
+import scenes.menu;
 import component;
 import components;
 import engine_config;
@@ -158,6 +159,20 @@ class ToolUseCommand : ICommand {
                 break;
             }
         }
+    }
+}
+
+class OpenMenuCommand : ICommand {
+    GameObject mPlayer;
+    Scene mScene;
+
+    this(GameObject player, Scene scene) {
+        mPlayer = player;
+        mScene = scene;
+    }
+
+    override void Execute() {
+        GotoMenu(mScene.mGameApp);
     }
 }
 
@@ -404,9 +419,12 @@ class PlayerInputHandler {
             mToolGrabTimer = mToolGrabCooldown;
         }
         
-        if (InputManager.IsPressed(SDL_SCANCODE_SPACE) && mToolUseTimer <= 0) {
+        if (InputManager.MouseIsClicked() && mToolUseTimer <= 0) {
             commands ~= mPlayer.mToolCommand;
             mToolUseTimer = mToolUseCoolDown;
+        }
+        if (InputManager.IsPressed(SDL_SCANCODE_ESCAPE)) {
+            commands ~= mPlayer.mOpenMenuCommand;
         }
         return commands;
     }
@@ -424,6 +442,8 @@ class PlayerScript : ScriptComponent {
     ICommand mToolCommand;
 
     ICommand mPickUpCommand;
+
+    ICommand mOpenMenuCommand;
 
     PlayerInputHandler mInputHandler;
     MovementHelper mMovementHelper;
@@ -454,6 +474,7 @@ class PlayerScript : ScriptComponent {
 
         mAnimationHelper = new AnimationHelper(owner, mMovementHelper, mRotationHelper, cast(PickUpCommand)mPickUpCommand);
         mToolCommand = new ToolUseCommand(mOwner, mAnimationHelper, cast(PickUpCommand)mPickUpCommand);
+        mOpenMenuCommand = new OpenMenuCommand(mOwner, scene);
     }
     override void Update(float deltaTime) {
         if ((cast(PickUpCommand) mPickUpCommand).mPicked !is null){
@@ -486,7 +507,10 @@ class PlayerScript : ScriptComponent {
             if (tool !is null){
                 tool.Execute();
             }
-
+            OpenMenuCommand menuCmd = cast(OpenMenuCommand) command;
+            if (menuCmd !is null){
+                menuCmd.Execute();
+            }
 
         }
 

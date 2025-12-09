@@ -16,8 +16,8 @@ import scenes.menu_config;
 import scenes.menu_handlers;
 
 /// Create and configure the menu scene
-Scene MakeMenuScene(SDL_Renderer* renderer) {
-    Scene s = new Scene("menu");
+Scene MakeMenuScene(SDL_Renderer* renderer, GameApplication* gameApp) {
+    Scene s = new Scene("menu", gameApp);
     Factory.mScene = s;
     
     JSONValue config = loadMenuConfig();
@@ -42,6 +42,8 @@ Scene MakeMenuScene(SDL_Renderer* renderer) {
 /// Handler to return to menu from other scenes
 void GotoMenu(void* app) {
     GameApplication* gameApp = cast(GameApplication*) app;
-    Scene menu = MakeMenuScene(gameApp.mRenderer);
+    Scene menu = MakeMenuScene(gameApp.mRenderer, gameApp);
     gameApp.SetActiveScene(menu);
+    // Re-enable the cursor when returning to menu
+    SDL_ShowCursor();
 }

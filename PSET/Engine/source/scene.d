@@ -7,6 +7,7 @@ module scene;
 
 import scenetree;
 import gamestate, gameobject, engine_config;
+import gameapplication;
 import camera;
 import tilemap;
 import ui_element;
@@ -15,9 +16,10 @@ import std.stdio, std.json;
 
 /// Scene class for the current scene.
 class Scene {
-    this(string name) {
+    this(string name, GameApplication* app) {
         mName = name;
 
+        mGameApp = app;
         mSceneTree = new SceneTree("root");
         mGameState = new GameState();
         mCamera = new Camera(SCREEN_WIDTH, SCREEN_HEIGHT);
@@ -45,7 +47,9 @@ class Scene {
 
     /// The scene's name (e.g. "level1", "tutorial", "menu", etc.)
     string mName;
-
+    
+    // The application this scene belongs to
+    GameApplication* mGameApp;
     /// The scene tree for this scene, containing all of the game objects.
     SceneTree* mSceneTree;
     /// The game state for the currently active scene.
