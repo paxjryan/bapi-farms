@@ -44,7 +44,7 @@ void GotoLevelEditor(void* app) {
         version(Windows) {
             // On Windows, check if process is still running
             import core.sys.windows.windows;
-            import core.sys.windows.process;
+            import core.sys.windows.psapi;
             DWORD exitCode;
             HANDLE hProcess = OpenProcess(PROCESS_QUERY_INFORMATION, false, cast(DWORD)sTileEditorPid.processID);
             if (hProcess != null) {
