@@ -34,8 +34,13 @@ import scenes.menu;
 Scene MakeLevel1Scene(SDL_Renderer* renderer) {
     Scene s = new Scene("level1"); 
         
-    TileSet tileSet = TileSet(renderer, s.mCamera, "./assets/sprites/Tiles/Grass/Grass_complete.bmp", 4, 4, 16, 16);
-    s.mTileMap = new TileMap(tileSet, "./assets/maps/default_map.json");
+    // Load all tilesets
+    TileSet grassTileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles_final/Grass.bmp", 4, 4, 16, 16);
+    TileSet dirtTileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles_final/dirt.bmp", 4, 4, 16, 16);
+    TileSet cobblestoneTileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles_final/cobblestone.bmp", 4, 4, 16, 16);
+    TileSet waterTileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles_final/water.bmp", 4, 4, 16, 16);
+    
+    s.mTileMap = new TileMap(grassTileSet, dirtTileSet, cobblestoneTileSet, waterTileSet, "./assets/maps/default_map.json");
 
     // Initialize factory
     Factory.mScene = s;
