@@ -49,6 +49,10 @@ struct Factory
     /// Crop Factory Methods
     static Crop CreateCrop(CropType type, int row, int col)
     {
+        // can't double plant
+        if (mScene.mTileMap.IsOccupied(row, col)) return null;
+        mScene.mTileMap.SetOccupied(row, col, true);
+
         auto crop = new Crop(mScene, type, mScene.mTileMap, row, col);
 
         // Texture component

@@ -1393,20 +1393,20 @@
         "deco" : "i"
        }
       ],
-      "endline" : 67,
+      "endline" : 71,
       "endchar" : 5
      },
      {
       "name" : "CreateRandomCrop",
       "kind" : "function",
       "protection" : "public",
-      "line" : 69,
+      "line" : 73,
       "char" : 17,
       "storageClass" : [
        "static"
       ],
       "deco" : "FZC5crops4crop4Crop",
-      "endline" : 76,
+      "endline" : 80,
       "endchar" : 5
      },
      {
@@ -1414,7 +1414,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Enemy Factory Methods\n",
-      "line" : 79,
+      "line" : 83,
       "char" : 18,
       "storageClass" : [
        "static"
@@ -1426,14 +1426,14 @@
         "deco" : "C7enemies9enemytype9EnemyType"
        }
       ],
-      "endline" : 115,
+      "endline" : 119,
       "endchar" : 5
      },
      {
       "name" : "CreateEnemyAt",
       "kind" : "function",
       "protection" : "public",
-      "line" : 117,
+      "line" : 121,
       "char" : 18,
       "storageClass" : [
        "static"
@@ -1453,14 +1453,14 @@
         "deco" : "C7enemies9enemytype9EnemyType"
        }
       ],
-      "endline" : 124,
+      "endline" : 128,
       "endchar" : 5
      },
      {
       "name" : "CreateRandomEnemy",
       "kind" : "function",
       "protection" : "public",
-      "line" : 126,
+      "line" : 130,
       "char" : 18,
       "storageClass" : [
        "static"
@@ -1472,7 +1472,7 @@
         "deco" : "C10gameobject10GameObject"
        }
       ],
-      "endline" : 142,
+      "endline" : 146,
       "endchar" : 5
      },
      {
@@ -1480,20 +1480,20 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Player factory methods\n",
-      "line" : 145,
+      "line" : 149,
       "char" : 23,
       "storageClass" : [
        "static"
       ],
       "deco" : "FZC10gameobject10GameObject",
-      "endline" : 176,
+      "endline" : 180,
       "endchar" : 5
      },
      {
       "name" : "CreateBlock",
       "kind" : "function",
       "protection" : "public",
-      "line" : 178,
+      "line" : 182,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1517,14 +1517,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 201,
+      "endline" : 205,
       "endchar" : 5
      },
      {
       "name" : "CreateTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 203,
+      "line" : 207,
       "char" : 17,
       "storageClass" : [
        "static"
@@ -1536,7 +1536,7 @@
         "deco" : "C5tools8tooltype8ToolType"
        }
       ],
-      "endline" : 248,
+      "endline" : 252,
       "endchar" : 5
      }
     ]
@@ -4693,7 +4693,7 @@
        "override"
       ],
       "deco" : "FZv",
-      "endline" : 101,
+      "endline" : 100,
       "endchar" : 5,
       "overrides" : [
        "scripts.tool_script.ToolScript.UseTool"
@@ -4703,7 +4703,7 @@
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 104,
+      "line" : 103,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -4719,7 +4719,7 @@
         "deco" : "PS15gameapplication15GameApplication"
        }
       ],
-      "endline" : 108,
+      "endline" : 107,
       "endchar" : 5,
       "overrides" : [
        "scripts.tool_script.ToolScript.OnCollision"

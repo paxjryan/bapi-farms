@@ -76,6 +76,9 @@ struct TileMap {
     /// 2d array to hold which tile is in each tile map slot
     Tile[MAP_WIDTH][MAP_HEIGHT] mMap;
 
+    /// 2d array to hold whether a tile is already occupied by a game object
+    bool[MAP_WIDTH][MAP_HEIGHT] mOccupiedMap;
+
     /// Constructor that loads from a JSON file, or uses default if file doesn't exist
     this(TileSet tileSet, string jsonFilepath = "") {
         mTileSet = tileSet;
@@ -91,6 +94,20 @@ struct TileMap {
                 }
             }
         }
+    }
+
+    bool IsOccupied(int xIndex, int yIndex) {
+        int mapXIndex = xIndex + MAP_WIDTH/2;
+        int mapYIndex = yIndex + MAP_HEIGHT/2;
+        mapXIndex.writeln;
+        mapYIndex.writeln;
+        return mOccupiedMap[mapXIndex][mapYIndex];
+    }
+
+    void SetOccupied(int xIndex, int yIndex, bool occupied) {
+        int mapXIndex = xIndex + MAP_WIDTH/2;
+        int mapYIndex = yIndex + MAP_HEIGHT/2;
+        mOccupiedMap[mapXIndex][mapYIndex] = occupied;
     }
 
     /// Sets the tile map slot at (xIndex, yIndex) to tile

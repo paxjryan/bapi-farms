@@ -93,10 +93,9 @@ class WateringCanScript : ToolScript {
 
         TransformComponent trans = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
         int[] snapCoords = mTileMap.WorldToTile(trans.mRectangle.x, trans.mRectangle.y);
-
+        
         // create a random crop in the square being watered
         import std.random;
-        // Factory.CreateRandomCrop();
         Factory.CreateCrop(Factory.mCropTypes[uniform(0, Factory.mCropTypes.length)], snapCoords[0], snapCoords[1]);
     }
 
