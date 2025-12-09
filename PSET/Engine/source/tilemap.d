@@ -276,7 +276,7 @@ struct TileMap {
                 
                 // Read tileType if present, default to grass for backward compatibility
                 TileType tileType = TileType.grass;
-                if (tileJson.type == JSON_TYPE.object && "tileType" in tileJson) {
+                if (tileJson.type == JSONType.object && "tileType" in tileJson) {
                     string tileTypeStr = tileJson["tileType"].str;
                     if (tileTypeStr == "dirt") {
                         tileType = TileType.dirt;
