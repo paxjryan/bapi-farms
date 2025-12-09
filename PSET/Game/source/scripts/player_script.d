@@ -113,7 +113,7 @@ class ToolUseCommand : ICommand {
             auto toolScript = cast(ToolScript)tool;
             if (toolScript !is null) {
                 toolScript.UseTool();
-                auto type = mTool.GetType(); 
+                auto type = mTool.GetToolType(); 
                 auto name = type.GetName();
                 mAnimHelper.PlayToolAnimation(name);
                 break;
@@ -392,8 +392,8 @@ class PlayerScript : ScriptComponent {
 
     Tool mCollidingTool = null;
 
-    private int mHealth = 90;
-    private int mMaxHealth = 100;
+    private int mHealth = 990;
+    private int mMaxHealth = 1000;
 
     GameObject[] inventory;
 
@@ -462,16 +462,20 @@ class PlayerScript : ScriptComponent {
         if (mCollidingTool !is null) {
             CheckToolContinuedCollision();
         }
-
-        TakeDamage(1);
     }
 
 
     void OnCollision(GameObject* other) {
         if (other is null) return;
 
+        auto enemyPtr = cast(Enemy*) other;
+        if (enemyPtr !is null && enemyPtr.GetType() == "enemy" && 
+                (enemyPtr.GetEnemyType.GetMobType == MobType.Hostile || enemyPtr.GetEnemyType.GetMobType == MobType.Bothersome) ) {
+            TakeDamage(1);
+        }
+
         auto toolPtr = cast(Tool*) other;
-        if (toolPtr !is null && toolPtr.GetThing() == "tool") {
+        if (toolPtr !is null && toolPtr.GetType() == "tool") {
             mCollidingTool = *toolPtr;
         }
     }

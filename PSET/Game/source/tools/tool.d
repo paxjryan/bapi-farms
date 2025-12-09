@@ -10,20 +10,20 @@ import component;
 
 /// Represents a tool instance the player can hold/use
 class Tool : GameObject {
-    private ToolType mType;
+    private ToolType mToolType;
 
     alias GetType = GameObject.GetType;
 
     this(ToolType type) {
         super("tool");
-        mType = type;
+        mToolType = type;
     }
 
-    ToolType GetType() { return mType; }
+    ToolType GetToolType() { return mToolType; }
 
     void DebugPrint() {
         writeln("Tool Instance: ",
-            mType.GetName(),
+            mToolType.GetName(),
             " (ID: ", GetID(), ")");
     }
 }

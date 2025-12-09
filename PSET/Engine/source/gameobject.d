@@ -28,8 +28,6 @@ class GameObject {
 
     size_t GetID() { return mID; }
 
-    string GetThing() { return mType; }
-
     string GetType() { return mType; }
 
     /// Get the non-script component matching compType for this game object.

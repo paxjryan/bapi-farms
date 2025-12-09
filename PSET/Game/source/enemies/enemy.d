@@ -17,7 +17,7 @@ import scripts.enemy_script;
 
 /// Represents an enemy instance in the game world
 class Enemy : GameObject {
-    private EnemyType mType;   ///< The static enemy type
+    private EnemyType mEnemyType;   ///< The static enemy type
     private int mHealth;       ///< Current health of this enemy instance
     private Scene mScene;      ///< Reference to the scene this enemy is in
 
@@ -25,7 +25,7 @@ class Enemy : GameObject {
 
     this(EnemyType type, int x, int y, Scene scene) {
         super("enemy");
-        mType = type;
+        mEnemyType = type;
         mHealth = type.GetHealth();
         mScene = scene;
 
@@ -34,12 +34,12 @@ class Enemy : GameObject {
         AddComponent!(ComponentType.SCRIPT)(script);
     }
 
-    EnemyType GetType() { return mType; }
+    EnemyType GetEnemyType() { return mEnemyType; }
 
     int GetHealth() { return mHealth; }
 
     void TakeDamage(int dmg) {
-        if (mType.GetHealth() == 0) return; // invulnerable
+        if (mEnemyType.GetHealth() == 0) return; // invulnerable
 
         mHealth -= dmg;
 
@@ -51,7 +51,7 @@ class Enemy : GameObject {
 
     /// Called when enemy dies
     void Die() {
-        writeln("Enemy ", mType.GetName(), " died! (ID: ", GetID(), ")");
+        writeln("Enemy ", mEnemyType.GetName(), " died! (ID: ", GetID(), ")");
         // Remove from scene
         mScene.RemoveGameObject(GetID());
     }
@@ -60,8 +60,8 @@ class Enemy : GameObject {
     void DebugPrint() {
         writeln("Enemy Instance at (", (cast(TransformComponent)GetComponent(ComponentType.TRANSFORM)).GetX(), 
                 ", ", (cast(TransformComponent)GetComponent(ComponentType.TRANSFORM)).GetY(), 
-                "), type: ", mType.GetName(),
-                ", health: ", mHealth, "/", mType.GetHealth(),
-                ", mobType: ", mType.GetMobType());
+                "), type: ", mEnemyType.GetName(),
+                ", health: ", mHealth, "/", mEnemyType.GetHealth(),
+                ", mobType: ", mEnemyType.GetMobType());
     }
 }
