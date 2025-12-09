@@ -2,7 +2,7 @@
  {
   "name" : "app",
   "kind" : "module",
-  "file" : "source\\app.d",
+  "file" : "source/app.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -56,7 +56,7 @@
  {
   "name" : "crops.crop",
   "kind" : "module",
-  "file" : "source\\crops\\crop.d",
+  "file" : "source/crops/crop.d",
   "members" : [
    {
     "name" : "std.stdio",
@@ -388,7 +388,7 @@
  {
   "name" : "crops.croptype",
   "kind" : "module",
-  "file" : "source\\crops\\croptype.d",
+  "file" : "source/crops/croptype.d",
   "members" : [
    {
     "name" : "std.stdio",
@@ -565,7 +565,7 @@
  {
   "name" : "enemies.enemy",
   "kind" : "module",
-  "file" : "source\\enemies\\enemy.d",
+  "file" : "source/enemies/enemy.d",
   "comment" : "@file: enemies/enemy.d\n@brief Represents a runtime instance of an enemy in the game.\n",
   "members" : [
    {
@@ -788,7 +788,7 @@
  {
   "name" : "enemies.enemytype",
   "kind" : "module",
-  "file" : "source\\enemies\\enemytype.d",
+  "file" : "source/enemies/enemytype.d",
   "comment" : "@file: enemies/enemytype.d\n@brief Represents a static enemy type (data loaded from JSON)\n\nEach `EnemyType` describes the properties of a specific type of enemy,\nincluding its mobility, health, damage, size, and sprite. The JSON\nfile should include fields like name, type (bothersome, hostile, friendly),\nhealth, speed, plant_damage, player_damage (if applicable), height, width, and spritePath.\n",
   "members" : [
    {
@@ -1120,7 +1120,7 @@
  {
   "name" : "factory",
   "kind" : "module",
-  "file" : "source\\factory.d",
+  "file" : "source/factory.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -1229,79 +1229,93 @@
     "protection" : "private"
    },
    {
-    "name" : "scripts.player_script",
+    "name" : "ui_element",
     "kind" : "import",
-    "line" : 25,
+    "line" : 24,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "scripts.camera_follow_script",
+    "name" : "scripts.player_script",
     "kind" : "import",
     "line" : 26,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "scripts.block_script",
+    "name" : "scripts.camera_follow_script",
     "kind" : "import",
     "line" : 27,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "scripts.tool_script",
+    "name" : "scripts.healthbar_script",
     "kind" : "import",
     "line" : 28,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "scripts.enemy_script",
+    "name" : "scripts.block_script",
     "kind" : "import",
     "line" : 29,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "crops.crop",
+    "name" : "scripts.tool_script",
+    "kind" : "import",
+    "line" : 30,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scripts.enemy_script",
     "kind" : "import",
     "line" : 31,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "crops.croptype",
+    "name" : "crops.crop",
     "kind" : "import",
-    "line" : 32,
+    "line" : 33,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "enemies.enemy",
+    "name" : "crops.croptype",
     "kind" : "import",
     "line" : 34,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "enemies.enemytype",
+    "name" : "enemies.enemy",
     "kind" : "import",
-    "line" : 35,
+    "line" : 36,
     "char" : 8,
     "protection" : "private"
    },
    {
-    "name" : "tools.tool",
+    "name" : "enemies.enemytype",
     "kind" : "import",
     "line" : 37,
     "char" : 8,
     "protection" : "private"
    },
    {
+    "name" : "tools.tool",
+    "kind" : "import",
+    "line" : 39,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
     "name" : "tools.tooltype",
     "kind" : "import",
-    "line" : 38,
+    "line" : 40,
     "char" : 8,
     "protection" : "private"
    },
@@ -1309,14 +1323,14 @@
     "name" : "Factory",
     "kind" : "struct",
     "protection" : "public",
-    "line" : 40,
+    "line" : 42,
     "char" : 1,
     "members" : [
      {
       "name" : "mRenderer",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 42,
+      "line" : 44,
       "char" : 26,
       "storageClass" : [
        "static"
@@ -1327,7 +1341,7 @@
       "name" : "mScene",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 43,
+      "line" : 45,
       "char" : 18,
       "storageClass" : [
        "static"
@@ -1339,7 +1353,7 @@
       "name" : "mCropTypes",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 45,
+      "line" : 47,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1350,7 +1364,7 @@
       "name" : "mEnemyTypes",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 46,
+      "line" : 48,
       "char" : 24,
       "storageClass" : [
        "static"
@@ -1361,7 +1375,7 @@
       "name" : "mToolTypes",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 47,
+      "line" : 49,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1373,7 +1387,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Crop Factory Methods\n",
-      "line" : 50,
+      "line" : 52,
       "char" : 17,
       "storageClass" : [
        "static"
@@ -1393,20 +1407,20 @@
         "deco" : "i"
        }
       ],
-      "endline" : 71,
+      "endline" : 73,
       "endchar" : 5
      },
      {
       "name" : "CreateRandomCrop",
       "kind" : "function",
       "protection" : "public",
-      "line" : 73,
+      "line" : 75,
       "char" : 17,
       "storageClass" : [
        "static"
       ],
       "deco" : "FZC5crops4crop4Crop",
-      "endline" : 80,
+      "endline" : 82,
       "endchar" : 5
      },
      {
@@ -1414,7 +1428,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Enemy Factory Methods\n",
-      "line" : 83,
+      "line" : 85,
       "char" : 18,
       "storageClass" : [
        "static"
@@ -1426,14 +1440,14 @@
         "deco" : "C7enemies9enemytype9EnemyType"
        }
       ],
-      "endline" : 119,
+      "endline" : 121,
       "endchar" : 5
      },
      {
       "name" : "CreateEnemyAt",
       "kind" : "function",
       "protection" : "public",
-      "line" : 121,
+      "line" : 123,
       "char" : 18,
       "storageClass" : [
        "static"
@@ -1453,14 +1467,14 @@
         "deco" : "C7enemies9enemytype9EnemyType"
        }
       ],
-      "endline" : 128,
+      "endline" : 130,
       "endchar" : 5
      },
      {
       "name" : "CreateRandomEnemy",
       "kind" : "function",
       "protection" : "public",
-      "line" : 130,
+      "line" : 132,
       "char" : 18,
       "storageClass" : [
        "static"
@@ -1472,7 +1486,7 @@
         "deco" : "C10gameobject10GameObject"
        }
       ],
-      "endline" : 146,
+      "endline" : 148,
       "endchar" : 5
      },
      {
@@ -1480,20 +1494,30 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Player factory methods\n",
-      "line" : 149,
+      "line" : 151,
       "char" : 23,
       "storageClass" : [
        "static"
       ],
-      "deco" : "FZC10gameobject10GameObject",
-      "endline" : 180,
+      "deco" : "FC10ui_element9UIElementiZC10gameobject10GameObject",
+      "parameters" : [
+       {
+        "name" : "healthbar",
+        "deco" : "C10ui_element9UIElement"
+       },
+       {
+        "name" : "maxWidth",
+        "deco" : "i"
+       }
+      ],
+      "endline" : 186,
       "endchar" : 5
      },
      {
       "name" : "CreateBlock",
       "kind" : "function",
       "protection" : "public",
-      "line" : 182,
+      "line" : 188,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1517,14 +1541,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 205,
+      "endline" : 211,
       "endchar" : 5
      },
      {
       "name" : "CreateTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 207,
+      "line" : 213,
       "char" : 17,
       "storageClass" : [
        "static"
@@ -1536,14 +1560,14 @@
         "deco" : "C5tools8tooltype8ToolType"
        }
       ],
-      "endline" : 252,
+      "endline" : 258,
       "endchar" : 5
      },
      {
       "name" : "CreateBackgroundTree",
       "kind" : "function",
       "protection" : "public",
-      "line" : 254,
+      "line" : 260,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1559,7 +1583,7 @@
         "deco" : "i"
        }
       ],
-      "endline" : 271,
+      "endline" : 277,
       "endchar" : 5
      }
     ]
@@ -1569,7 +1593,7 @@
  {
   "name" : "scenes.level1",
   "kind" : "module",
-  "file" : "source\\scenes\\level1.d",
+  "file" : "source/scenes/level1.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -1725,7 +1749,7 @@
       "deco" : "PS3sdl6render12SDL_Renderer"
      }
     ],
-    "endline" : 81,
+    "endline" : 91,
     "endchar" : 1
    }
   ]
@@ -1733,7 +1757,7 @@
  {
   "name" : "scenes.menu",
   "kind" : "module",
-  "file" : "source\\scenes\\menu.d",
+  "file" : "source/scenes/menu.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -1824,7 +1848,7 @@
  {
   "name" : "scenes.menu_config",
   "kind" : "module",
-  "file" : "source\\scenes\\menu_config.d",
+  "file" : "source/scenes/menu_config.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -2041,7 +2065,7 @@
  {
   "name" : "scenes.menu_handlers",
   "kind" : "module",
-  "file" : "source\\scenes\\menu_handlers.d",
+  "file" : "source/scenes/menu_handlers.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -2188,7 +2212,7 @@
  {
   "name" : "scripts.block_script",
   "kind" : "module",
-  "file" : "source\\scripts\\block_script.d",
+  "file" : "source/scripts/block_script.d",
   "members" : [
    {
     "name" : "std.stdio",
@@ -2347,7 +2371,7 @@
  {
   "name" : "scripts.camera_follow_script",
   "kind" : "module",
-  "file" : "source\\scripts\\camera_follow_script.d",
+  "file" : "source/scripts/camera_follow_script.d",
   "members" : [
    {
     "name" : "std.stdio",
@@ -2515,7 +2539,7 @@
  {
   "name" : "scripts.crop_script",
   "kind" : "module",
-  "file" : "source\\scripts\\crop_script.d",
+  "file" : "source/scripts/crop_script.d",
   "comment" : "@file: scripts/crop_script.d\n",
   "members" : [
    {
@@ -2610,7 +2634,7 @@
  {
   "name" : "scripts.enemy_script",
   "kind" : "module",
-  "file" : "source\\scripts\\enemy_script.d",
+  "file" : "source/scripts/enemy_script.d",
   "comment" : "@file: scripts/enemyscript.d\n",
   "members" : [
    {
@@ -3001,7 +3025,7 @@
  {
   "name" : "components.scripts.example_script",
   "kind" : "module",
-  "file" : "source\\scripts\\example_script.d",
+  "file" : "source/scripts/example_script.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -3158,9 +3182,135 @@
   ]
  },
  {
+  "name" : "scripts.healthbar_script",
+  "kind" : "module",
+  "file" : "source/scripts/healthbar_script.d",
+  "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n\n@file: scripts/healthbar_script.d\n",
+  "members" : [
+   {
+    "name" : "bindbc.sdl",
+    "kind" : "import",
+    "line" : 10,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "components.script_component",
+    "kind" : "import",
+    "line" : 12,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "gameapplication",
+    "kind" : "import",
+    "line" : 13,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "gameobject",
+    "kind" : "import",
+    "line" : 14,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "ui_element",
+    "kind" : "import",
+    "line" : 15,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "scripts.player_script",
+    "kind" : "import",
+    "line" : 17,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
+    "name" : "HealthbarScript",
+    "kind" : "class",
+    "protection" : "public",
+    "line" : 19,
+    "char" : 1,
+    "base" : "components.script_component.ScriptComponent",
+    "members" : [
+     {
+      "name" : "mHealthbar",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 20,
+      "char" : 23,
+      "deco" : "C10ui_element9UIElement",
+      "originalType" : "UIElement",
+      "offset" : 24
+     },
+     {
+      "name" : "mMaxScreenWidth",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 21,
+      "char" : 17,
+      "deco" : "i",
+      "offset" : 32
+     },
+     {
+      "name" : "this",
+      "kind" : "constructor",
+      "protection" : "public",
+      "line" : 23,
+      "char" : 5,
+      "deco" : "FC10gameobject10GameObjectC10ui_element9UIElementiZC7scripts16healthbar_script15HealthbarScript",
+      "originalType" : "(GameObject owner, UIElement healthbar, int maxScreenWidth)",
+      "parameters" : [
+       {
+        "name" : "owner",
+        "deco" : "C10gameobject10GameObject"
+       },
+       {
+        "name" : "healthbar",
+        "deco" : "C10ui_element9UIElement"
+       },
+       {
+        "name" : "maxScreenWidth",
+        "deco" : "i"
+       }
+      ],
+      "endline" : 27,
+      "endchar" : 5
+     },
+     {
+      "name" : "Update",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 29,
+      "char" : 19,
+      "storageClass" : [
+       "override"
+      ],
+      "deco" : "FfZv",
+      "parameters" : [
+       {
+        "name" : "deltaTime",
+        "deco" : "f"
+       }
+      ],
+      "endline" : 34,
+      "endchar" : 5,
+      "overrides" : [
+       "components.script_component.ScriptComponent.Update"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
   "name" : "scripts.player_script",
   "kind" : "module",
-  "file" : "source\\scripts\\player_script.d",
+  "file" : "source/scripts/player_script.d",
   "comment" : " Authors: Aya Kasim, Isai Melendez, Pax Ryan, Bradley Rodriguez\n Copyright: © 2025\n License:\n",
   "members" : [
    {
@@ -4275,14 +4425,24 @@
       "line" : 395,
       "char" : 17,
       "deco" : "i",
-      "init" : "10",
+      "init" : "90",
       "offset" : 128
+     },
+     {
+      "name" : "mMaxHealth",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 396,
+      "char" : 17,
+      "deco" : "i",
+      "init" : "100",
+      "offset" : 132
      },
      {
       "name" : "inventory",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 397,
+      "line" : 398,
       "char" : 18,
       "deco" : "AC10gameobject10GameObject",
       "offset" : 136
@@ -4291,7 +4451,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 399,
+      "line" : 400,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectZC7scripts13player_script12PlayerScript",
       "originalType" : "(GameObject owner)",
@@ -4301,14 +4461,14 @@
         "deco" : "C10gameobject10GameObject"
        }
       ],
-      "endline" : 416,
+      "endline" : 417,
       "endchar" : 5
      },
      {
       "name" : "Update",
       "kind" : "function",
       "protection" : "public",
-      "line" : 418,
+      "line" : 419,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -4320,7 +4480,7 @@
         "deco" : "f"
        }
       ],
-      "endline" : 464,
+      "endline" : 467,
       "endchar" : 5,
       "overrides" : [
        "components.script_component.ScriptComponent.Update"
@@ -4330,7 +4490,7 @@
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 467,
+      "line" : 470,
       "char" : 10,
       "deco" : "FPC10gameobject10GameObjectZv",
       "parameters" : [
@@ -4339,17 +4499,17 @@
         "deco" : "PC10gameobject10GameObject"
        }
       ],
-      "endline" : 474,
+      "endline" : 477,
       "endchar" : 5
      },
      {
       "name" : "CheckToolContinuedCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 476,
+      "line" : 479,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 490,
+      "endline" : 493,
       "endchar" : 5
      },
      {
@@ -4357,7 +4517,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Reduces player health\n",
-      "line" : 493,
+      "line" : 496,
       "char" : 10,
       "deco" : "FiZv",
       "parameters" : [
@@ -4366,7 +4526,7 @@
         "deco" : "i"
        }
       ],
-      "endline" : 499,
+      "endline" : 502,
       "endchar" : 5
      },
      {
@@ -4374,10 +4534,10 @@
       "kind" : "function",
       "protection" : "private",
       "comment" : "Called when player dies\n",
-      "line" : 502,
+      "line" : 505,
       "char" : 18,
       "deco" : "FZv",
-      "endline" : 505,
+      "endline" : 508,
       "endchar" : 5
      },
      {
@@ -4385,11 +4545,22 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Get current health\n",
-      "line" : 508,
+      "line" : 511,
       "char" : 9,
       "deco" : "FZi",
-      "endline" : 508,
+      "endline" : 511,
       "endchar" : 39
+     },
+     {
+      "name" : "GetMaxHealth",
+      "kind" : "function",
+      "protection" : "public",
+      "comment" : "Get max health\n",
+      "line" : 514,
+      "char" : 9,
+      "deco" : "FZi",
+      "endline" : 514,
+      "endchar" : 45
      }
     ]
    }
@@ -4398,13 +4569,13 @@
  {
   "name" : "components.scripts.player_script_backup",
   "kind" : "module",
-  "file" : "source\\scripts\\player_script_backup.d",
+  "file" : "source/scripts/player_script_backup.d",
   "members" : []
  },
  {
   "name" : "scripts.tool_script",
   "kind" : "module",
-  "file" : "source\\scripts\\tool_script.d",
+  "file" : "source/scripts/tool_script.d",
   "members" : [
    {
     "name" : "std.stdio",
@@ -4755,7 +4926,7 @@
  {
   "name" : "tools.tool",
   "kind" : "module",
-  "file" : "source\\tools\\tool.d",
+  "file" : "source/tools/tool.d",
   "comment" : "@file: tools/tool.d\n@brief Represents a runtime instance of a tool in the game.\n",
   "members" : [
    {
@@ -4858,10 +5029,14 @@
   "name" : "tools.tooltype",
   "kind" : "module",
 <<<<<<< HEAD
+<<<<<<< HEAD
   "file" : "source/tools/tooltype.d",
   "comment" : "@file: tools/toolType.d\n@brief Represents a static tool type (data loaded from JSON)\n\nEach `ToolType` describes a specific usable tool in the game.\nThe JSON file should include fields like:\nname\n",
 =======
   "file" : "source\\tools\\tooltype.d",
+=======
+  "file" : "source/tools/tooltype.d",
+>>>>>>> b8f86ea (healthbar implementation)
   "comment" : "@file: tools/toolType.d\n@brief Represents a static tool type (data loaded from JSON)\n\nEach `ToolType` describes a specific usable tool in the game.\nThe JSON file should include fields like:\n    name\n",
 >>>>>>> 03b86e4c6e368aa53c2f3ab5e5119e1b2096b272
   "members" : [

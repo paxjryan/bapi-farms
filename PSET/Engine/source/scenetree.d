@@ -6,6 +6,7 @@
 module scenetree;
 
 import gameobject;
+import component, components;
 
 import std.stdio, std.algorithm, std.array, std.json;
 
@@ -31,7 +32,9 @@ struct SceneTree {
     }
 
     /// Returns all game objects in the SceneTree.
-    GameObject[] GetGameObjects() { return mGameObjects; }
+    GameObject[] GetGameObjects() { 
+        return mGameObjects; 
+    }
 
     /** 
      * Returns a reference to the GameObject matching the provided id in the SceneTree.
@@ -97,6 +100,8 @@ struct SceneTree {
         if (parentNode is null) parentNode = mRoot;
 
         parentNode.children ~= n;
+
+        // mGameObjects.sort!((a, b) => (cast(TransformComponent)a.GetComponent(ComponentType.TRANSFORM)).y < (cast(TransformComponent)b.GetComponent(ComponentType.TRANSFORM)).y).array;
     }
 
     /// Remove the node from the SceneTree whose game object matches goId.

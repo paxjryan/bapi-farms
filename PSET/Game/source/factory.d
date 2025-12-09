@@ -21,9 +21,11 @@ import components;
 import resourcemanager;
 import camera;
 import engine_config;
+import ui_element;
 
 import scripts.player_script;
 import scripts.camera_follow_script;
+import scripts.healthbar_script;
 import scripts.block_script;
 import scripts.tool_script;
 import scripts.enemy_script;
@@ -146,7 +148,7 @@ struct Factory
     }
 
     /// Player factory methods
-    static GameObject CreatePlayer()
+    static GameObject CreatePlayer(UIElement healthbar, int maxWidth)
     {
         GameObject player = new GameObject("player");
 
@@ -174,6 +176,10 @@ struct Factory
         // Camera follow script
         auto cameraFollowScript = new CameraFollowScript(player, mScene.mCamera, [SCREEN_WIDTH, SCREEN_HEIGHT], [WORLD_WIDTH, WORLD_HEIGHT]);
         player.AddComponent!(ComponentType.SCRIPT)(cameraFollowScript);
+
+        // Healthbar script
+        auto healthbarScript = new HealthbarScript(player, healthbar, maxWidth);
+        player.AddComponent!(ComponentType.SCRIPT)(healthbarScript);
 
         mScene.AddGameObject(player);
         return player;

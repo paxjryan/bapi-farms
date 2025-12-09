@@ -43,6 +43,12 @@ class GameObject {
         return mScripts;
     }
 
+    T GetScript(T)() if (is(T : ScriptComponent)) {
+        foreach(s; mScripts)
+            if (cast(T) s) return cast(T) s;
+        return null;
+    }
+
     /// Add a component (script or non-script) to this game object.
     void AddComponent(ComponentType compType)(IComponent comp) {
         if (compType == ComponentType.SCRIPT) {
