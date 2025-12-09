@@ -987,29 +987,29 @@
                 "tileType": "grass"
             },
             {
-                "xIndex": 3,
+                "xIndex": 0,
                 "yIndex": 3,
-                "tileType": "grass"
+                "tileType": "cobblestone"
             },
             {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
+                "xIndex": 2,
+                "yIndex": 1,
+                "tileType": "cobblestone"
             },
             {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
+                "xIndex": 2,
+                "yIndex": 1,
+                "tileType": "cobblestone"
             },
             {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
+                "xIndex": 2,
+                "yIndex": 1,
+                "tileType": "cobblestone"
             },
             {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
+                "xIndex": 2,
+                "yIndex": 2,
+                "tileType": "cobblestone"
             },
             {
                 "xIndex": 3,
@@ -1084,6 +1084,53 @@
                 "tileType": "grass"
             },
             {
+                "xIndex": 0,
+                "yIndex": 3,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 0,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 0,
+                "yIndex": 3,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 2,
+                "yIndex": 3,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 2,
+                "yIndex": 2,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 1,
+                "yIndex": 2,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 2,
+                "tileType": "grass"
+            }
+        ],
+        [
+            {
+                "xIndex": 1,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
                 "xIndex": 3,
                 "yIndex": 3,
                 "tileType": "grass"
@@ -1092,6 +1139,469 @@
                 "xIndex": 3,
                 "yIndex": 3,
                 "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 0,
+                "yIndex": 3,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 2,
+                "yIndex": 1,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 2,
+                "yIndex": 1,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 2,
+                "yIndex": 1,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 0,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 0,
+                "yIndex": 3,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 1,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 0,
+                "yIndex": 3,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 0,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 2,
+                "tileType": "grass"
+            }
+        ],
+        [
+            {
+                "xIndex": 1,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 0,
+                "yIndex": 3,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 0,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 2,
+                "yIndex": 3,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 2,
+                "yIndex": 3,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 2,
+                "yIndex": 3,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 2,
+                "yIndex": 3,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 0,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 0,
+                "yIndex": 3,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 0,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 2,
+                "tileType": "grass"
+            }
+        ],
+        [
+            {
+                "xIndex": 1,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 1,
+                "yIndex": 2,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 1,
+                "yIndex": 3,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 2,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 0,
+                "yIndex": 3,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 0,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 2,
+                "tileType": "grass"
+            }
+        ],
+        [
+            {
+                "xIndex": 1,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 1,
+                "yIndex": 2,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 1,
+                "yIndex": 3,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 1,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 1,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 1,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 0,
+                "yIndex": 3,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 0,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 2,
+                "tileType": "grass"
+            }
+        ],
+        [
+            {
+                "xIndex": 1,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 3,
+                "tileType": "grass"
+            },
+            {
+                "xIndex": 1,
+                "yIndex": 1,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 2,
+                "yIndex": 2,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 0,
+                "tileType": "water"
+            },
+            {
+                "xIndex": 0,
+                "yIndex": 3,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 2,
+                "yIndex": 1,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 2,
+                "yIndex": 1,
+                "tileType": "cobblestone"
+            },
+            {
+                "xIndex": 3,
+                "yIndex": 0,
+                "tileType": "cobblestone"
             },
             {
                 "xIndex": 3,
@@ -1166,529 +1676,19 @@
                 "tileType": "grass"
             },
             {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 2,
-                "tileType": "grass"
-            }
-        ],
-        [
-            {
                 "xIndex": 1,
-                "yIndex": 3,
-                "tileType": "grass"
+                "yIndex": 1,
+                "tileType": "cobblestone"
             },
             {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 2,
-                "tileType": "grass"
-            }
-        ],
-        [
-            {
-                "xIndex": 1,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 2,
-                "tileType": "grass"
-            }
-        ],
-        [
-            {
-                "xIndex": 1,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 2,
-                "tileType": "grass"
-            }
-        ],
-        [
-            {
-                "xIndex": 1,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 2,
-                "tileType": "grass"
-            }
-        ],
-        [
-            {
-                "xIndex": 1,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
-            },
-            {
-                "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
+                "xIndex": 2,
+                "yIndex": 1,
+                "tileType": "cobblestone"
             },
             {
                 "xIndex": 3,
-                "yIndex": 3,
-                "tileType": "grass"
+                "yIndex": 0,
+                "tileType": "cobblestone"
             },
             {
                 "xIndex": 3,

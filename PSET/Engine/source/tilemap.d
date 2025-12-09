@@ -17,10 +17,19 @@ import camera;
 const int MAP_WIDTH = 20;
 const int MAP_HEIGHT = 20;
 
+/// Enum for tile types
+enum TileType {
+    dirt,
+    grass,
+    cobblestone,
+    water
+}
+
 /// Struct representing a tile within a tilesheet, e.g. Tile(0, 3) is the tile in row 0, 
 /// column 3 in the associated tilesheet.
 struct Tile {
     int xIndex, yIndex;
+    TileType tileType = TileType.grass;  // Default to grass for backward compatibility
 }
 
 /// Struct for storing and rendering a set of tiles which can be placed in a TileMap.
@@ -41,6 +50,9 @@ struct TileSet {
         SDL_Surface* image = SDL_LoadBMP(filepath.ptr);
         mTexture = SDL_CreateTextureFromSurface(renderer, image);
         SDL_DestroySurface(image);
+
+        // Set texture scale mode to nearest neighbor for pixel-perfect rendering
+        SDL_SetTextureScaleMode(mTexture, SDL_SCALEMODE_NEAREST);
 
         mCamera = cam;
 
@@ -65,9 +77,17 @@ struct TileSet {
         SDL_FRect srcRect = GetTileRect(tile);
         // writeln("AAAAAAAAAAAAAAAAAAA");
         SDL_FPoint screenPt = mCamera.WorldPointToScreen(SDL_FPoint(xPos, yPos));
-        // writeln("BBBBBBBBBBBBBBBBBBB");
-        SDL_FRect destRect = SDL_FRect(screenPt.x, screenPt.y, mTileWidth*mZoomFactor, mTileHeight*mZoomFactor);
-        // writeln("CCCCCCCCCCCCCCCCCCC");
+        
+        // Round coordinates to integers for pixel-perfect rendering
+        // This ensures tiles align exactly to pixel boundaries
+        float tileSize = cast(float)(mTileWidth * mZoomFactor);
+        SDL_FRect destRect = SDL_FRect(
+            cast(float)cast(int)(screenPt.x + 0.5f),  // Round to nearest integer
+            cast(float)cast(int)(screenPt.y + 0.5f),  // Round to nearest integer
+            tileSize,
+            tileSize
+        );
+        
         SDL_RenderTexture(renderer, mTexture, &srcRect, &destRect);
         // writeln("DDDDDDDDDDDDDDDDDDD");
     }
@@ -75,8 +95,11 @@ struct TileSet {
 
 /// Struct for managing an instance of a tile map
 struct TileMap {
-    /// The tile set associated with this tile map
-    TileSet mTileSet;
+    /// The tile sets associated with this tile map (one for each tile type)
+    TileSet mGrassTileSet;
+    TileSet mDirtTileSet;
+    TileSet mCobblestoneTileSet;
+    TileSet mWaterTileSet;
 
     /// Width of the tile map, in tiles
     int mMapWidth = MAP_WIDTH;
@@ -88,24 +111,45 @@ struct TileMap {
     
     int mTileSize;
 
-    /// Constructor that initializes with default pattern
-    this(TileSet tileSet) {
-        mTileSet = tileSet;
-        mTileSize = mTileSet.mTileWidth*mTileSet.mZoomFactor;
+    /// Helper to get the appropriate tileset based on tile type
+    TileSet* GetTileSet(TileType tileType) {
+        switch (tileType) {
+            case TileType.grass:
+                return &mGrassTileSet;
+            case TileType.dirt:
+                return &mDirtTileSet;
+            case TileType.cobblestone:
+                return &mCobblestoneTileSet;
+            case TileType.water:
+                return &mWaterTileSet;
+            default:
+                return &mGrassTileSet;
+        }
+    }
 
-        // Initialize mMap
+    /// Constructor that initializes with default pattern
+    this(TileSet grassTileSet, TileSet dirtTileSet, TileSet cobblestoneTileSet, TileSet waterTileSet) {
+        mGrassTileSet = grassTileSet;
+        mDirtTileSet = dirtTileSet;
+        mCobblestoneTileSet = cobblestoneTileSet;
+        mWaterTileSet = waterTileSet;
+        mTileSize = mGrassTileSet.mTileWidth*mGrassTileSet.mZoomFactor;
+
+        // Initialize mMap with dirt tiles (default)
         for (int x = -MAP_WIDTH/2; x < MAP_WIDTH/2; x++) {
             for (int y = -MAP_HEIGHT/2; y < MAP_HEIGHT/2; y++) {
-                // SetTile(Tile(x%4, y%4), x, y);
-                SetTile(Tile(abs(x)%2, abs(y)%2), x, y);
+                SetTile(Tile(abs(x)%2, abs(y)%2, TileType.dirt), x, y);
             }
         }
     }
 
     /// Constructor that loads from a JSON file, or uses default if file doesn't exist
-    this(TileSet tileSet, string jsonFilepath) {
-        mTileSet = tileSet;
-        mTileSize = mTileSet.mTileWidth*mTileSet.mZoomFactor;
+    this(TileSet grassTileSet, TileSet dirtTileSet, TileSet cobblestoneTileSet, TileSet waterTileSet, string jsonFilepath) {
+        mGrassTileSet = grassTileSet;
+        mDirtTileSet = dirtTileSet;
+        mCobblestoneTileSet = cobblestoneTileSet;
+        mWaterTileSet = waterTileSet;
+        mTileSize = mGrassTileSet.mTileWidth*mGrassTileSet.mZoomFactor;
 
         // Try to load from JSON file
         if (exists(jsonFilepath)) {
@@ -114,7 +158,7 @@ struct TileMap {
             // Initialize with default pattern if file doesn't exist
             for (int x = -MAP_WIDTH/2; x < MAP_WIDTH/2; x++) {
                 for (int y = -MAP_HEIGHT/2; y < MAP_HEIGHT/2; y++) {
-                    SetTile(Tile(abs(x)%2, abs(y)%2), x, y);
+                    SetTile(Tile(abs(x)%2, abs(y)%2, TileType.dirt), x, y);
                 }
             }
         }
@@ -133,7 +177,9 @@ struct TileMap {
         int correctedX = MAP_WIDTH/2 + xIndex;
         int correctedY = MAP_HEIGHT/2 - yIndex;
         if (correctedX >= 0 && correctedX < MAP_WIDTH && correctedY >= 0 && correctedY < MAP_HEIGHT){
-            mMap[correctedX][correctedY] = Tile(tileXIndex, tileYIndex);
+            // Preserve existing tileType when setting by indices
+            TileType existingType = mMap[correctedX][correctedY].tileType;
+            mMap[correctedX][correctedY] = Tile(tileXIndex, tileYIndex, existingType);
         }
     }
 
@@ -164,6 +210,27 @@ struct TileMap {
                 JSONValue tileJson = JSONValue.init;
                 tileJson["xIndex"] = mMap[x][y].xIndex;
                 tileJson["yIndex"] = mMap[x][y].yIndex;
+                
+                // Save tileType
+                string tileTypeStr;
+                switch (mMap[x][y].tileType) {
+                    case TileType.dirt:
+                        tileTypeStr = "dirt";
+                        break;
+                    case TileType.grass:
+                        tileTypeStr = "grass";
+                        break;
+                    case TileType.cobblestone:
+                        tileTypeStr = "cobblestone";
+                        break;
+                    case TileType.water:
+                        tileTypeStr = "water";
+                        break;
+                    default:
+                        tileTypeStr = "grass";
+                }
+                tileJson["tileType"] = tileTypeStr;
+                
                 row ~= tileJson;
             }
             rows ~= JSONValue(row);
@@ -206,7 +273,23 @@ struct TileMap {
                 auto tileJson = row[x];
                 int xIndex = cast(int)tileJson["xIndex"].integer;
                 int yIndex = cast(int)tileJson["yIndex"].integer;
-                mMap[x][y] = Tile(xIndex, yIndex);
+                
+                // Read tileType if present, default to grass for backward compatibility
+                TileType tileType = TileType.grass;
+                if (tileJson.type == JSON_TYPE.object && "tileType" in tileJson) {
+                    string tileTypeStr = tileJson["tileType"].str;
+                    if (tileTypeStr == "dirt") {
+                        tileType = TileType.dirt;
+                    } else if (tileTypeStr == "grass") {
+                        tileType = TileType.grass;
+                    } else if (tileTypeStr == "cobblestone") {
+                        tileType = TileType.cobblestone;
+                    } else if (tileTypeStr == "water") {
+                        tileType = TileType.water;
+                    }
+                }
+                
+                mMap[x][y] = Tile(xIndex, yIndex, tileType);
             }
         }
     }
@@ -217,7 +300,9 @@ struct TileMap {
             for (int y = 0; y < mMapHeight; y++) {
                 int worldX = (x - MAP_WIDTH/2) * mTileSize;
                 int worldY = -(y - MAP_HEIGHT/2) * mTileSize;
-                mTileSet.RenderTile(renderer, mMap[x][y], worldX, worldY);
+                Tile tile = mMap[x][y];
+                TileSet* tileSet = GetTileSet(tile.tileType);
+                tileSet.RenderTile(renderer, tile, worldX, worldY);
             }
         }
     }
