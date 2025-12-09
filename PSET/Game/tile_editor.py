@@ -37,7 +37,10 @@ MAP_WIDTH = 20
 MAP_HEIGHT = 20
 TILE_SIZE = 32
 TILESHEET_TILE_SIZE = 16  # Size of each tile in the tilesheet
-GRASS_TILESHEET_PATH = "assets/sprites/Tiles/Grass/Grass_complete.png"
+GRASS_TILESHEET_PATH = "assets/sprites/tiles_final/Grass.png"
+DIRT_TILESHEET_PATH = "assets/sprites/tiles_final/dirt.png"
+COBBLESTONE_TILESHEET_PATH = "assets/sprites/tiles_final/cobblestone.png"  # Using grass tilesheet as placeholder
+WATER_TILESHEET_PATH = "assets/sprites/tiles_final/water.png"  # Using grass tilesheet as placeholder
 
 
 # ============================================================================
@@ -46,13 +49,19 @@ GRASS_TILESHEET_PATH = "assets/sprites/Tiles/Grass/Grass_complete.png"
 
 class Tool(Enum):
     """Available tools in the editor"""
+    DIRT = "dirt"
     GRASS = "grass"
+    COBBLESTONE = "cobblestone"
+    WATER = "water"
     ERASE = "erase"
 
 
 class TileType(Enum):
     """Types of tiles that can be placed"""
+    DIRT = "dirt"
     GRASS = "grass"
+    COBBLESTONE = "cobblestone"
+    WATER = "water"
     EMPTY = None
 
 
@@ -65,18 +74,31 @@ class TileData:
     
     def to_dict(self) -> Dict:
         """Convert to dictionary for JSON serialization"""
-        return {
+        result = {
             'xIndex': self.x_index,
             'yIndex': self.y_index
         }
+        # Store tile type for better deserialization
+        if self.tile_type and self.tile_type != TileType.EMPTY:
+            result['tileType'] = self.tile_type.value
+        return result
     
     @classmethod
     def from_dict(cls, data: Dict) -> 'TileData':
         """Create from dictionary (JSON deserialization)"""
         x_index = data.get('xIndex', 0)
         y_index = data.get('yIndex', 0)
-        # Determine tile type based on indices (non-zero = grass)
-        tile_type = TileType.GRASS if (x_index != 0 or y_index != 0) else TileType.EMPTY
+        # Try to determine tile type from data if available, otherwise infer
+        # For backward compatibility, assume non-zero indices are grass
+        # In the future, we might store tile_type in the JSON
+        if 'tileType' in data:
+            try:
+                tile_type = TileType(data['tileType'])
+            except ValueError:
+                tile_type = TileType.GRASS if (x_index != 0 or y_index != 0) else TileType.DIRT
+        else:
+            # Default: non-zero indices = grass, zero indices = dirt (new default)
+            tile_type = TileType.GRASS if (x_index != 0 or y_index != 0) else TileType.DIRT
         return cls(tile_type=tile_type, x_index=x_index, y_index=y_index)
 
 
@@ -211,13 +233,16 @@ class Autotiler:
 class TilesheetManager:
     """Manages tilesheet loading and caching"""
     
-    _cache: Optional[QPixmap] = None
+    _cache: Dict[str, QPixmap] = {}
     
     @classmethod
     def load_tilesheet(cls, filepath: Path) -> Optional[QPixmap]:
         """Load the tilesheet image, using cache if available"""
-        if cls._cache is not None:
-            return cls._cache
+        filepath_str = str(filepath)
+        
+        # Check cache first
+        if filepath_str in cls._cache:
+            return cls._cache[filepath_str]
         
         try:
             if not filepath.exists():
@@ -232,8 +257,9 @@ class TilesheetManager:
             # Convert to QPixmap
             img_bytes = img.tobytes('raw', 'RGBA')
             q_image = QImage(img_bytes, img.width, img.height, QImage.Format.Format_RGBA8888)
-            cls._cache = QPixmap.fromImage(q_image)
-            return cls._cache
+            pixmap = QPixmap.fromImage(q_image)
+            cls._cache[filepath_str] = pixmap
+            return pixmap
             
         except Exception as e:
             print(f"Error loading tilesheet: {e}")
@@ -242,7 +268,7 @@ class TilesheetManager:
     @classmethod
     def clear_cache(cls):
         """Clear the tilesheet cache (useful for testing or reloading)"""
-        cls._cache = None
+        cls._cache.clear()
 
 
 class IconManager:
@@ -341,7 +367,7 @@ class MapFileManager:
         
         # Save tiles (as rows, so y is outer, x is inner)
         for row in tilemap:
-            tile_row = [tile.to_dict() if tile else {'xIndex': 0, 'yIndex': 0} 
+            tile_row = [tile.to_dict() if tile else {'xIndex': 0, 'yIndex': 0, 'tileType': 'dirt'} 
                        for tile in row]
             data['tiles'].append(tile_row)
         
@@ -380,62 +406,96 @@ class TileMapModel:
         if 0 <= row < MAP_HEIGHT and 0 <= col < MAP_WIDTH:
             self.tilemap[row][col] = tile_data
     
-    def place_grass(self, row: int, col: int) -> List[Tuple[int, int]]:
-        """Place a grass tile and return positions that need updating"""
-        # Create grass tile (will be updated with correct indices)
-        self.tilemap[row][col] = TileData(tile_type=TileType.GRASS)
+    def place_tile(self, row: int, col: int, tile_type: TileType) -> List[Tuple[int, int]]:
+        """Place a tile of the specified type with autotiling and return positions that need updating"""
+        # Create tile (will be updated with correct autotile indices)
+        self.tilemap[row][col] = TileData(tile_type=tile_type)
         
-        # Get positions to update
+        # All tile types use autotiling - get positions that need updating
         positions = Autotiler.get_neighbors_to_update(
-            self.tilemap, row, col, TileType.GRASS
+            self.tilemap, row, col, tile_type
         )
         
         # Update all affected tiles with correct autotile indices
         for r, c in positions:
-            bitmask = Autotiler.calculate_bitmask(self.tilemap, r, c, TileType.GRASS)
+            bitmask = Autotiler.calculate_bitmask(self.tilemap, r, c, tile_type)
             x_idx, y_idx = Autotiler.get_tile_indices(bitmask)
             self.tilemap[r][c] = TileData(
-                tile_type=TileType.GRASS,
+                tile_type=tile_type,
                 x_index=x_idx,
                 y_index=y_idx
             )
         
         return positions
     
+    def place_grass(self, row: int, col: int) -> List[Tuple[int, int]]:
+        """Place a grass tile and return positions that need updating"""
+        return self.place_tile(row, col, TileType.GRASS)
+    
+    def place_dirt(self, row: int, col: int) -> List[Tuple[int, int]]:
+        """Place a dirt tile and return positions that need updating"""
+        return self.place_tile(row, col, TileType.DIRT)
+    
+    def place_cobblestone(self, row: int, col: int) -> List[Tuple[int, int]]:
+        """Place a cobblestone tile and return positions that need updating"""
+        return self.place_tile(row, col, TileType.COBBLESTONE)
+    
+    def place_water(self, row: int, col: int) -> List[Tuple[int, int]]:
+        """Place a water tile and return positions that need updating"""
+        return self.place_tile(row, col, TileType.WATER)
+    
     def erase_tile(self, row: int, col: int) -> List[Tuple[int, int]]:
-        """Erase a tile and return positions that need updating"""
+        """Erase a tile (set to dirt as default) and update autotiling for all affected neighbors"""
         old_tile = self.tilemap[row][col]
         old_type = old_tile.tile_type if old_tile else None
         
-        # Erase the tile
-        self.tilemap[row][col] = None
+        # Set to dirt (will be updated with autotile indices)
+        self.tilemap[row][col] = TileData(tile_type=TileType.DIRT)
         
-        # If it was grass, update neighbors
-        positions_to_update = []
-        if old_type == TileType.GRASS:
-            neighbors = [
-                (row - 1, col),  # North
-                (row, col - 1),  # West
-                (row, col + 1),  # East
-                (row + 1, col),  # South
-            ]
-            
+        # Collect all positions that need updating
+        positions_to_update = set()
+        
+        # Get all neighbor positions
+        neighbors = [
+            (row - 1, col),  # North
+            (row, col - 1),  # West
+            (row, col + 1),  # East
+            (row + 1, col),  # South
+        ]
+        
+        # Update neighbors of the old tile type (if it existed and wasn't empty)
+        if old_type and old_type != TileType.EMPTY:
             for r, c in neighbors:
                 if (0 <= r < MAP_HEIGHT and 0 <= c < MAP_WIDTH and
                     self.tilemap[r][c] is not None and
-                    self.tilemap[r][c].tile_type == TileType.GRASS):
-                    positions_to_update.append((r, c))
-                    
-                    # Recalculate autotile for this neighbor
-                    bitmask = Autotiler.calculate_bitmask(self.tilemap, r, c, TileType.GRASS)
+                    self.tilemap[r][c].tile_type == old_type):
+                    positions_to_update.add((r, c))
+                    bitmask = Autotiler.calculate_bitmask(self.tilemap, r, c, old_type)
                     x_idx, y_idx = Autotiler.get_tile_indices(bitmask)
                     self.tilemap[r][c] = TileData(
-                        tile_type=TileType.GRASS,
+                        tile_type=old_type,
                         x_index=x_idx,
                         y_index=y_idx
                     )
         
-        return positions_to_update
+        # Update dirt neighbors (including the newly placed dirt tile)
+        # This uses the autotiler to get all dirt tiles that need updating
+        dirt_positions = Autotiler.get_neighbors_to_update(
+            self.tilemap, row, col, TileType.DIRT
+        )
+        
+        # Update all affected dirt tiles with correct autotile indices
+        for r, c in dirt_positions:
+            positions_to_update.add((r, c))
+            bitmask = Autotiler.calculate_bitmask(self.tilemap, r, c, TileType.DIRT)
+            x_idx, y_idx = Autotiler.get_tile_indices(bitmask)
+            self.tilemap[r][c] = TileData(
+                tile_type=TileType.DIRT,
+                x_index=x_idx,
+                y_index=y_idx
+            )
+        
+        return list(positions_to_update)
     
     def load_from_file(self, filepath: Path) -> bool:
         """Load map from JSON file"""
@@ -453,12 +513,12 @@ class TileMapModel:
                     for x in range(MAP_WIDTH):
                         if x < len(row):
                             tile_data = TileData.from_dict(row[x])
-                            self.tilemap[y][x] = tile_data if tile_data.tile_type != TileType.EMPTY else None
+                            self.tilemap[y][x] = tile_data if tile_data.tile_type != TileType.EMPTY else TileData(tile_type=TileType.DIRT, x_index=0, y_index=0)
                         else:
-                            self.tilemap[y][x] = None
+                            self.tilemap[y][x] = TileData(tile_type=TileType.DIRT, x_index=0, y_index=0)
                 else:
                     for x in range(MAP_WIDTH):
-                        self.tilemap[y][x] = None
+                        self.tilemap[y][x] = TileData(tile_type=TileType.DIRT, x_index=0, y_index=0)
             
             return True
             
@@ -476,8 +536,9 @@ class TileMapModel:
             return False
     
     def clear(self):
-        """Clear all tiles"""
-        self.tilemap = [[None for _ in range(MAP_WIDTH)] for _ in range(MAP_HEIGHT)]
+        """Clear all tiles (set to dirt)"""
+        self.tilemap = [[TileData(tile_type=TileType.DIRT, x_index=0, y_index=0) 
+                         for _ in range(MAP_WIDTH)] for _ in range(MAP_HEIGHT)]
 
 
 # ============================================================================
@@ -546,24 +607,28 @@ class TileWidget(QWidget):
         self.tile_data = tile_data
         self.update()
     
-    @property
-    def is_grass(self) -> bool:
-        """Check if this tile is grass"""
-        return self.tile_data is not None and self.tile_data.tile_type == TileType.GRASS
-    
     def paintEvent(self, event):
         """Draw the tile"""
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         
-        # Draw background with earth tone
-        if not self.is_grass:
-            # Earth/dirt color for empty tiles
+        if self.tile_data is None:
+            # Default dirt color for empty tiles
             painter.fillRect(self.rect(), QColor(139, 115, 85))  # Brown earth tone
         else:
-            # Draw the actual tile from the tilesheet
-            tilesheet_path = Path(__file__).parent / GRASS_TILESHEET_PATH
-            tilesheet = TilesheetManager.load_tilesheet(tilesheet_path)
+            tile_type = self.tile_data.tile_type
+            
+            # Determine tilesheet path based on tile type
+            tilesheet_paths = {
+                TileType.GRASS: GRASS_TILESHEET_PATH,
+                TileType.DIRT: DIRT_TILESHEET_PATH,
+                TileType.COBBLESTONE: COBBLESTONE_TILESHEET_PATH,
+                TileType.WATER: WATER_TILESHEET_PATH,
+            }
+            
+            tilesheet_path = tilesheet_paths.get(tile_type, DIRT_TILESHEET_PATH)
+            full_path = Path(__file__).parent / tilesheet_path
+            tilesheet = TilesheetManager.load_tilesheet(full_path)
             
             if tilesheet and not tilesheet.isNull():
                 # Calculate source rectangle in tilesheet
@@ -574,8 +639,15 @@ class TileWidget(QWidget):
                 # Draw the tile scaled to widget size
                 painter.drawPixmap(self.rect(), tilesheet, src_rect)
             else:
-                # Fallback to green tint if tilesheet not loaded
-                painter.fillRect(self.rect(), QColor(50, 150, 50))
+                # Fallback colors if tilesheet not loaded
+                fallback_colors = {
+                    TileType.GRASS: QColor(50, 150, 50),
+                    TileType.DIRT: QColor(139, 115, 85),
+                    TileType.COBBLESTONE: QColor(120, 120, 120),
+                    TileType.WATER: QColor(50, 100, 200),
+                }
+                color = fallback_colors.get(tile_type, QColor(139, 115, 85))
+                painter.fillRect(self.rect(), color)
         
         # Draw subtle grid border
         pen = QPen(QColor(90, 74, 58), 1)
@@ -588,7 +660,7 @@ class TileEditorWindow(QMainWindow):
     
     def __init__(self, map_file: Optional[str] = None):
         super().__init__()
-        self.current_tool = Tool.GRASS
+        self.current_tool = Tool.DIRT  # Dirt is now the default
         self.tiles: Dict[Tuple[int, int], TileWidget] = {}
         self.model = TileMapModel()
         self.map_file: Optional[Path] = Path(map_file) if map_file else None
@@ -756,10 +828,45 @@ class TileEditorWindow(QMainWindow):
         tool_layout.setSpacing(12)
         tool_group.setLayout(tool_layout)
         
+        # Dirt tool button (default)
+        self.dirt_btn = QPushButton("Dirt")
+        self.dirt_btn.setCheckable(True)
+        self.dirt_btn.setChecked(True)  # Dirt is default
+        self.dirt_btn.clicked.connect(lambda: self._set_tool(Tool.DIRT))
+        self.dirt_btn.setMinimumHeight(50)
+        icons_path = Path(__file__).parent / "assets" / "sprites" / "inventory_ui" / "Icons.png"
+        self.dirt_btn.setStyleSheet("""
+            QPushButton {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #8b7355, stop:1 #6b5a4a);
+                color: white;
+                font-weight: bold;
+                font-size: 14px;
+                padding: 12px;
+                padding-left: 45px;
+                border: 3px solid #5a4a3a;
+                border-radius: 8px;
+                text-align: left;
+            }
+            QPushButton:hover {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #9b8365, stop:1 #7b6a5a);
+            }
+            QPushButton:checked {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #6b5a4a, stop:1 #5a4a3a);
+                border: 4px solid #4a3a2a;
+            }
+            QPushButton:pressed {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #5a4a3a, stop:1 #4a3a2a);
+            }
+        """)
+        tool_layout.addWidget(self.dirt_btn)
+        
         # Grass tool button with farm theme
         self.grass_btn = QPushButton("Plant Grass")
         self.grass_btn.setCheckable(True)
-        self.grass_btn.setChecked(True)
         self.grass_btn.clicked.connect(lambda: self._set_tool(Tool.GRASS))
         self.grass_btn.setMinimumHeight(50)
         
@@ -800,6 +907,74 @@ class TileEditorWindow(QMainWindow):
             }
         """)
         tool_layout.addWidget(self.grass_btn)
+        
+        # Cobblestone tool button
+        self.cobblestone_btn = QPushButton("Cobblestone")
+        self.cobblestone_btn.setCheckable(True)
+        self.cobblestone_btn.clicked.connect(lambda: self._set_tool(Tool.COBBLESTONE))
+        self.cobblestone_btn.setMinimumHeight(50)
+        self.cobblestone_btn.setStyleSheet("""
+            QPushButton {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #808080, stop:1 #606060);
+                color: white;
+                font-weight: bold;
+                font-size: 14px;
+                padding: 12px;
+                padding-left: 45px;
+                border: 3px solid #505050;
+                border-radius: 8px;
+                text-align: left;
+            }
+            QPushButton:hover {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #909090, stop:1 #707070);
+            }
+            QPushButton:checked {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #606060, stop:1 #505050);
+                border: 4px solid #404040;
+            }
+            QPushButton:pressed {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #505050, stop:1 #404040);
+            }
+        """)
+        tool_layout.addWidget(self.cobblestone_btn)
+        
+        # Water tool button
+        self.water_btn = QPushButton("Water")
+        self.water_btn.setCheckable(True)
+        self.water_btn.clicked.connect(lambda: self._set_tool(Tool.WATER))
+        self.water_btn.setMinimumHeight(50)
+        self.water_btn.setStyleSheet("""
+            QPushButton {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #4a90e2, stop:1 #357abd);
+                color: white;
+                font-weight: bold;
+                font-size: 14px;
+                padding: 12px;
+                padding-left: 45px;
+                border: 3px solid #2a5a9d;
+                border-radius: 8px;
+                text-align: left;
+            }
+            QPushButton:hover {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #5aa0f2, stop:1 #458acd);
+            }
+            QPushButton:checked {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #357abd, stop:1 #2a5a9d);
+                border: 4px solid #1a4a8d;
+            }
+            QPushButton:pressed {
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #2a5a9d, stop:1 #1a4a8d);
+            }
+        """)
+        tool_layout.addWidget(self.water_btn)
         
         # Erase tool button with farm theme
         self.erase_btn = QPushButton("Clear Tile")
@@ -956,15 +1131,34 @@ class TileEditorWindow(QMainWindow):
     def _set_tool(self, tool: Tool):
         """Set the current tool"""
         self.current_tool = tool
+        self.dirt_btn.setChecked(tool == Tool.DIRT)
         self.grass_btn.setChecked(tool == Tool.GRASS)
+        self.cobblestone_btn.setChecked(tool == Tool.COBBLESTONE)
+        self.water_btn.setChecked(tool == Tool.WATER)
         self.erase_btn.setChecked(tool == Tool.ERASE)
     
     def on_tile_clicked(self, x: int, y: int):
         """Handle tile click (called by container widget)"""
-        if self.current_tool == Tool.GRASS:
+        if self.current_tool == Tool.DIRT:
+            self._place_dirt(x, y)
+        elif self.current_tool == Tool.GRASS:
             self._place_grass(x, y)
+        elif self.current_tool == Tool.COBBLESTONE:
+            self._place_cobblestone(x, y)
+        elif self.current_tool == Tool.WATER:
+            self._place_water(x, y)
         elif self.current_tool == Tool.ERASE:
             self._erase_tile(x, y)
+    
+    def _place_dirt(self, x: int, y: int):
+        """Place a dirt tile"""
+        positions = self.model.place_dirt(y, x)
+        
+        # Update UI for all affected tiles
+        for row, col in positions:
+            if 0 <= col < MAP_WIDTH and 0 <= row < MAP_HEIGHT:
+                tile_data = self.model.get_tile(row, col)
+                self.tiles[(col, row)].set_tile_data(tile_data)
     
     def _place_grass(self, x: int, y: int):
         """Place a grass tile with autotiling"""
@@ -976,12 +1170,33 @@ class TileEditorWindow(QMainWindow):
                 tile_data = self.model.get_tile(row, col)
                 self.tiles[(col, row)].set_tile_data(tile_data)
     
+    def _place_cobblestone(self, x: int, y: int):
+        """Place a cobblestone tile"""
+        positions = self.model.place_cobblestone(y, x)
+        
+        # Update UI for all affected tiles
+        for row, col in positions:
+            if 0 <= col < MAP_WIDTH and 0 <= row < MAP_HEIGHT:
+                tile_data = self.model.get_tile(row, col)
+                self.tiles[(col, row)].set_tile_data(tile_data)
+    
+    def _place_water(self, x: int, y: int):
+        """Place a water tile"""
+        positions = self.model.place_water(y, x)
+        
+        # Update UI for all affected tiles
+        for row, col in positions:
+            if 0 <= col < MAP_WIDTH and 0 <= row < MAP_HEIGHT:
+                tile_data = self.model.get_tile(row, col)
+                self.tiles[(col, row)].set_tile_data(tile_data)
+    
     def _erase_tile(self, x: int, y: int):
-        """Erase a tile (set to empty)"""
+        """Erase a tile (set to dirt)"""
         positions = self.model.erase_tile(y, x)
         
-        # Update UI for erased tile
-        self.tiles[(x, y)].set_tile_data(None)
+        # Update UI for erased tile (now dirt)
+        tile_data = self.model.get_tile(y, x)
+        self.tiles[(x, y)].set_tile_data(tile_data)
         
         # Update UI for affected neighbors
         for row, col in positions:
@@ -990,11 +1205,12 @@ class TileEditorWindow(QMainWindow):
                 self.tiles[(col, row)].set_tile_data(tile_data)
     
     def _initialize_empty_map(self):
-        """Initialize map with all empty tiles"""
+        """Initialize map with all dirt tiles"""
         self.model.clear()
         for y in range(MAP_HEIGHT):
             for x in range(MAP_WIDTH):
-                self.tiles[(x, y)].set_tile_data(None)
+                tile_data = self.model.get_tile(y, x)
+                self.tiles[(x, y)].set_tile_data(tile_data)
     
     def load_map(self, filepath: str):
         """Load a map from JSON file"""

@@ -392,7 +392,8 @@ class PlayerScript : ScriptComponent {
 
     Tool mCollidingTool = null;
 
-    private int mHealth = 10;
+    private int mHealth = 90;
+    private int mMaxHealth = 100;
 
     GameObject[] inventory;
 
@@ -461,6 +462,8 @@ class PlayerScript : ScriptComponent {
         if (mCollidingTool !is null) {
             CheckToolContinuedCollision();
         }
+
+        TakeDamage(1);
     }
 
 
@@ -506,5 +509,8 @@ class PlayerScript : ScriptComponent {
 
     /// Get current health
     int GetHealth() { return mHealth; }
+
+    /// Get max health
+    int GetMaxHealth() { return mMaxHealth; }
 
 }

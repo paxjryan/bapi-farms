@@ -34,35 +34,24 @@ import scenes.menu;
 Scene MakeLevel1Scene(SDL_Renderer* renderer) {
     Scene s = new Scene("level1"); 
         
-    TileSet tileSet = TileSet(renderer, s.mCamera, "./assets/sprites/Tiles/Grass/Grass_complete.bmp", 4, 4, 16, 16);
-    s.mTileMap = new TileMap(tileSet, "./assets/maps/default_map.json");
+    // Load all tilesets
+    TileSet grassTileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles_final/Grass.bmp", 4, 4, 16, 16);
+    TileSet dirtTileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles_final/dirt.bmp", 4, 4, 16, 16);
+    TileSet cobblestoneTileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles_final/cobblestone.bmp", 4, 4, 16, 16);
+    TileSet waterTileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles_final/water.bmp", 4, 4, 16, 16);
+    
+    s.mTileMap = new TileMap(grassTileSet, dirtTileSet, cobblestoneTileSet, waterTileSet, "./assets/maps/default_map.json");
 
     // Initialize factory
     Factory.mScene = s;
     Factory.mRenderer = renderer;
-
-    GameObject player = Factory.CreatePlayer();
-    Factory.CreateBlock(288, 288, 64, 64);
 
     // Load types data for this level into factory
     Factory.mCropTypes = CropType.LoadCropsFromJSON("./assets/crop_data.json");
     Factory.mEnemyTypes = EnemyType.LoadEnemiesFromJSON("./assets/enemy_data.json");
     Factory.mToolTypes = ToolType.LoadToolsFromJSON("./assets/tool_data.json");
 
-    // Spawn 10 random crops
-    foreach(i; 0 .. 10) {
-        Factory.CreateRandomCrop();
-    }
-
-    // Spawn 5 random enemies
-    foreach(i; 0 .. 5) {
-        Factory.CreateRandomEnemy(player);
-    }
-    foreach (toolType; Factory.mToolTypes) {
-        Factory.CreateTool(toolType);
-    }    
-
-    // add background trees
+    // Add background trees
     foreach(i; 0 .. 25) {
         Factory.CreateBackgroundTree(   cast(int)(WORLD_WIDTH/2 - 2*i*(WORLD_WIDTH/50)) + cast(int)uniform(-32,32),        TILE_HEIGHT*MAP_HEIGHT/2 + cast(int)uniform(120, 140)); // back line 1
         Factory.CreateBackgroundTree(   cast(int)(WORLD_WIDTH/2 - 2*i*(WORLD_WIDTH/50)) + cast(int)uniform(-32,32),        TILE_HEIGHT*MAP_HEIGHT/2 + cast(int)uniform(80, 110)); // back line 2
@@ -72,10 +61,36 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer) {
         Factory.CreateBackgroundTree(   TILE_WIDTH*MAP_WIDTH/2 + cast(int)uniform(20, 100),      cast(int)(WORLD_HEIGHT/2 - i*(WORLD_HEIGHT/50))); // right
     }
 
-    // GUI elements
-    UIElement menuBut = new UIButton(renderer, SDL_FRect(850, 10, 100, 50), "Menu", 36);
+    // ---- GUI elements ----
+    UIElement menuBut = new UIButton(renderer, SDL_FRect(850, 10, 100, 50), "Menu", 36, 150);
     menuBut.SetOnClickHandler(&GotoMenu);
     s.mUIElements ~= menuBut;
+
+    UIElement healthLabel = new UIElement(renderer, SDL_Color(0, 0, 0, 100), SDL_FRect(25, 25, 100, 30));
+    healthLabel.SetUIElementText("Health:", SDL_Color(255, 255, 255, 255), ResourceManager.LoadFontResource("scoreFont", 36), SDL_FRect(30, 25, 90, 30));
+    s.mUIElements ~= healthLabel;
+
+    UIElement playerMaxHealth = new UIElement(renderer, SDL_Color(255, 0, 0, 150), SDL_FRect(125, 25, 200, 30));
+    s.mUIElements ~= playerMaxHealth;
+
+    UIElement playerHealth = new UIElement(renderer, SDL_Color(0, 255, 0, 220), SDL_FRect(125, 25, 200, 30));
+    s.mUIElements ~= playerHealth;
+    
+    // ---- Players, enemies, and tools ----
+    GameObject player = Factory.CreatePlayer(playerHealth, 200);
+
+    // Spawn 10 random crops
+    foreach(i; 0 .. 10) {
+        Factory.CreateRandomCrop();
+    }
+    // Spawn 5 random enemies
+    foreach(i; 0 .. 5) {
+        Factory.CreateRandomEnemy(player);
+    }
+    // Spawn each tool type
+    foreach (toolType; Factory.mToolTypes) {
+        Factory.CreateTool(toolType);
+    }    
 
     return s;
 }
