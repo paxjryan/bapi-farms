@@ -221,7 +221,7 @@ class RotationHelper {
         float rad = mRotation * (PI / 180.0);
         float dx = cos(rad) * distance;
         float dy = sin(rad) * distance;
-        return [dx/2, dy/2];
+        return [dx*.75, dy*.75];
     }
 
 
