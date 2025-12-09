@@ -4815,6 +4815,26 @@
       "offset" : 140
      },
      {
+      "name" : "mDamageCooldown",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 437,
+      "char" : 17,
+      "deco" : "i",
+      "init" : "0",
+      "offset" : 136
+     },
+     {
+      "name" : "mDamageCooldownLength",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 438,
+      "char" : 17,
+      "deco" : "i",
+      "init" : "60",
+      "offset" : 140
+     },
+     {
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",

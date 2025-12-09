@@ -452,8 +452,10 @@ class PlayerScript : ScriptComponent {
 
     GameObject mPickupable = null;
 
-    private int mHealth = 990;
+    private int mHealth = 1000;
     private int mMaxHealth = 1000;
+    private int mDamageCooldown = 0;
+    private int mDamageCooldownLength = 60;
 
     this(GameObject owner, Scene scene) {
         super(owner);
@@ -524,6 +526,8 @@ class PlayerScript : ScriptComponent {
         if (mPickupable !is null) {
             CheckToolContinuedCollision();
         }
+
+        if (mDamageCooldown > 0) mDamageCooldown--;
     }
 
 
@@ -531,9 +535,9 @@ class PlayerScript : ScriptComponent {
         if (other is null) return;
 
         auto enemyPtr = cast(Enemy*) other;
-        if (enemyPtr !is null && enemyPtr.GetType() == "enemy" && 
+        if (enemyPtr !is null && enemyPtr.GetType() == "enemy" && mDamageCooldown <= 0 &&
                 (enemyPtr.GetEnemyType.GetMobType == MobType.Hostile || enemyPtr.GetEnemyType.GetMobType == MobType.Bothersome) ) {
-            TakeDamage(1);
+            TakeDamage(50);
             return;
         }
         if (other.GetType() == "block" ||other.GetType() == "invis") return;
@@ -559,6 +563,7 @@ class PlayerScript : ScriptComponent {
     /// Reduces player health
     void TakeDamage(int dmg) {
         mHealth -= dmg;
+        mDamageCooldown = mDamageCooldownLength;
         if (mHealth <= 0) {
             mHealth = 0;
             OnDeath();
