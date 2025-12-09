@@ -18,7 +18,7 @@ class CropType {
             mName = name;
             mGrowthTime = growthTime;
             mYieldAmount = yieldAmount;
-            mHealth = 100; // optional default
+            mHealth = 5; // optional default
         }
 
         /// Getters

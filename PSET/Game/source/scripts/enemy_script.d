@@ -64,7 +64,7 @@ class EnemyScript : ScriptComponent {
 
         GameObject go = *other;
 
-        if (is(go : Crop) && attackTimer <= 0 && (mEnemy.GetEnemyType().GetMobType() == MobType.Hostile || mEnemy.GetEnemyType().GetMobType() == MobType.Bothersome)) {
+        if (go.GetType == "crop" && attackTimer <= 0 && (mEnemy.GetEnemyType().GetMobType() == MobType.Hostile || mEnemy.GetEnemyType().GetMobType() == MobType.Bothersome)) {
             auto crop = cast(Crop)go;
             AttackTarget(crop);
             attackTimer = 1.0; // reset attack timer
@@ -187,7 +187,7 @@ class EnemyScript : ScriptComponent {
         ApplyFlip(anim, dirX);
         anim.PlayAnimSequence(GetDirectionAnimName("attack", dx, dy));
 
-        if (is(tgt : Crop)) {
+        if (tgt.GetType == "crop") {
             auto crop = cast(Crop)tgt;
             int dmg = mEnemy.GetEnemyType().GetPlantDamage();
             if (dmg > 0) {
