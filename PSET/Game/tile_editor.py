@@ -39,7 +39,7 @@ TILE_SIZE = 32
 TILESHEET_TILE_SIZE = 16  # Size of each tile in the tilesheet
 GRASS_TILESHEET_PATH = "assets/sprites/tiles_final/Grass_final.png"
 DIRT_TILESHEET_PATH = "assets/sprites/tiles_final/dirt.png"
-COBBLESTONE_TILESHEET_PATH = "assets/sprites/tiles_final/Grass_final.png"  # Using grass tilesheet as placeholder
+COBBLESTONE_TILESHEET_PATH = "assets/sprites/tiles_final/cobblestone.png"  # Using grass tilesheet as placeholder
 WATER_TILESHEET_PATH = "assets/sprites/tiles_final/Grass_final.png"  # Using grass tilesheet as placeholder
 
 
