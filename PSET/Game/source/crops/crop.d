@@ -19,6 +19,11 @@ enum GrowthStage {
     Baby,
     Mature
 }
+class FullGrownCrop : GameObject {
+    this(string objectType){
+        super(objectType);
+    }
+}
 
 class Crop : TileEntity {
     this(Scene s, CropType type, TileMap* tilemap, int row, int col) {

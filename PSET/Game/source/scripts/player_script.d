@@ -21,6 +21,9 @@ import tools.tool;
 import tools.tooltype;
 import enemies.enemy;
 import enemies.enemytype;
+import crops.crop;
+import crops.croptype;
+
 
 interface ICommand {
     void Execute();
@@ -45,46 +48,73 @@ class PickUpCommand : ICommand {
     GameApplication* mGameApplication;
     GameObject mPicked;
     RotationHelper mRotationHelper;
+    FullGrownCrop[] mInventory;
 
+    private float mStoreCooldown = 20;
+    private float mStoreTimer = -1;
 
-    this(GameObject player, PlayerScript playerScript, RotationHelper rotationHelper) {
+    Scene mScene;
+
+    this(GameObject player, PlayerScript playerScript, RotationHelper rotationHelper, Scene scene) {
         mPlayer = player;
         mPlayerScript = playerScript;
         mUseToolCommand = cast(ToolUseCommand) playerScript.mToolCommand;
         mRotationHelper = rotationHelper;
+        mScene = scene;
+    }
+
+    void ResetHolding() {
+        mPicked = null;
+        mPlayerScript.mPickupable = null;
+        mStoreTimer = -1;
+    }
+
+    void UpdateStoreTimer() {
+        if (mStoreTimer > 0) {
+            mStoreTimer--;
+            return;
+        }
+        if (mStoreTimer == 0) {
+            if (mPicked !is null) {
+                mScene.RemoveGameObject(mPicked.GetID());
+            }
+            ResetHolding();
+        }
     }
 
     override void Execute() {
+        if (mStoreTimer != -1) return;
         if (mPicked is null) {
-                auto picked = mPlayerScript.mPickupable;
-                if (picked !is null){
-                    mPicked = picked;
+            auto picked = mPlayerScript.mPickupable;
+            if (picked !is null) {
+                mPicked = picked;
+                auto fullGrownCrop = cast(FullGrownCrop) mPicked;
+                if (fullGrownCrop !is null) {
+                    mStoreTimer = mStoreCooldown;
+                    mPlayerScript.mPickupable = null;
                 }
-                return;
             }
+            return;
+        }
         auto picked = mPicked;
         auto pickedTrans = cast(TransformComponent) picked.GetComponent(ComponentType.TRANSFORM);
         auto pickedAnim = cast(AnimationComponent) picked.GetComponent(ComponentType.ANIMATION);
         pickedAnim.willRender = true;
         pickedAnim.mFrameInSequence = 0;
-
         pickedTrans.RotateTo(0);
-
-        mPicked = null;
-        mPlayerScript.mPickupable = null;
+        ResetHolding();
     }
 
     void UpdateToolPosition() {
         if (mPicked is null) return;
-
-        TransformComponent sTransform = cast(TransformComponent)mPlayer.GetComponent(ComponentType.TRANSFORM);
-        TransformComponent tTransform = cast(TransformComponent)mPicked.GetComponent(ComponentType.TRANSFORM);
-
+        TransformComponent sTransform = cast(TransformComponent) mPlayer.GetComponent(ComponentType.TRANSFORM);
+        TransformComponent tTransform = cast(TransformComponent) mPicked.GetComponent(ComponentType.TRANSFORM);
         auto offset = mRotationHelper.ForwardOffset();
         tTransform.SetPosition(sTransform.mRectangle.x + offset[0], sTransform.mRectangle.y + offset[1]);
         tTransform.RotateTo((mRotationHelper.mRotation > 90 && mRotationHelper.mRotation < 270) ? mRotationHelper.mRotation + 180 : -mRotationHelper.mRotation);
     }
 }
+
 
 class RotateCommand : ICommand {
     float mDr;
@@ -227,7 +257,7 @@ class RotationHelper {
         float rad = mRotation * (PI / 180.0);
         float dx = cos(rad) * distance;
         float dy = sin(rad) * distance;
-        return [dx*.75, dy*.75];
+        return [dx*.6, dy*.6];
     }
 
 
@@ -402,9 +432,7 @@ class PlayerScript : ScriptComponent {
     private int mHealth = 990;
     private int mMaxHealth = 1000;
 
-    GameObject[] inventory;
-
-    this(GameObject owner) {
+    this(GameObject owner, Scene scene) {
         super(owner);
 
         mInputHandler = new PlayerInputHandler(this);
@@ -419,15 +447,15 @@ class PlayerScript : ScriptComponent {
         mRotateRight = new RotateCommand(owner, 1);
         mRotationHelper = new RotationHelper(owner, 2, 8, .6);
 
-        mPickUpCommand = new PickUpCommand(mOwner, this, mRotationHelper);
+        mPickUpCommand = new PickUpCommand(mOwner, this, mRotationHelper, scene);
 
         mAnimationHelper = new AnimationHelper(owner, mMovementHelper, mRotationHelper, cast(PickUpCommand)mPickUpCommand);
         mToolCommand = new ToolUseCommand(mOwner, mAnimationHelper, cast(PickUpCommand)mPickUpCommand);
     }
-
     override void Update(float deltaTime) {
         if ((cast(PickUpCommand) mPickUpCommand).mPicked !is null){
             (cast(PickUpCommand) mPickUpCommand).UpdateToolPosition();
+            (cast(PickUpCommand) mPickUpCommand).UpdateStoreTimer();
         }
 
         float inputX = 0;

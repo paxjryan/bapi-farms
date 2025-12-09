@@ -159,7 +159,7 @@ struct Factory
         player.AddComponent!(ComponentType.TRANSFORM)(transform);
 
         // Player script
-        auto script = new PlayerScript(player);
+        auto script = new PlayerScript(player, mScene);
         player.AddComponent!(ComponentType.SCRIPT)(script);
 
         // Texture
@@ -306,11 +306,11 @@ struct Factory
         return seedBag;
     }
 
-    static GameObject CreateFullyGrown(CropType type, int x, int y, int range){
+    static FullGrownCrop CreateFullyGrown(CropType type, int x, int y, int range){
         x = x + uniform(-range, range + 1);
         y = y + uniform(-range, range + 1);
 
-        GameObject fullyGrown = new GameObject(type.GetName());
+        FullGrownCrop fullyGrown = new FullGrownCrop(type.GetName());
 
         auto transform = new TransformComponent(fullyGrown, x, y, 32, 32);
         fullyGrown.AddComponent!(ComponentType.TRANSFORM)(transform);
@@ -325,9 +325,6 @@ struct Factory
         fullyGrown.AddComponent!(ComponentType.ANIMATION)(animation);
         animation.mCurrentAnimationName = (type.GetName() ~ "_whole");
         
-        auto script = new PlantingScript(fullyGrown, mScene.mTileMap);
-        fullyGrown.AddComponent!(ComponentType.SCRIPT)(script);
-
         mScene.AddGameObject(fullyGrown);
 
         return fullyGrown;
