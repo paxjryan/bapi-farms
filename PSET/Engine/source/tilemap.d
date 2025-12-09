@@ -174,7 +174,12 @@ struct TileMap {
         int mapYIndex = yIndex + MAP_HEIGHT/2;
         mOccupiedMap[mapXIndex][mapYIndex] = occupied;
     }
-
+    
+    bool IsInBounds(int xIndex, int yIndex) {
+        int correctedX = xIndex + MAP_WIDTH / 2;
+        int correctedY = yIndex + MAP_HEIGHT / 2;
+        return correctedX >= 0 && correctedX < MAP_WIDTH && correctedY >= 0 && correctedY < MAP_HEIGHT;
+    }
 
     /// Sets the tile map slot at (xIndex, yIndex) to tile
     void SetTile(Tile tile, int xIndex, int yIndex) {

@@ -51,8 +51,10 @@ struct Factory
     /// Crop Factory Methods
     static Crop CreateCrop(CropType type, int row, int col)
     {
+        writeln("brokeHere");
         // can't double plant
-        if (mScene.mTileMap.IsOccupied(row, col)) return null;
+        if (!mScene.mTileMap.IsInBounds(row, col) || mScene.mTileMap.IsOccupied(row, col)) return null;
+        writeln("brokeHere");
         mScene.mTileMap.SetOccupied(row, col, true);
 
         auto crop = new Crop(mScene, type, mScene.mTileMap, row, col);
@@ -210,12 +212,12 @@ struct Factory
         return block;
     }
 
-    static Tool CreateTool(ToolType type){
+    static Tool CreateTool(ToolType type, int range){
         auto tool = new Tool(type);
 
         // Transform
-        int x = uniform(-32, 33);
-        int y = uniform(-32, 33);
+        int x = uniform(-range, range + 1);
+        int y = uniform(-range, range + 1);
 
         auto transform = new TransformComponent(tool, x, y, 128, 128);
         tool.AddComponent!(ComponentType.TRANSFORM)(transform);
@@ -277,5 +279,30 @@ struct Factory
         return tree;
     }
 
+    static GameObject CreatePlanteable(CropType type, int range){
+        int x = uniform(-range, range + 1);
+        int y = uniform(-range, range + 1);
 
+        GameObject seedBag = new GameObject(type.GetName());
+
+        auto transform = new TransformComponent(seedBag, x, y, 32, 32);
+        seedBag.AddComponent!(ComponentType.TRANSFORM)(transform);
+
+        auto collision = new CollisionComponent(seedBag, 0, 0, 32, 32);
+        seedBag.AddComponent!(ComponentType.COLLISION)(collision);
+            
+        auto texture = new TextureComponent(seedBag, mRenderer, type.GetName() ~ "Sprite");
+        seedBag.AddComponent!(ComponentType.TEXTURE)(texture);
+
+        auto animation = new AnimationComponent(seedBag, mRenderer, mScene.mCamera, type.GetName() ~ "AnimData");
+        seedBag.AddComponent!(ComponentType.ANIMATION)(animation);
+        animation.mCurrentAnimationName = (type.GetName() ~ "_bag");
+        
+        auto script = new PlantingScript(seedBag, mScene.mTileMap);
+        seedBag.AddComponent!(ComponentType.SCRIPT)(script);
+
+        mScene.AddGameObject(seedBag);
+
+        return seedBag;
+    }
 }

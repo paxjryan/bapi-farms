@@ -106,3 +106,37 @@ class WateringCanScript : ToolScript {
         }
     }
 }
+
+class PlantingScript : ToolScript {
+    this(GameObject owner, TileMap* t) {
+        super(owner, t);
+    }
+
+    override void UseTool(){
+        // // Changes the tile
+        // //====================================
+        //         int[2] tile = mGameApp.mTileMap.WorldToTile(targetX, targetY);
+        //         mGameApp.mTileMap.SetTile(1, 3, tile[0], tile[1]);
+
+        // Adds a game object to the map
+        //====================================
+
+        TransformComponent trans = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
+        int[] snapCoords = mTileMap.WorldToTile(trans.mRectangle.x, trans.mRectangle.y);
+        
+        foreach (cropType; Factory.mCropTypes) {
+            if (cropType.GetName() == mOwner.GetType()) {
+                Factory.CreateCrop(cropType, snapCoords[0], snapCoords[1]);
+                break;
+            }
+        }
+    }
+
+
+    override void OnCollision(GameObject* other, GameApplication* app){
+        if (other.GetType() == "player"){
+
+        }
+    
+    }
+}
