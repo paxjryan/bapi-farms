@@ -22,6 +22,7 @@ import resourcemanager;
 import camera;
 import engine_config;
 import ui_element;
+import goal_indicator;
 
 import scripts.player_script;
 import scripts.camera_follow_script;
@@ -159,8 +160,8 @@ struct Factory
         player.AddComponent!(ComponentType.TRANSFORM)(transform);
 
         // Player script
-        auto script = new PlayerScript(player, mScene);
-        player.AddComponent!(ComponentType.SCRIPT)(script);
+        auto playerScr = new PlayerScript(player, mScene);
+        player.AddComponent!(ComponentType.SCRIPT)(playerScr);
 
         // Texture
         auto tex = new TextureComponent(player, mRenderer, "playerSprite");
@@ -173,7 +174,7 @@ struct Factory
         // Collision
         auto collision = new CollisionComponent(player, 0, 0, 64, 64);
         player.AddComponent!(ComponentType.COLLISION)(collision);
-        collision.SetCollideHandler((other, _) { script.OnCollision(other); });
+        collision.SetCollideHandler((other, _) { playerScr.OnCollision(other); });
 
         // Camera follow script
         auto cameraFollowScript = new CameraFollowScript(player, mScene.mCamera, [SCREEN_WIDTH, SCREEN_HEIGHT], [WORLD_WIDTH, WORLD_HEIGHT]);
@@ -189,9 +190,28 @@ struct Factory
         player.AddComponent!(ComponentType.SCRIPT)(objScript);
 
         // Goals UI
+        // if (mScene.mName != "freeRoam") {
+        //     auto goalsUI = new GoalsUI(player, objScript, goalLines);
+        //     player.AddComponent!(ComponentType.SCRIPT)(goalsUI);
+        // }
         if (mScene.mName != "freeRoam") {
-            auto goalsUI = new GoalsUI(player, objScript, goalLines);
-            player.AddComponent!(ComponentType.SCRIPT)(goalsUI);
+            int xOffset = 0;
+            foreach (crop, goal; objScript.mGoals) {
+                SDL_FRect bmpRect;
+                if (crop == "wheat")  bmpRect = SDL_FRect(96, 0, 16, 16);
+                if (crop == "tomato") bmpRect = SDL_FRect(96, 32, 16, 16);
+                if (crop == "carrot") bmpRect = SDL_FRect(96, 64, 16, 16);
+
+                GoalIndicator gi = new GoalIndicator(mRenderer, mScene, SDL_FRect(25+xOffset, 75, 48, 48), crop, bmpRect, goal);
+                playerScr.mGoalIndicators ~= gi;
+
+                xOffset += 150;
+            }
+            // GoalIndicator tomatoGoalIndicator = new GoalIndicator(mRenderer, mScene, SDL_FRect(25, 75, 48, 48), "tomato", SDL_FRect(96, 32, 16, 16), 5);
+            // GoalIndicator carrotGoalIndicator = new GoalIndicator(mRenderer, mScene, SDL_FRect(200, 75, 48, 48), "carrot", SDL_FRect(96, 64, 16, 16), 4);
+            // PlayerScript playerScr = player.GetScript!PlayerScript();
+            // playerScr.mGoalIndicators ~= tomatoGoalIndicator;
+            // playerScr.mGoalIndicators ~= carrotGoalIndicator;
         }
 
         mScene.AddGameObject(player);

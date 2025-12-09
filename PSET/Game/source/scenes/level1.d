@@ -109,13 +109,6 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer, GameApplication* gameApp) {
 
     FillRequiredObjects(s);
 
-    // Add goal indicators after player so we can add them to player script
-    GoalIndicator tomatoGoalIndicator = new GoalIndicator(renderer, s, SDL_FRect(25, 75, 48, 48), "tomato", SDL_FRect(96, 32, 16, 16), 5);
-    GoalIndicator carrotGoalIndicator = new GoalIndicator(renderer, s, SDL_FRect(200, 75, 48, 48), "carrot", SDL_FRect(96, 64, 16, 16), 4);
-    PlayerScript playerScr = player.GetScript!PlayerScript();
-    playerScr.mGoalIndicators ~= tomatoGoalIndicator;
-    playerScr.mGoalIndicators ~= carrotGoalIndicator;
-
     // Spawn 5 random enemies
     foreach(i; 0 .. 5) {
         Factory.CreateRandomEnemy(player);

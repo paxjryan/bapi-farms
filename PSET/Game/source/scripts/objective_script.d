@@ -27,7 +27,7 @@ class ObjectiveScript : ScriptComponent {
         super(owner);
         mGoals["default"] = 0;
         mPlayerScript = owner.GetScript!(PlayerScript)();
-        mInventory = (cast(PickUpCommand)mPlayerScript.mPickUpCommand).mInventory;
+        mInventory = mPlayerScript.mInventory;
         mScene = null;
     }
 
@@ -55,6 +55,7 @@ class ObjectiveScript : ScriptComponent {
                 auto b_idx = uniform(0, names.length);
                 auto b = names[b_idx];
 
+                mGoals.clear();
                 mGoals[a] = cast(int)uniform(3, 6);
                 mGoals[b] = cast(int)uniform(3, 6);
                 break;
@@ -79,6 +80,7 @@ class ObjectiveScript : ScriptComponent {
                 auto c = names[c_idx];
 
                 // Random amounts between 5 and 10
+                mGoals.clear();
                 mGoals[a] = cast(int)uniform(5, 11);
                 mGoals[b] = cast(int)uniform(5, 11);
                 mGoals[c] = cast(int)uniform(5, 11);
@@ -87,12 +89,14 @@ class ObjectiveScript : ScriptComponent {
 
             case "freeRoam":
             {
+                mGoals.clear();
                 mGoals["freeRoam"] = 1;
                 break;
             }
 
             default:
             {
+                mGoals.clear();
                 mGoals["default"] = 0;
                 break;
             }
@@ -104,7 +108,7 @@ class ObjectiveScript : ScriptComponent {
     override void Update(float deltaTime) {
         if (mCompleted) return;
 
-        mInventory = (cast(PickUpCommand)mPlayerScript.mPickUpCommand).mInventory;
+        mInventory = mPlayerScript.mInventory;
 
         if (CheckGoals(mInventory)) {
             writeln(CheckGoals(mInventory));
