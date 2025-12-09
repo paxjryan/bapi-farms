@@ -1749,7 +1749,7 @@
       "deco" : "PS3sdl6render12SDL_Renderer"
      }
     ],
-    "endline" : 91,
+    "endline" : 96,
     "endchar" : 1
    }
   ]
@@ -5028,17 +5028,8 @@
  {
   "name" : "tools.tooltype",
   "kind" : "module",
-<<<<<<< HEAD
-<<<<<<< HEAD
   "file" : "source/tools/tooltype.d",
-  "comment" : "@file: tools/toolType.d\n@brief Represents a static tool type (data loaded from JSON)\n\nEach `ToolType` describes a specific usable tool in the game.\nThe JSON file should include fields like:\nname\n",
-=======
-  "file" : "source\\tools\\tooltype.d",
-=======
-  "file" : "source/tools/tooltype.d",
->>>>>>> b8f86ea (healthbar implementation)
   "comment" : "@file: tools/toolType.d\n@brief Represents a static tool type (data loaded from JSON)\n\nEach `ToolType` describes a specific usable tool in the game.\nThe JSON file should include fields like:\n    name\n",
->>>>>>> 03b86e4c6e368aa53c2f3ab5e5119e1b2096b272
   "members" : [
    {
     "name" : "std.stdio",
