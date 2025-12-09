@@ -161,12 +161,12 @@ class MovementHelper {
         );
     }
 
-    void ClampPosition(float worldWidth, float worldHeight) {
+    void ClampPosition(float mapWidth, float mapHeight) {
         TransformComponent transform = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
         auto collisionBox = (cast(CollisionComponent)mOwner.GetComponent(ComponentType.COLLISION)).GetHitbox;
 
-        float camXBound = worldWidth/2;
-        float camYBound = worldHeight/2;
+        float camXBound = mapWidth/2;
+        float camYBound = mapHeight/2;
 
         float x = collisionBox.x;
         float y = collisionBox.y;
@@ -452,7 +452,7 @@ class PlayerScript : ScriptComponent {
         }
 
         mMovementHelper.Move(inputX, inputY, deltaTime);
-        mMovementHelper.ClampPosition(WORLD_WIDTH, WORLD_HEIGHT);
+        mMovementHelper.ClampPosition(MAP_WIDTH*TILE_WIDTH, MAP_HEIGHT*TILE_HEIGHT);
 
         mRotationHelper.SnapToDirection(inputX, inputY);
         mAnimationHelper.Update();

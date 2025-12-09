@@ -68,8 +68,8 @@ struct Factory
 
     static Crop CreateRandomCrop()
     {
-        int row = uniform(-mScene.mTileMap.mMapWidth/2, mScene.mTileMap.mMapWidth/2-1);
-        int col = uniform(-mScene.mTileMap.mMapHeight/2, mScene.mTileMap.mMapHeight/2-1);
+        int row = uniform(-MAP_WIDTH/2, MAP_WIDTH/2-1);
+        int col = uniform(-MAP_HEIGHT/2, MAP_HEIGHT/2-1);
         CropType type = mCropTypes[uniform(0, mCropTypes.length)];
 
         return CreateCrop(type, row, col);

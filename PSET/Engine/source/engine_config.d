@@ -19,3 +19,12 @@ shared static int SCREEN_HEIGHT = 960;
 shared const float WORLD_WIDTH = 1920;
 /// Height of the game world
 shared const float WORLD_HEIGHT = 1920; 
+
+/// Width of the main tilemap, in number of tiles
+shared const int MAP_WIDTH = 20;
+/// Height of the main tilemap, in number of tiles
+shared const int MAP_HEIGHT = 20;
+/// Width of a tile displayed on screen in the TileMap
+shared const int TILE_WIDTH = 64;
+/// Height of a tile displayed on screen in the TileMap
+shared const int TILE_HEIGHT = 64;
