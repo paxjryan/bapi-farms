@@ -41,6 +41,25 @@ JSONValue loadMenuConfig(string configPath = "./assets/menu_config.json") {
     return parseJSON(jsonContent);
 }
 
+/// Create title UI element from config
+UIElement createMenuTitle(SDL_Renderer* renderer, JSONValue titleConfig) {
+    float spriteX = getFloat(titleConfig["spriteX"]);
+    float spriteY = getFloat(titleConfig["spriteY"]);
+    float spriteWidth = getFloat(titleConfig["spriteWidth"]);
+    float spriteHeight = getFloat(titleConfig["spriteHeight"]);
+    float scaleFactor = getFloat(titleConfig["scaleToHeight"]);
+    float y = getFloat(titleConfig["y"]);
+    
+    float targetHeight = SCREEN_HEIGHT * scaleFactor;
+    float aspectRatio = spriteWidth / spriteHeight;
+    float targetWidth = targetHeight * aspectRatio;
+    float xPos = (SCREEN_WIDTH - targetWidth) / 2.0f;
+    
+    UIElement titleElement = new UIElement(renderer, SDL_Color(0, 0, 0, 0), SDL_FRect(xPos, y, targetWidth, targetHeight));
+    titleElement.SetUIElementTexture(titleConfig["spriteSheet"].str ~ "Sprite", SDL_FRect(spriteX, spriteY, spriteWidth, spriteHeight));
+    return titleElement;
+}
+
 /// Create background UI element from config
 UIElement createMenuBackground(SDL_Renderer* renderer, JSONValue config) {
     auto bg = config["background"];

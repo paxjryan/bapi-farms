@@ -25,6 +25,16 @@ Scene MakeMenuScene(SDL_Renderer* renderer, GameApplication* gameApp) {
     // Create background
     s.mUIElements ~= createMenuBackground(renderer, config);
     
+    // Create title banner (behind title)
+    if (config["titleBanner"].type == JSONType.object) {
+        s.mUIElements ~= createMenuTitle(renderer, config["titleBanner"]);
+    }
+    
+    // Create title
+    if (config["title"].type == JSONType.object) {
+        s.mUIElements ~= createMenuTitle(renderer, config["title"]);
+    }
+    
     // Create buttons
     auto buttonTemplate = config["button"];
     auto buttons = config["buttons"].array;
