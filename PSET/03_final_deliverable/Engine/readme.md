@@ -1,15 +1,17 @@
 
 ## Game/Engine Publicity
 
-**Project Website**: *please edit the project website with a link here and also at the root directory of the READMD.md*
+**Project Website**: https://bmr076.github.io/finalproject-bapi-website/
 
 ## Compilation Instructions
 
-*Please edit if there are any special build instructions beyond running `dub`*
+Non-Mac: Run 'dub' in the Game directory.
+
+Mac: Run ./setup_mac_venv.sh and then run 'dub' in the Game directory.
 
 ## Add any additional notes here
 
-*your additional notes, or things ULA/TF/Instructors should know*
+Please see ../Game/instructions.md!
 
 ## Project Hieararchy
 

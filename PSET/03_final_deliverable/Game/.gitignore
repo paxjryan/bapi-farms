@@ -8,7 +8,6 @@ venv/
 *.exe
 build/
 tile_editor.spec
-source/
 *.pyc
 prog_sdl
 build/

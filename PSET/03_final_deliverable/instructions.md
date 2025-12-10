@@ -3,7 +3,9 @@
 Welcome to our farming simulator! Grow plants, defeat hostile enemies, and collect harvested crops to progress on to the next level. Plus, use the tile editor to generate, save, and load your own maps.
 
 ### Notes on building the project
-Run 'dub' in the Game directory.
+Non-Mac: Run 'dub' in the Game directory.
+
+Mac: Run ./setup_mac_venv.sh and then run 'dub' in the Game directory.
 
 Unfortunately there is still a windowing bug on WSL specifically where opening the tile editor then causes the mouse to become invisible when returning to the game - it should work OK on Windows, Mac, or Linux, though.
 
