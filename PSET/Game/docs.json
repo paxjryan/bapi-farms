@@ -3117,14 +3117,14 @@
       "deco" : "Pv"
      }
     ],
-    "endline" : 142,
+    "endline" : 150,
     "endchar" : 1
    },
    {
     "name" : "QuitGame",
     "kind" : "function",
     "protection" : "public",
-    "line" : 144,
+    "line" : 152,
     "char" : 6,
     "deco" : "FPvZv",
     "parameters" : [
@@ -3133,7 +3133,7 @@
       "deco" : "Pv"
      }
     ],
-    "endline" : 147,
+    "endline" : 155,
     "endchar" : 1
    }
   ]

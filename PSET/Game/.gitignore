@@ -2,6 +2,8 @@ docs/*
 !docs/styles/
 !docs/styles/**
 __dummy.html
+__pycache__/
+*.pyc
 prog_sdl
 docs.json
 *.html
