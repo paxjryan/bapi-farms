@@ -115,27 +115,35 @@ void GotoLevelEditor(void* app) {
     // Use venv Python interpreter to run tile_editor.py
     // This ensures PyQt6 and other dependencies from the venv are used
     string cwd = getcwd();
-    string engineDir = buildPath(cwd, "..", "Engine");
-    
-    // Build venv Python path (platform-specific)
-    string venvPython;
+    string editorRoot = buildPath(cwd, "tile_editor");
+
+    string exePath;
+    string tileEditorPath;
     version(Windows) {
-        venvPython = buildPath(engineDir, "venv", "Scripts", "python.exe");
-    } else {
-        venvPython = buildPath(engineDir, "venv", "bin", "python");
+        exePath = buildPath(editorRoot, "windows", "tile_editor.exe");
     }
-    
-    // tile_editor.py is in Game/ directory, assets are in Game/assets/
-    string tileEditorPath = buildPath(cwd, "tile_editor.py");
-    string mapFilePath = buildPath(cwd, "assets", "maps", "default_map.json");
-    
-    // Use venv Python if available, otherwise fall back to system python3
-    // No need to change working directory - game already runs from Game/
-    if (exists(venvPython)) {
-        sTileEditorPid = spawnProcess([venvPython, tileEditorPath, mapFilePath]);
-    } else {
-        writeln("Warning: venv Python not found at ", venvPython, ", using system python3");
-        sTileEditorPid = spawnProcess(["python3", tileEditorPath, mapFilePath]);
+    version(linux) {
+        exePath = buildPath(editorRoot, "linux", "tile_editor");
+    }
+    version(OSX) {
+        exePath = buildPath(cwd, "venv", "bin", "python");
+        tileEditorPath = buildPath(cwd, "tile_editor.py");
+    }
+
+    string mapPath = buildPath(cwd, "assets", "maps", "default_map.json");
+    version(OSX) {
+        if(exists(exePath)) {
+            sTileEditorPid = spawnProcess([exePath, tileEditorPath, mapPath]);
+        }
+        else {
+            writeln("Warning: venv Python not found at ", exePath, "using system python3");
+            sTileEditorPid = spawnProcess(["python3", tileEditorPath, mapPath]);
+        }
+    }
+
+    else {
+        // Start the editor
+        sTileEditorPid = spawnProcess([exePath, mapPath]);
     }
     
     sIsEditorRunning = true;
