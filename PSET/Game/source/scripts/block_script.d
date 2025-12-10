@@ -33,8 +33,16 @@ class BlockScript : ScriptComponent {
         auto ownerHit = ownerColl.GetHitbox();
         auto otherHit = otherColl.GetHitbox();
 
+        "owner hitbox:".writeln;
+        ownerHit.writeln;
+        "player hitbox:".writeln;
+        otherHit.writeln;
+
         float overlapX = (ownerHit.w / 2 + otherHit.w / 2) - abs(ownerHit.x - otherHit.x);
         float overlapY = (ownerHit.h / 2 + otherHit.h / 2) - abs(ownerHit.y - otherHit.y);
+
+        import std;
+        (overlapX.to!string~"x, "~overlapY.to!string~"y").writeln;
 
         if (overlapX <= overlapY) {
             if (otherHit.x > ownerHit.x) {
