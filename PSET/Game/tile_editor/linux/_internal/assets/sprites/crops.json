@@ -1,0 +1,34 @@
+{
+	"filepath":"./images/assets/crops.bmp",
+  	"format": {
+    	"width" : 112,
+    	"height" : 688, 
+    	"tileWidth" : 16,
+    	"tileHeight" : 16
+  	},
+  	"frames": {
+		"idle" : [0],
+    	"carrot_sign": [28],
+		"carrot_bag": [29],
+		"carrot_seed": [30],
+		"carrot_sprout": [31],
+		"carrot_baby": [32],
+		"carrot_mature": [33],
+		"carrot_whole": [34],
+		"wheat_sign": [0],
+		"wheat_bag": [1],
+		"wheat_seed": [2],
+		"wheat_sprout": [3],
+		"wheat_baby": [4],
+		"wheat_mature": [5],
+		"wheat_whole": [6],
+		"tomato_sign": [14],
+		"tomato_bag": [15],
+		"tomato_seed": [16],
+		"tomato_sprout": [17],
+		"tomato_baby": [18],
+		"tomato_mature": [19],
+		"tomato_whole": [20]
+  	}
+}
+
