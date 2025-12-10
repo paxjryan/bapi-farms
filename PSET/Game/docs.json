@@ -1690,14 +1690,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 272,
+      "endline" : 280,
       "endchar" : 5
      },
      {
       "name" : "CreateTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 274,
+      "line" : 282,
       "char" : 17,
       "storageClass" : [
        "static"
@@ -1717,14 +1717,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 322,
+      "endline" : 330,
       "endchar" : 5
      },
      {
       "name" : "CreateBackgroundTree",
       "kind" : "function",
       "protection" : "public",
-      "line" : 324,
+      "line" : 332,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1740,14 +1740,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 342,
+      "endline" : 350,
       "endchar" : 5
      },
      {
       "name" : "CreatePlanteable",
       "kind" : "function",
       "protection" : "public",
-      "line" : 344,
+      "line" : 352,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1767,14 +1767,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 367,
+      "endline" : 375,
       "endchar" : 5
      },
      {
       "name" : "CreateFullyGrown",
       "kind" : "function",
       "protection" : "public",
-      "line" : 369,
+      "line" : 377,
       "char" : 26,
       "storageClass" : [
        "static"
@@ -1798,7 +1798,7 @@
         "deco" : "i"
        }
       ],
-      "endline" : 391,
+      "endline" : 399,
       "endchar" : 5
      }
     ]
@@ -2373,14 +2373,14 @@
       "deco" : "PS15gameapplication15GameApplication"
      }
     ],
-    "endline" : 121,
+    "endline" : 122,
     "endchar" : 1
    },
    {
     "name" : "FillRequiredObjects",
     "kind" : "function",
     "protection" : "public",
-    "line" : 123,
+    "line" : 124,
     "char" : 6,
     "deco" : "FC5scene5SceneZv",
     "parameters" : [
@@ -2389,7 +2389,7 @@
       "deco" : "C5scene5Scene"
      }
     ],
-    "endline" : 172,
+    "endline" : 173,
     "endchar" : 1
    }
   ]
