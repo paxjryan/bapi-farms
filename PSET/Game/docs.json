@@ -3097,14 +3097,14 @@
       "deco" : "Pv"
      }
     ],
-    "endline" : 136,
+    "endline" : 150,
     "endchar" : 1
    },
    {
     "name" : "QuitGame",
     "kind" : "function",
     "protection" : "public",
-    "line" : 138,
+    "line" : 152,
     "char" : 6,
     "deco" : "FPvZv",
     "parameters" : [
@@ -3113,7 +3113,7 @@
       "deco" : "Pv"
      }
     ],
-    "endline" : 141,
+    "endline" : 155,
     "endchar" : 1
    }
   ]
@@ -6678,7 +6678,7 @@
   "name" : "tools.tooltype",
   "kind" : "module",
   "file" : "source/tools/tooltype.d",
-  "comment" : "@file: tools/toolType.d\n@brief Represents a static tool type (data loaded from JSON)\n\nEach `ToolType` describes a specific usable tool in the game.\nThe JSON file should include fields like:\nname\n",
+  "comment" : "@file: tools/toolType.d\n@brief Represents a static tool type (data loaded from JSON)\n\nEach `ToolType` describes a specific usable tool in the game.\nThe JSON file should include fields like:\n    name\n",
   "members" : [
    {
     "name" : "std.stdio",
