@@ -34,10 +34,10 @@ class CameraFollowScript : ScriptComponent {
         float playerX = targetTransform.mRectangle.x;
         float playerY = targetTransform.mRectangle.y;
 
-        float halfScreenW = screenDim[0] / 2;
-        float halfScreenH = screenDim[1] / 2;
-        float worldHalfW = worldDim[0] / 2;
-        float worldHalfH = worldDim[1] / 2;
+        float halfScreenW = screenDim[0]/2;
+        float halfScreenH = screenDim[1]/2;
+        float worldHalfW = worldDim[0]/2;
+        float worldHalfH = worldDim[1]/2;
 
         float cameraX = min(max(playerX, -worldHalfW + halfScreenW), worldHalfW - halfScreenW);
         float cameraY = min(max(playerY, -worldHalfH + halfScreenH + 160), worldHalfH - halfScreenH - 160);

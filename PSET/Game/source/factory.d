@@ -164,6 +164,7 @@ struct Factory
     {
         GameObject player = new GameObject("player");
 
+        // If player spawns in non-standeable tiles, find another place to put them
         int spawnX = 32;
         int spawnY = 32;
 
@@ -176,8 +177,8 @@ struct Factory
         int tileY = cast(int) floor(cast(double)spawnY / tileSize);
         if (tileMap.IsInBounds(tileX, tileY) && tileMap.GetTile(tileX, tileY).tileType == TileType.water) {
             bool found = false;
-            foreach(dx; -5 .. 6) {
-                foreach(dy; -5 .. 6) {
+            foreach(dx; -10 .. 11) {
+                foreach(dy; -10 .. 11) {
                     int nx = tileX + dx;
                     int ny = tileY + dy;
                     int cX = mapW / 2 + nx;
@@ -265,19 +266,22 @@ struct Factory
         mScene.AddGameObject(player);
         return player;
     }
-
+    /// Block Factory Methods
     static GameObject CreateBlock(string data, int x, int y, int w, int h){
         GameObject block = new GameObject(data);
-
+        // Transform
         auto transform = new TransformComponent(block, x, y, w, h);
         block.AddComponent!(ComponentType.TRANSFORM)(transform);
-
+        
+        // Collision
         auto collision = new CollisionComponent(block, 0, 0, w, h);
         block.AddComponent!(ComponentType.COLLISION)(collision);
-            
+        
+        // Texture
         auto texture = new TextureComponent(block, mRenderer, data ~ "Sprite");
         block.AddComponent!(ComponentType.TEXTURE)(texture);
-
+        
+        // Animation
         auto animation = new AnimationComponent(block, mRenderer, mScene.mCamera, data ~ "AnimData");
         block.AddComponent!(ComponentType.ANIMATION)(animation);
     
@@ -290,16 +294,20 @@ struct Factory
 
         return block;
     }
-
+    /// Invisible Block Factory Methods
     static GameObject CreateInvisBlock(string data, int x, int y, int w, int h){
         GameObject block = new GameObject(data);
 
+        // Transform
         auto transform = new TransformComponent(block, x, y, w, h);
         block.AddComponent!(ComponentType.TRANSFORM)(transform);
 
+        // Collision
         auto collision = new CollisionComponent(block, 0, 0, w, h);
         block.AddComponent!(ComponentType.COLLISION)(collision);
         collision.SetHitboxSize(w, h);
+       
+        // Texture
         auto texture = new TextureComponent(block, mRenderer, "shroom" ~ "Sprite");
         block.AddComponent!(ComponentType.TEXTURE)(texture);
 
@@ -318,11 +326,14 @@ struct Factory
         return block;
     }
 
+    /// Tool Factory Methods
     static Tool CreateTool(ToolType type, int x, int y){
         auto tool = new Tool(type);
-
+        
+        // Transformation
         auto transform = new TransformComponent(tool, x, y, 128, 128);
         tool.AddComponent!(ComponentType.TRANSFORM)(transform);
+        
         // Collision
         auto collision = new CollisionComponent(tool, type.GetOffset[0], type.GetOffset[1], 32, 32);
         tool.AddComponent!(ComponentType.COLLISION)(collision);
@@ -387,20 +398,24 @@ struct Factory
         
         return tree;
     }
-
+    /// Planteable Factory Methods
     static GameObject CreatePlanteable(CropType type, int x, int y){
 
         GameObject seedBag = new GameObject(type.GetName());
-
+        
+        // Transform
         auto transform = new TransformComponent(seedBag, x, y, 32, 32);
         seedBag.AddComponent!(ComponentType.TRANSFORM)(transform);
 
+        // Collision
         auto collision = new CollisionComponent(seedBag, 0, 0, 32, 32);
         seedBag.AddComponent!(ComponentType.COLLISION)(collision);
-            
+
+        // Texture
         auto texture = new TextureComponent(seedBag, mRenderer, type.GetName() ~ "Sprite");
         seedBag.AddComponent!(ComponentType.TEXTURE)(texture);
 
+        // Animation
         auto animation = new AnimationComponent(seedBag, mRenderer, mScene.mCamera, type.GetName() ~ "AnimData");
         seedBag.AddComponent!(ComponentType.ANIMATION)(animation);
         animation.mCurrentAnimationName = (type.GetName() ~ "_bag");
@@ -419,15 +434,19 @@ struct Factory
 
         FullGrownCrop fullyGrown = new FullGrownCrop(type.GetName());
 
+        // Transform
         auto transform = new TransformComponent(fullyGrown, x, y, 32, 32);
         fullyGrown.AddComponent!(ComponentType.TRANSFORM)(transform);
 
+        // Collision
         auto collision = new CollisionComponent(fullyGrown, 0, 0, 32, 32);
         fullyGrown.AddComponent!(ComponentType.COLLISION)(collision);
-            
+
+        // Texture  
         auto texture = new TextureComponent(fullyGrown, mRenderer, type.GetName() ~ "Sprite");
         fullyGrown.AddComponent!(ComponentType.TEXTURE)(texture);
 
+        // Animation
         auto animation = new AnimationComponent(fullyGrown, mRenderer, mScene.mCamera, type.GetName() ~ "AnimData");
         fullyGrown.AddComponent!(ComponentType.ANIMATION)(animation);
         animation.mCurrentAnimationName = (type.GetName() ~ "_whole");
