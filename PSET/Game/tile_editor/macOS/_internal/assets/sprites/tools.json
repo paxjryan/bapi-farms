@@ -1,0 +1,16 @@
+{
+	"filepath":"./images/assets/tools.bmp",
+  	"format": {
+    	"width" : 384,
+    	"height" : 768,
+    	"tileWidth" : 64,
+    	"tileHeight" : 64
+  	},
+  	"frames": {
+    	"idle": [0],
+		"hoe": [42],
+		"wateringCan": [60],
+		"axe": [6]
+  	}
+}
+
