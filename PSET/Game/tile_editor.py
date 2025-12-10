@@ -32,7 +32,7 @@ class TileEditorWindow(QMainWindow):
         self.model = TileMapModel()
         self.map_file: Optional[Path] = Path(map_file) if map_file else None
         
-        self.setWindowTitle("🌾 Farm Tile Editor")
+        self.setWindowTitle("Bapi Farm Tile Editor")
         self.setGeometry(100, 100, 1100, 850)
         self.setStyleSheet(APP_STYLE)
         
