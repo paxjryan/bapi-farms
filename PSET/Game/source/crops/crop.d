@@ -49,7 +49,7 @@ class Crop : TileEntity {
         // Add multiplier to growth timer
         growthTimer += deltaTime * mGrowthMultiplier;
 
-        if (growthTimer < 1.0f) return;
+        if (growthTimer < 3.0f) return;
         growthTimer = 0.0f;
         mCurrentGrowth++;
 

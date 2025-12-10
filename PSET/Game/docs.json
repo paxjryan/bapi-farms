@@ -1620,14 +1620,15 @@
         "default" : "null"
        }
       ],
-      "endline" : 267,
+      "endline" : 268,
       "endchar" : 5
      },
      {
       "name" : "CreateBlock",
       "kind" : "function",
       "protection" : "public",
-      "line" : 269,
+      "comment" : "Block Factory Methods\n",
+      "line" : 270,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1655,14 +1656,15 @@
         "deco" : "i"
        }
       ],
-      "endline" : 292,
+      "endline" : 296,
       "endchar" : 5
      },
      {
       "name" : "CreateInvisBlock",
       "kind" : "function",
       "protection" : "public",
-      "line" : 294,
+      "comment" : "Invisible Block Factory Methods\n",
+      "line" : 298,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1690,14 +1692,15 @@
         "deco" : "i"
        }
       ],
-      "endline" : 319,
+      "endline" : 327,
       "endchar" : 5
      },
      {
       "name" : "CreateTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 321,
+      "comment" : "Tool Factory Methods\n",
+      "line" : 330,
       "char" : 17,
       "storageClass" : [
        "static"
@@ -1717,14 +1720,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 369,
+      "endline" : 380,
       "endchar" : 5
      },
      {
       "name" : "CreateBackgroundTree",
       "kind" : "function",
       "protection" : "public",
-      "line" : 371,
+      "line" : 382,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1740,14 +1743,15 @@
         "deco" : "i"
        }
       ],
-      "endline" : 389,
+      "endline" : 400,
       "endchar" : 5
      },
      {
       "name" : "CreatePlanteable",
       "kind" : "function",
       "protection" : "public",
-      "line" : 391,
+      "comment" : "Planteable Factory Methods\n",
+      "line" : 402,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1767,14 +1771,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 414,
+      "endline" : 429,
       "endchar" : 5
      },
      {
       "name" : "CreateFullyGrown",
       "kind" : "function",
       "protection" : "public",
-      "line" : 416,
+      "line" : 431,
       "char" : 26,
       "storageClass" : [
        "static"
@@ -1798,7 +1802,7 @@
         "deco" : "i"
        }
       ],
-      "endline" : 438,
+      "endline" : 457,
       "endchar" : 5
      }
     ]
@@ -3800,10 +3804,20 @@
       "offset" : 76
      },
      {
+      "name" : "isHurt",
+      "kind" : "variable",
+      "protection" : "private",
+      "line" : 30,
+      "char" : 19,
+      "deco" : "f",
+      "init" : "-1.0F",
+      "offset" : 80
+     },
+     {
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 31,
+      "line" : 32,
       "char" : 5,
       "deco" : "FC7enemies5enemy5EnemyC5scene5SceneZC7scripts12enemy_script11EnemyScript",
       "originalType" : "(Enemy enemy, Scene scene)",
@@ -3817,14 +3831,14 @@
         "deco" : "C5scene5Scene"
        }
       ],
-      "endline" : 35,
+      "endline" : 36,
       "endchar" : 5
      },
      {
       "name" : "Update",
       "kind" : "function",
       "protection" : "public",
-      "line" : 38,
+      "line" : 39,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -3836,17 +3850,27 @@
         "deco" : "f"
        }
       ],
-      "endline" : 60,
+      "endline" : 71,
       "endchar" : 5,
       "overrides" : [
        "components.script_component.ScriptComponent.Update"
       ]
      },
      {
+      "name" : "StartHurtTimer",
+      "kind" : "function",
+      "protection" : "public",
+      "line" : 73,
+      "char" : 10,
+      "deco" : "FZv",
+      "endline" : 75,
+      "endchar" : 5
+     },
+     {
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 62,
+      "line" : 77,
       "char" : 10,
       "deco" : "FPC10gameobject10GameObjectZv",
       "parameters" : [
@@ -3855,14 +3879,14 @@
         "deco" : "PC10gameobject10GameObject"
        }
       ],
-      "endline" : 77,
+      "endline" : 92,
       "endchar" : 5
      },
      {
       "name" : "Wander",
       "kind" : "function",
       "protection" : "private",
-      "line" : 79,
+      "line" : 94,
       "char" : 18,
       "deco" : "FfZv",
       "parameters" : [
@@ -3871,24 +3895,24 @@
         "deco" : "f"
        }
       ],
-      "endline" : 109,
+      "endline" : 124,
       "endchar" : 5
      },
      {
       "name" : "FindClosestTarget",
       "kind" : "function",
       "protection" : "private",
-      "line" : 112,
+      "line" : 126,
       "char" : 24,
       "deco" : "FZC10gameobject10GameObject",
-      "endline" : 145,
+      "endline" : 159,
       "endchar" : 5
      },
      {
       "name" : "MoveTowardsTarget",
       "kind" : "function",
       "protection" : "private",
-      "line" : 147,
+      "line" : 161,
       "char" : 18,
       "deco" : "FC10gameobject10GameObjectfZv",
       "parameters" : [
@@ -3901,14 +3925,14 @@
         "deco" : "f"
        }
       ],
-      "endline" : 170,
+      "endline" : 184,
       "endchar" : 5
      },
      {
       "name" : "AttackTarget",
       "kind" : "function",
       "protection" : "private",
-      "line" : 173,
+      "line" : 187,
       "char" : 18,
       "deco" : "FC10gameobject10GameObjectZv",
       "parameters" : [
@@ -3917,14 +3941,14 @@
         "deco" : "C10gameobject10GameObject"
        }
       ],
-      "endline" : 206,
+      "endline" : 220,
       "endchar" : 5
      },
      {
       "name" : "GetDirectionAnimName",
       "kind" : "function",
       "protection" : "private",
-      "line" : 208,
+      "line" : 222,
       "char" : 20,
       "deco" : "FAyaffZQg",
       "parameters" : [
@@ -3941,14 +3965,14 @@
         "deco" : "f"
        }
       ],
-      "endline" : 228,
+      "endline" : 242,
       "endchar" : 5
      },
      {
       "name" : "ApplyFlip",
       "kind" : "function",
       "protection" : "private",
-      "line" : 229,
+      "line" : 243,
       "char" : 18,
       "deco" : "FC10components19animation_component18AnimationComponentfZv",
       "parameters" : [
@@ -3961,7 +3985,7 @@
         "deco" : "f"
        }
       ],
-      "endline" : 234,
+      "endline" : 248,
       "endchar" : 5
      }
     ]
@@ -6273,10 +6297,17 @@
     "protection" : "private"
    },
    {
+    "name" : "scripts.enemy_script",
+    "kind" : "import",
+    "line" : 23,
+    "char" : 8,
+    "protection" : "private"
+   },
+   {
     "name" : "ToolScript",
     "kind" : "class",
     "protection" : "public",
-    "line" : 23,
+    "line" : 25,
     "char" : 10,
     "base" : "components.script_component.ScriptComponent",
     "members" : [
@@ -6285,7 +6316,7 @@
       "kind" : "variable",
       "protection" : "public",
       "comment" : "Tilemap which this tool can be used on\n",
-      "line" : 25,
+      "line" : 27,
       "char" : 14,
       "deco" : "PS7tilemap7TileMap",
       "offset" : 24
@@ -6294,7 +6325,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 27,
+      "line" : 29,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectPS7tilemap7TileMapZC7scripts11tool_script10ToolScript",
       "originalType" : "(GameObject owner, TileMap* t)",
@@ -6308,14 +6339,14 @@
         "deco" : "PS7tilemap7TileMap"
        }
       ],
-      "endline" : 30,
+      "endline" : 32,
       "endchar" : 5
      },
      {
       "name" : "Update",
       "kind" : "function",
       "protection" : "public",
-      "line" : 32,
+      "line" : 34,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -6327,7 +6358,7 @@
         "deco" : "f"
        }
       ],
-      "endline" : 32,
+      "endline" : 34,
       "endchar" : 45,
       "overrides" : [
        "components.script_component.ScriptComponent.Update"
@@ -6337,17 +6368,17 @@
       "name" : "UseTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 34,
+      "line" : 36,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 34,
+      "endline" : 36,
       "endchar" : 22
      },
      {
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 36,
+      "line" : 38,
       "char" : 10,
       "deco" : "FPC10gameobject10GameObjectZv",
       "parameters" : [
@@ -6356,7 +6387,7 @@
         "deco" : "PC10gameobject10GameObject"
        }
       ],
-      "endline" : 36,
+      "endline" : 38,
       "endchar" : 42
      }
     ]
@@ -6365,7 +6396,7 @@
     "name" : "HoeScript",
     "kind" : "class",
     "protection" : "public",
-    "line" : 39,
+    "line" : 41,
     "char" : 1,
     "base" : "scripts.tool_script.ToolScript",
     "members" : [
@@ -6373,7 +6404,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 40,
+      "line" : 42,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectPS7tilemap7TileMapZC7scripts11tool_script9HoeScript",
       "originalType" : "(GameObject owner, TileMap* t)",
@@ -6387,20 +6418,20 @@
         "deco" : "PS7tilemap7TileMap"
        }
       ],
-      "endline" : 42,
+      "endline" : 44,
       "endchar" : 5
      },
      {
       "name" : "UseTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 44,
+      "line" : 46,
       "char" : 19,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZv",
-      "endline" : 81,
+      "endline" : 55,
       "endchar" : 5,
       "overrides" : [
        "scripts.tool_script.ToolScript.UseTool"
@@ -6410,7 +6441,7 @@
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 84,
+      "line" : 57,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -6422,7 +6453,7 @@
         "deco" : "PC10gameobject10GameObject"
        }
       ],
-      "endline" : 88,
+      "endline" : 58,
       "endchar" : 5,
       "overrides" : [
        "scripts.tool_script.ToolScript.OnCollision"
@@ -6434,7 +6465,7 @@
     "name" : "WateringCanScript",
     "kind" : "class",
     "protection" : "public",
-    "line" : 90,
+    "line" : 60,
     "char" : 1,
     "base" : "scripts.tool_script.ToolScript",
     "members" : [
@@ -6442,7 +6473,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 91,
+      "line" : 61,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectPS7tilemap7TileMapZC7scripts11tool_script17WateringCanScript",
       "originalType" : "(GameObject owner, TileMap* t)",
@@ -6456,20 +6487,20 @@
         "deco" : "PS7tilemap7TileMap"
        }
       ],
-      "endline" : 93,
+      "endline" : 63,
       "endchar" : 5
      },
      {
       "name" : "UseTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 95,
+      "line" : 65,
       "char" : 19,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZv",
-      "endline" : 114,
+      "endline" : 75,
       "endchar" : 5,
       "overrides" : [
        "scripts.tool_script.ToolScript.UseTool"
@@ -6479,7 +6510,7 @@
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 117,
+      "line" : 78,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -6491,7 +6522,7 @@
         "deco" : "PC10gameobject10GameObject"
        }
       ],
-      "endline" : 121,
+      "endline" : 79,
       "endchar" : 5,
       "overrides" : [
        "scripts.tool_script.ToolScript.OnCollision"
@@ -6503,7 +6534,7 @@
     "name" : "AxeScript",
     "kind" : "class",
     "protection" : "public",
-    "line" : 123,
+    "line" : 81,
     "char" : 1,
     "base" : "scripts.tool_script.ToolScript",
     "members" : [
@@ -6511,7 +6542,7 @@
       "name" : "mEnemy",
       "kind" : "variable",
       "protection" : "public",
-      "line" : 124,
+      "line" : 82,
       "char" : 11,
       "deco" : "C7enemies5enemy5Enemy",
       "originalType" : "Enemy",
@@ -6521,7 +6552,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 126,
+      "line" : 84,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectPS7tilemap7TileMapZC7scripts11tool_script9AxeScript",
       "originalType" : "(GameObject owner, TileMap* t)",
@@ -6535,20 +6566,20 @@
         "deco" : "PS7tilemap7TileMap"
        }
       ],
-      "endline" : 128,
+      "endline" : 86,
       "endchar" : 5
      },
      {
       "name" : "UseTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 130,
+      "line" : 88,
       "char" : 19,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZv",
-      "endline" : 135,
+      "endline" : 100,
       "endchar" : 5,
       "overrides" : [
        "scripts.tool_script.ToolScript.UseTool"
@@ -6558,13 +6589,13 @@
       "name" : "Update",
       "kind" : "function",
       "protection" : "public",
-      "line" : 136,
+      "line" : 101,
       "char" : 19,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZv",
-      "endline" : 138,
+      "endline" : 103,
       "endchar" : 5,
       "overrides" : [
        "components.script_component.ScriptComponent.Update"
@@ -6574,7 +6605,7 @@
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 140,
+      "line" : 105,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -6586,7 +6617,7 @@
         "deco" : "PC10gameobject10GameObject"
        }
       ],
-      "endline" : 152,
+      "endline" : 117,
       "endchar" : 5,
       "overrides" : [
        "scripts.tool_script.ToolScript.OnCollision"
@@ -6596,10 +6627,10 @@
       "name" : "CheckToolContinuedCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 154,
+      "line" : 119,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 169,
+      "endline" : 134,
       "endchar" : 5
      }
     ]
@@ -6608,7 +6639,7 @@
     "name" : "PlantingScript",
     "kind" : "class",
     "protection" : "public",
-    "line" : 172,
+    "line" : 137,
     "char" : 1,
     "base" : "scripts.tool_script.ToolScript",
     "members" : [
@@ -6616,7 +6647,7 @@
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 173,
+      "line" : 138,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectPS7tilemap7TileMapZC7scripts11tool_script14PlantingScript",
       "originalType" : "(GameObject owner, TileMap* t)",
@@ -6630,20 +6661,20 @@
         "deco" : "PS7tilemap7TileMap"
        }
       ],
-      "endline" : 175,
+      "endline" : 140,
       "endchar" : 5
      },
      {
       "name" : "UseTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 177,
+      "line" : 142,
       "char" : 19,
       "storageClass" : [
        "override"
       ],
       "deco" : "FZv",
-      "endline" : 194,
+      "endline" : 151,
       "endchar" : 5,
       "overrides" : [
        "scripts.tool_script.ToolScript.UseTool"
@@ -6653,7 +6684,7 @@
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 197,
+      "line" : 154,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -6665,7 +6696,7 @@
         "deco" : "PC10gameobject10GameObject"
        }
       ],
-      "endline" : 202,
+      "endline" : 155,
       "endchar" : 5,
       "overrides" : [
        "scripts.tool_script.ToolScript.OnCollision"

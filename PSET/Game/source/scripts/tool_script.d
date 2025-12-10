@@ -20,6 +20,8 @@ import crops.crop;
 import enemies.enemytype;
 import enemies.enemy;
 
+import scripts.enemy_script;
+
 abstract class ToolScript : ScriptComponent {
     /// Tilemap which this tool can be used on
     TileMap* mTileMap;
@@ -87,7 +89,14 @@ class AxeScript : ToolScript {
         if (mEnemy is null) return;
         CheckToolContinuedCollision();
         if (mEnemy is null) return;
-        mEnemy.TakeDamage(100);
+        mEnemy.TakeDamage(2);
+        auto scripts = mEnemy.GetScripts();
+        foreach (script ; scripts){
+            auto casted = cast (EnemyScript) script;
+            if (casted !is null){
+                casted.StartHurtTimer();
+            }
+        }
     }
     override void Update(){
         CheckToolContinuedCollision();

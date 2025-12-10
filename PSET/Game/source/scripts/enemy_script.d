@@ -27,6 +27,7 @@ class EnemyScript : ScriptComponent {
     private GameObject target = null;
     private float retargetTimer = 0.0;
     private float attackTimer = 0.0;
+    private float isHurt = -1;
 
     this(Enemy enemy, Scene scene) {
         super(cast(GameObject)enemy);
@@ -57,6 +58,20 @@ class EnemyScript : ScriptComponent {
         } else {
             Wander(deltaTime);
         }
+
+        auto animComp = cast(AnimationComponent) mEnemy.GetComponent(ComponentType.ANIMATION);
+        if (isHurt > 0){
+            isHurt--;
+            animComp.PlayAnimSequence("hit");
+
+        }
+        else if (isHurt == 0){
+            isHurt = -1;
+        }
+    }
+    
+    void StartHurtTimer(){
+        isHurt = 10;
     }
 
     void OnCollision(GameObject* other) {
@@ -107,7 +122,6 @@ class EnemyScript : ScriptComponent {
         ApplyFlip(anim, dirX);
         anim.PlayAnimSequence(animName);
     }
-
 
     private GameObject FindClosestTarget() {
         GameObject closest = null;
