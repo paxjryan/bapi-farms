@@ -6,9 +6,9 @@
 module engine_config;
 
 /// Print debug messages
-const DEBUG = true;
+const DEBUG = false;
 /// Render visible rectangles for hitboxes, object transform components and x and y axes in world space
-const HITBOXES_VISIBLE = DEBUG && true;
+const HITBOXES_VISIBLE = DEBUG && false;
 
 /// Width of the window in which to display the game
 shared static int SCREEN_WIDTH = 1280;
