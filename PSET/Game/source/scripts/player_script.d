@@ -562,6 +562,7 @@ class PlayerScript : ScriptComponent {
             TakeDamage(100);
             return;
         }
+        if (enemyPtr !is null && enemyPtr.GetType() == "enemy") return;
         if (other.GetType() == "block" ||other.GetType() == "invis") return;
         mPickupable = *other;
     }
@@ -588,7 +589,7 @@ class PlayerScript : ScriptComponent {
         bool metLevelRequirements = true;
 
         foreach(goalInd; mGoalIndicators) {
-            if (goalInd.mCropName in mInventory)
+            if (goalInd.mCropName == cropName)
                 goalInd.IncrementCurrentYield();
         }
     }

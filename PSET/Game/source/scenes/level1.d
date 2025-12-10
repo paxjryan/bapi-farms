@@ -196,10 +196,9 @@ void CreateBorderInvisBlocks() {
 
     for (int i = 0; i < numBlocksX; i++) {
         int x = -cast(int)(WORLD_WIDTH / 2) + blockWidth / 2 + i * stepX;
-        int y = cast(int)(WORLD_HEIGHT * 7 / 16);
-        Factory.CreateInvisBlock("invis", x, y, blockWidth, blockHeight);
-        Factory.CreateInvisBlock("invis", x, y + blockHeight*5/4, blockWidth, blockHeight*2);
-
+        Factory.CreateInvisBlock("invis", x, cast(int)(WORLD_HEIGHT * 7 / 16), blockWidth, blockHeight);
+        Factory.CreateInvisBlock("invis", x, cast(int)(WORLD_HEIGHT * 9 / 16), blockWidth, blockHeight*2);
+        Factory.CreateInvisBlock("invis", x, cast(int)(-WORLD_HEIGHT * 7 / 16), blockWidth, blockHeight*2);
     }
 
     int verticalHeight = blockHeight * 2;
@@ -215,6 +214,6 @@ void CreateBorderInvisBlocks() {
     int rightX = cast(int)(WORLD_WIDTH / 2) - blockWidth / 2;
     for (int i = 0; i < numBlocksY; i++) {
         int y = -cast(int)(WORLD_HEIGHT / 2) + verticalHeight / 2 + i * stepY;
-        Factory.CreateInvisBlock("invis", rightX, y, blockWidth, verticalHeight);
+        Factory.CreateInvisBlock("invis", rightX, y, blockWidth, verticalHeight*2);
     }
 }

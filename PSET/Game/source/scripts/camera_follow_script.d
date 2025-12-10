@@ -1,6 +1,6 @@
 module scripts.camera_follow_script;
 
-import std.stdio, std.math;
+import std.stdio, std.math, std.algorithm;
 
 import bindbc.sdl;
 
@@ -22,6 +22,7 @@ class CameraFollowScript : ScriptComponent {
         mOwner = owner;
         screenDim = sDim;
         worldDim = wDim;
+        Update(0);
     }
 
     override void Update(float deltaTime) {
@@ -33,12 +34,16 @@ class CameraFollowScript : ScriptComponent {
         float playerX = targetTransform.mRectangle.x;
         float playerY = targetTransform.mRectangle.y;
 
-        if (!(playerY + screenDim[1]/2 > worldDim[1]/2) && !(playerY - screenDim[1]/2 < -worldDim[1]/2 + 160)){
-            mCamera.SetCameraY(playerY);
-        }
+        float halfScreenW = screenDim[0] / 2;
+        float halfScreenH = screenDim[1] / 2;
+        float worldHalfW = worldDim[0] / 2;
+        float worldHalfH = worldDim[1] / 2;
 
-        if (!(playerX + screenDim[0]/2 > worldDim[0]/2) && !(playerX - screenDim[0]/2 < -worldDim[0]/2)){
-            mCamera.SetCameraX(playerX);
-        }
+        float cameraX = min(max(playerX, -worldHalfW + halfScreenW), worldHalfW - halfScreenW);
+        float cameraY = min(max(playerY, -worldHalfH + halfScreenH + 160), worldHalfH - halfScreenH - 160);
+
+        mCamera.SetCameraX(cameraX);
+        mCamera.SetCameraY(cameraY);
     }
+
 }

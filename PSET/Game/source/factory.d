@@ -164,8 +164,45 @@ struct Factory
     {
         GameObject player = new GameObject("player");
 
+        int spawnX = 32;
+        int spawnY = 32;
+
+        auto tileMap = mScene.mTileMap;
+        int tileSize = tileMap.mTileSize;
+        int mapW = tileMap.mMapWidth;
+        int mapH = tileMap.mMapHeight;
+
+        int tileX = cast(int) floor(cast(double)spawnX / tileSize);
+        int tileY = cast(int) floor(cast(double)spawnY / tileSize);
+        if (tileMap.IsInBounds(tileX, tileY) && tileMap.GetTile(tileX, tileY).tileType == TileType.water) {
+            bool found = false;
+            foreach(dx; -5 .. 6) {
+                foreach(dy; -5 .. 6) {
+                    int nx = tileX + dx;
+                    int ny = tileY + dy;
+                    int cX = mapW / 2 + nx;
+                    int cY = mapH / 2 - ny;
+                    if (tileMap.IsInBounds(nx, ny)) {
+                        auto t = tileMap.GetTile(cX, cY).tileType;
+                        if (t != TileType.water) {
+                            spawnX = nx * tileSize;
+                            spawnY = ny * tileSize;
+                            found = true;
+                            break;
+                        }
+                    }
+                }
+                if (found) break;
+            }
+
+            if (!found) {
+                spawnX = 32;
+                spawnY = 32;
+            }
+        }
+        
         // Transform
-        auto transform = new TransformComponent(player, 0, 0, 160, 160);
+        auto transform = new TransformComponent(player, spawnX, spawnY, 160, 160);
         player.AddComponent!(ComponentType.TRANSFORM)(transform);
 
         // Player script

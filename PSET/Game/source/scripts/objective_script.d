@@ -23,7 +23,7 @@ class ObjectiveScript : ScriptComponent {
     PlayerScript mPlayerScript;
     Scene mScene;
 
-    int mLevelCompleteTimer = 120;
+    int mLevelCompleteTimer = 60;
 
     this(GameObject owner) {
         super(owner);
@@ -109,7 +109,7 @@ class ObjectiveScript : ScriptComponent {
 
     override void Update(float deltaTime) {
         if (mCompleted) {
-            "completeed objectives".writeln;
+            "completed objectives".writeln;
             mLevelCompleteTimer--;
             if (mLevelCompleteTimer <= 0) {
                 // For now, just reload level 1 or go to level2
@@ -122,6 +122,7 @@ class ObjectiveScript : ScriptComponent {
                         break;
                     }
                 }
+                // mLevelCompleteTimer = 60;
             }
             return;
         }

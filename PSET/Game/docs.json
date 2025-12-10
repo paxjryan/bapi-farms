@@ -1620,14 +1620,14 @@
         "default" : "null"
        }
       ],
-      "endline" : 230,
+      "endline" : 267,
       "endchar" : 5
      },
      {
       "name" : "CreateBlock",
       "kind" : "function",
       "protection" : "public",
-      "line" : 232,
+      "line" : 269,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1655,14 +1655,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 255,
+      "endline" : 292,
       "endchar" : 5
      },
      {
       "name" : "CreateInvisBlock",
       "kind" : "function",
       "protection" : "public",
-      "line" : 257,
+      "line" : 294,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1690,14 +1690,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 282,
+      "endline" : 319,
       "endchar" : 5
      },
      {
       "name" : "CreateTool",
       "kind" : "function",
       "protection" : "public",
-      "line" : 284,
+      "line" : 321,
       "char" : 17,
       "storageClass" : [
        "static"
@@ -1717,14 +1717,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 332,
+      "endline" : 369,
       "endchar" : 5
      },
      {
       "name" : "CreateBackgroundTree",
       "kind" : "function",
       "protection" : "public",
-      "line" : 334,
+      "line" : 371,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1740,14 +1740,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 352,
+      "endline" : 389,
       "endchar" : 5
      },
      {
       "name" : "CreatePlanteable",
       "kind" : "function",
       "protection" : "public",
-      "line" : 354,
+      "line" : 391,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1767,14 +1767,14 @@
         "deco" : "i"
        }
       ],
-      "endline" : 377,
+      "endline" : 414,
       "endchar" : 5
      },
      {
       "name" : "CreateFullyGrown",
       "kind" : "function",
       "protection" : "public",
-      "line" : 379,
+      "line" : 416,
       "char" : 26,
       "storageClass" : [
        "static"
@@ -1798,7 +1798,7 @@
         "deco" : "i"
        }
       ],
-      "endline" : 401,
+      "endline" : 438,
       "endchar" : 5
      }
     ]
@@ -2161,14 +2161,14 @@
       "deco" : "PS15gameapplication15GameApplication"
      }
     ],
-    "endline" : 96,
+    "endline" : 97,
     "endchar" : 1
    },
    {
     "name" : "FillRequiredObjects",
     "kind" : "function",
     "protection" : "public",
-    "line" : 98,
+    "line" : 99,
     "char" : 6,
     "deco" : "FC5scene5SceneZv",
     "parameters" : [
@@ -2177,7 +2177,17 @@
       "deco" : "C5scene5Scene"
      }
     ],
-    "endline" : 147,
+    "endline" : 148,
+    "endchar" : 1
+   },
+   {
+    "name" : "CreateBorderInvisBlocks",
+    "kind" : "function",
+    "protection" : "public",
+    "line" : 149,
+    "char" : 6,
+    "deco" : "FZv",
+    "endline" : 180,
     "endchar" : 1
    }
   ]
@@ -2399,7 +2409,7 @@
     "line" : 189,
     "char" : 6,
     "deco" : "FZv",
-    "endline" : 220,
+    "endline" : 219,
     "endchar" : 1
    }
   ]
@@ -3317,6 +3327,13 @@
     "protection" : "private"
    },
    {
+    "name" : "std.algorithm",
+    "kind" : "import",
+    "line" : 3,
+    "char" : 29,
+    "protection" : "private"
+   },
+   {
     "name" : "bindbc.sdl",
     "kind" : "import",
     "line" : 5,
@@ -3436,14 +3453,14 @@
         "deco" : "Af"
        }
       ],
-      "endline" : 25,
+      "endline" : 26,
       "endchar" : 5
      },
      {
       "name" : "Update",
       "kind" : "function",
       "protection" : "public",
-      "line" : 27,
+      "line" : 28,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -3455,7 +3472,7 @@
         "deco" : "f"
        }
       ],
-      "endline" : 43,
+      "endline" : 47,
       "endchar" : 5,
       "overrides" : [
        "components.script_component.ScriptComponent.Update"
@@ -4504,7 +4521,7 @@
       "line" : 26,
       "char" : 9,
       "deco" : "i",
-      "init" : "120",
+      "init" : "60",
       "offset" : 64
      },
      {
@@ -4557,7 +4574,7 @@
         "deco" : "f"
        }
       ],
-      "endline" : 135,
+      "endline" : 136,
       "endchar" : 5,
       "overrides" : [
        "components.script_component.ScriptComponent.Update"
@@ -4567,7 +4584,7 @@
       "name" : "CheckGoals",
       "kind" : "function",
       "protection" : "public",
-      "line" : 137,
+      "line" : 138,
       "char" : 10,
       "deco" : "FHAyaiZb",
       "parameters" : [
@@ -4576,14 +4593,14 @@
         "deco" : "HAyai"
        }
       ],
-      "endline" : 144,
+      "endline" : 145,
       "endchar" : 5
      },
      {
       "name" : "Complete",
       "kind" : "function",
       "protection" : "public",
-      "line" : 146,
+      "line" : 147,
       "char" : 10,
       "deco" : "FC5scene5SceneZv",
       "parameters" : [
@@ -4592,7 +4609,7 @@
         "deco" : "C5scene5Scene"
        }
       ],
-      "endline" : 153,
+      "endline" : 154,
       "endchar" : 5
      }
     ]
@@ -6041,24 +6058,24 @@
         "deco" : "PC10gameobject10GameObject"
        }
       ],
-      "endline" : 567,
+      "endline" : 568,
       "endchar" : 5
      },
      {
       "name" : "CheckToolContinuedCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 569,
+      "line" : 570,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 583,
+      "endline" : 584,
       "endchar" : 5
      },
      {
       "name" : "CollectCrop",
       "kind" : "function",
       "protection" : "public",
-      "line" : 585,
+      "line" : 586,
       "char" : 10,
       "deco" : "FAyaZv",
       "parameters" : [
@@ -6067,7 +6084,7 @@
         "deco" : "Aya"
        }
       ],
-      "endline" : 594,
+      "endline" : 595,
       "endchar" : 5
      },
      {
@@ -6075,7 +6092,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Reduces player health\n",
-      "line" : 597,
+      "line" : 598,
       "char" : 10,
       "deco" : "FiZv",
       "parameters" : [
@@ -6084,7 +6101,7 @@
         "deco" : "i"
        }
       ],
-      "endline" : 604,
+      "endline" : 605,
       "endchar" : 5
      },
      {
@@ -6092,10 +6109,10 @@
       "kind" : "function",
       "protection" : "private",
       "comment" : "Called when player dies\n",
-      "line" : 607,
+      "line" : 608,
       "char" : 18,
       "deco" : "FZv",
-      "endline" : 612,
+      "endline" : 613,
       "endchar" : 5
      },
      {
@@ -6103,10 +6120,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Get current health\n",
-      "line" : 615,
+      "line" : 616,
       "char" : 9,
       "deco" : "FZi",
-      "endline" : 615,
+      "endline" : 616,
       "endchar" : 39
      },
      {
@@ -6114,10 +6131,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Get max health\n",
-      "line" : 618,
+      "line" : 619,
       "char" : 9,
       "deco" : "FZi",
-      "endline" : 618,
+      "endline" : 619,
       "endchar" : 45
      }
     ]

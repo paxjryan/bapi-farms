@@ -183,7 +183,7 @@ void CreateBorderInvisBlocks() {
         int y = cast(int)(WORLD_HEIGHT * 7 / 16);
         Factory.CreateInvisBlock("invis", x, y, blockWidth, blockHeight);
         Factory.CreateInvisBlock("invis", x, y + blockHeight*5/4, blockWidth, blockHeight*2);
-
+        Factory.CreateInvisBlock("invis", x, cast(int)(-WORLD_HEIGHT * 7 / 16), blockWidth, blockHeight*2);
     }
 
     int verticalHeight = blockHeight * 2;
