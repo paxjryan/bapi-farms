@@ -1620,22 +1620,14 @@
         "default" : "null"
        }
       ],
-<<<<<<< HEAD
-      "endline" : 228,
-=======
-      "endline" : 221,
->>>>>>> f47d92d (death and level transition ui)
+      "endline" : 230,
       "endchar" : 5
      },
      {
       "name" : "CreateBlock",
       "kind" : "function",
       "protection" : "public",
-<<<<<<< HEAD
-      "line" : 230,
-=======
-      "line" : 223,
->>>>>>> f47d92d (death and level transition ui)
+      "line" : 232,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1663,22 +1655,14 @@
         "deco" : "i"
        }
       ],
-<<<<<<< HEAD
-      "endline" : 253,
-=======
-      "endline" : 246,
->>>>>>> f47d92d (death and level transition ui)
+      "endline" : 255,
       "endchar" : 5
      },
      {
       "name" : "CreateInvisBlock",
       "kind" : "function",
       "protection" : "public",
-<<<<<<< HEAD
-      "line" : 255,
-=======
-      "line" : 248,
->>>>>>> f47d92d (death and level transition ui)
+      "line" : 257,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1706,22 +1690,14 @@
         "deco" : "i"
        }
       ],
-<<<<<<< HEAD
-      "endline" : 272,
-=======
-      "endline" : 265,
->>>>>>> f47d92d (death and level transition ui)
+      "endline" : 274,
       "endchar" : 5
      },
      {
       "name" : "CreateTool",
       "kind" : "function",
       "protection" : "public",
-<<<<<<< HEAD
-      "line" : 274,
-=======
-      "line" : 267,
->>>>>>> f47d92d (death and level transition ui)
+      "line" : 276,
       "char" : 17,
       "storageClass" : [
        "static"
@@ -1741,22 +1717,14 @@
         "deco" : "i"
        }
       ],
-<<<<<<< HEAD
-      "endline" : 322,
-=======
-      "endline" : 315,
->>>>>>> f47d92d (death and level transition ui)
+      "endline" : 324,
       "endchar" : 5
      },
      {
       "name" : "CreateBackgroundTree",
       "kind" : "function",
       "protection" : "public",
-<<<<<<< HEAD
-      "line" : 324,
-=======
-      "line" : 317,
->>>>>>> f47d92d (death and level transition ui)
+      "line" : 326,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1772,22 +1740,14 @@
         "deco" : "i"
        }
       ],
-<<<<<<< HEAD
-      "endline" : 342,
-=======
-      "endline" : 335,
->>>>>>> f47d92d (death and level transition ui)
+      "endline" : 344,
       "endchar" : 5
      },
      {
       "name" : "CreatePlanteable",
       "kind" : "function",
       "protection" : "public",
-<<<<<<< HEAD
-      "line" : 344,
-=======
-      "line" : 337,
->>>>>>> f47d92d (death and level transition ui)
+      "line" : 346,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1807,22 +1767,14 @@
         "deco" : "i"
        }
       ],
-<<<<<<< HEAD
-      "endline" : 367,
-=======
-      "endline" : 360,
->>>>>>> f47d92d (death and level transition ui)
+      "endline" : 369,
       "endchar" : 5
      },
      {
       "name" : "CreateFullyGrown",
       "kind" : "function",
       "protection" : "public",
-<<<<<<< HEAD
-      "line" : 369,
-=======
-      "line" : 362,
->>>>>>> f47d92d (death and level transition ui)
+      "line" : 371,
       "char" : 26,
       "storageClass" : [
        "static"
@@ -1846,11 +1798,7 @@
         "deco" : "i"
        }
       ],
-<<<<<<< HEAD
-      "endline" : 391,
-=======
-      "endline" : 384,
->>>>>>> f47d92d (death and level transition ui)
+      "endline" : 393,
       "endchar" : 5
      }
     ]
@@ -2639,7 +2587,7 @@
       "deco" : "C5scene5Scene"
      }
     ],
-    "endline" : 146,
+    "endline" : 171,
     "endchar" : 1
    }
   ]
@@ -6073,39 +6021,24 @@
         "deco" : "PC10gameobject10GameObject"
        }
       ],
-<<<<<<< HEAD
-      "endline" : 551,
-=======
       "endline" : 567,
->>>>>>> f47d92d (death and level transition ui)
       "endchar" : 5
      },
      {
       "name" : "CheckToolContinuedCollision",
       "kind" : "function",
       "protection" : "public",
-<<<<<<< HEAD
-      "line" : 553,
-      "char" : 10,
-      "deco" : "FZv",
-      "endline" : 567,
-=======
       "line" : 569,
       "char" : 10,
       "deco" : "FZv",
       "endline" : 583,
->>>>>>> f47d92d (death and level transition ui)
       "endchar" : 5
      },
      {
       "name" : "CollectCrop",
       "kind" : "function",
       "protection" : "public",
-<<<<<<< HEAD
-      "line" : 569,
-=======
       "line" : 585,
->>>>>>> f47d92d (death and level transition ui)
       "char" : 10,
       "deco" : "FAyaZv",
       "parameters" : [
@@ -6114,11 +6047,7 @@
         "deco" : "Aya"
        }
       ],
-<<<<<<< HEAD
-      "endline" : 583,
-=======
       "endline" : 594,
->>>>>>> f47d92d (death and level transition ui)
       "endchar" : 5
      },
      {
@@ -6126,11 +6055,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Reduces player health\n",
-<<<<<<< HEAD
-      "line" : 586,
-=======
       "line" : 597,
->>>>>>> f47d92d (death and level transition ui)
       "char" : 10,
       "deco" : "FiZv",
       "parameters" : [
@@ -6139,11 +6064,7 @@
         "deco" : "i"
        }
       ],
-<<<<<<< HEAD
-      "endline" : 593,
-=======
       "endline" : 604,
->>>>>>> f47d92d (death and level transition ui)
       "endchar" : 5
      },
      {
@@ -6151,17 +6072,10 @@
       "kind" : "function",
       "protection" : "private",
       "comment" : "Called when player dies\n",
-<<<<<<< HEAD
-      "line" : 596,
-      "char" : 18,
-      "deco" : "FZv",
-      "endline" : 599,
-=======
       "line" : 607,
       "char" : 18,
       "deco" : "FZv",
       "endline" : 612,
->>>>>>> f47d92d (death and level transition ui)
       "endchar" : 5
      },
      {
@@ -6169,17 +6083,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Get current health\n",
-<<<<<<< HEAD
-      "line" : 602,
-      "char" : 9,
-      "deco" : "FZi",
-      "endline" : 602,
-=======
       "line" : 615,
       "char" : 9,
       "deco" : "FZi",
       "endline" : 615,
->>>>>>> f47d92d (death and level transition ui)
       "endchar" : 39
      },
      {
@@ -6187,17 +6094,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Get max health\n",
-<<<<<<< HEAD
-      "line" : 605,
-      "char" : 9,
-      "deco" : "FZi",
-      "endline" : 605,
-=======
       "line" : 618,
       "char" : 9,
       "deco" : "FZi",
       "endline" : 618,
->>>>>>> f47d92d (death and level transition ui)
       "endchar" : 45
      }
     ]
