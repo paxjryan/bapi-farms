@@ -166,31 +166,43 @@ struct TileMap {
     }
 
     bool IsOccupied(int xIndex, int yIndex) {
-        int mapXIndex = xIndex + MAP_WIDTH/2;
-        int mapYIndex = yIndex + MAP_HEIGHT/2;
-        return mOccupiedMap[mapXIndex][mapYIndex];
+        int correctedX = MAP_WIDTH / 2 + xIndex;
+        int correctedY = MAP_HEIGHT / 2 - yIndex;
+        return mOccupiedMap[correctedX][correctedY];
     }
 
     void SetOccupied(int xIndex, int yIndex, bool occupied) {
-        int mapXIndex = xIndex + MAP_WIDTH/2;
-        int mapYIndex = yIndex + MAP_HEIGHT/2;
-        mOccupiedMap[mapXIndex][mapYIndex] = occupied;
+        int correctedX = MAP_WIDTH / 2 + xIndex;
+        int correctedY = MAP_HEIGHT / 2 - yIndex;
+        mOccupiedMap[correctedX][correctedY] = occupied;
     }
-    
+
     bool IsInBounds(int xIndex, int yIndex) {
-        int correctedX = xIndex + MAP_WIDTH / 2;
-        int correctedY = yIndex + MAP_HEIGHT / 2;
+        int correctedX = MAP_WIDTH / 2 + xIndex;
+        int correctedY = MAP_HEIGHT / 2 - yIndex;
         return correctedX >= 0 && correctedX < MAP_WIDTH && correctedY >= 0 && correctedY < MAP_HEIGHT;
     }
 
+
     /// Sets the tile map slot at (xIndex, yIndex) to tile
     void SetTile(Tile tile, int xIndex, int yIndex) {
-        int correctedX = MAP_WIDTH/2 + xIndex;
-        int correctedY = MAP_HEIGHT/2 - yIndex;
-        if (correctedX >= 0 && correctedX < MAP_WIDTH && correctedY >= 0 && correctedY < MAP_HEIGHT){
+        int correctedX = MAP_WIDTH / 2 + xIndex;
+        int correctedY = MAP_HEIGHT / 2 - yIndex;
+        if (correctedX >= 0 && correctedX < MAP_WIDTH && correctedY >= 0 && correctedY < MAP_HEIGHT) {
             mMap[correctedX][correctedY] = tile;
         }
     }
+
+
+    Tile GetTile(int xIndex, int yIndex) {
+        int correctedX = MAP_WIDTH / 2 + xIndex;
+        int correctedY = MAP_HEIGHT / 2 - 1 - yIndex;
+        if (correctedX >= 0 && correctedX < MAP_WIDTH && correctedY >= 0 && correctedY < MAP_HEIGHT) {
+            return mMap[correctedX][correctedY];
+        }
+        return Tile.init;
+    }
+
 
     void SetTile(int tileXIndex, int tileYIndex, int xIndex, int yIndex) {
         int correctedX = MAP_WIDTH/2 + xIndex;
@@ -202,25 +214,32 @@ struct TileMap {
         }
     }
 
-    int[] WorldToTile(float x, float y){
-        int tileX = cast(int) floor(x / TILE_WIDTH);
-        int tileY = cast(int) floor(y / TILE_HEIGHT);
+    int[] WorldToTile(float x, float y) {
+        int tileX = cast(int) floor((x) / TILE_WIDTH);
+        int tileY = cast(int) floor((y) / TILE_HEIGHT);
+
         return [tileX, tileY];
     }
-    GameObject GetEntityAt(int row, int col) {
-        if (!IsInBounds(row, col)) return null;
-        int correctedRow = row + MAP_WIDTH / 2;
-        int correctedCol = col + MAP_HEIGHT / 2;
-        return mGameObjectMap[correctedRow][correctedCol];
+
+    GameObject GetEntityAt(int xIndex, int yIndex) {
+        int correctedX = MAP_WIDTH / 2 + xIndex;
+        int correctedY = MAP_HEIGHT / 2 - yIndex;
+        if (correctedX >= 0 && correctedX < MAP_WIDTH && correctedY >= 0 && correctedY < MAP_HEIGHT) {
+            return mGameObjectMap[correctedX][correctedY];
+        }
+        return null;
     }
 
-    void SetEntityAt(int row, int col, GameObject obj) {
-        if (!IsInBounds(row, col)) return;
-        int correctedRow = row + MAP_WIDTH / 2;
-        int correctedCol = col + MAP_HEIGHT / 2;
-        mGameObjectMap[correctedRow][correctedCol] = obj;
-        SetOccupied(row, col, true);
+
+    void SetEntityAt(int xIndex, int yIndex, GameObject entity) {
+        int correctedX = MAP_WIDTH / 2 + xIndex;
+        int correctedY = MAP_HEIGHT / 2 - yIndex;
+        if (correctedX >= 0 && correctedX < MAP_WIDTH && correctedY >= 0 && correctedY < MAP_HEIGHT) {
+            mGameObjectMap[correctedX][correctedY] = entity;
+            mOccupiedMap[correctedX][correctedY] = true;
+        }
     }
+
 
 
     /// Save the tile map to a JSON file

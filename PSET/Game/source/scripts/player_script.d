@@ -539,9 +539,11 @@ class PlayerScript : ScriptComponent {
         if (other is null) return;
 
         auto enemyPtr = cast(Enemy*) other;
-        if (enemyPtr !is null && enemyPtr.GetType() == "enemy" && mDamageCooldown <= 0 &&
-                (enemyPtr.GetEnemyType.GetMobType == MobType.Hostile || enemyPtr.GetEnemyType.GetMobType == MobType.Bothersome) ) {
-            TakeDamage(50);
+        if (enemyPtr !is null && enemyPtr.GetType() == "enemy"){
+            if (mDamageCooldown <= 0 &&
+                    (enemyPtr.GetEnemyType.GetMobType == MobType.Hostile || enemyPtr.GetEnemyType.GetMobType == MobType.Bothersome) ) {
+                TakeDamage(50);
+            }
             return;
         }
         if (other.GetType() == "block" ||other.GetType() == "invis") return;

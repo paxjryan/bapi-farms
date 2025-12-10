@@ -52,10 +52,19 @@ struct Factory
     static ToolType[] mToolTypes;
     
     /// Crop Factory Methods
-    static Crop CreateCrop(CropType type, int row, int col)
-    {
+    static Crop CreateCrop(CropType type, float x, float y)
+    {   
+        auto wTT = mScene.mTileMap.WorldToTile(x, y);
+        
+        int row = wTT[0];
+        int col = wTT[1];
+
         // can't double plant
         if (!mScene.mTileMap.IsInBounds(row, col) || mScene.mTileMap.IsOccupied(row, col)) return null;
+        
+        TileType tileType = mScene.mTileMap.GetTile(row, col).tileType;
+
+        if (!(tileType == TileType.grass || tileType == TileType.dirt)) return null;
 
         auto crop = new Crop(mScene, type, mScene.mTileMap, row, col);
         mScene.mTileMap.SetEntityAt(row, col, crop);
