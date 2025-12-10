@@ -4,7 +4,6 @@ docs/*
 __dummy.html
 __pycache__/
 venv/
-*.so
 *.dll
 *.exe
 build/
