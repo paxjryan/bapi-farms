@@ -3,7 +3,12 @@ docs/*
 !docs/styles/**
 __dummy.html
 __pycache__/
-tile_editor/
+venv/
+*.so
+*.dll
+*.exe
+build/
+tile_editor/*
 tile_editor.spec
 libSDL3_ttf.so
 source/
