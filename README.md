@@ -14,3 +14,7 @@ Website: https://bmr076.github.io/finalproject-bapi-website/
   * For autotiling: https://code.tutsplus.com/how-to-use-tile-bitmasking-to-auto-tile-your-level-layouts--cms-25673t , https://www.youtube.com/watch?v=mQRokJfkLY4
   * (tbd if any)
   * (tbd if any)
+
+## How to Run the Game
+* For Windows/Linux users, run dub in the Game folder
+* For Mac users, in the Game folder, run ./setup_mac_venv.sh and then dub run --compiler=ldc2
