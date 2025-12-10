@@ -131,3 +131,27 @@ class UIButton : UIElement {
         );
     }
 }
+
+class UIPopup : UIElement {
+    string mText;
+
+    this(SDL_Renderer* renderer, SDL_FRect screenRect, string text) {
+        super(renderer, SDL_Color(0, 0, 0, 0), screenRect);
+        mText = text;
+    }
+
+    void Display() {
+        mBackgroundColor = SDL_Color(0, 0, 0, 200);
+        SetUIElementText(
+            mText, 
+            SDL_Color(255, 255, 255, 255), 
+            ResourceManager.LoadFontResource("scoreFont", 144), 
+            SDL_FRect(mScreenRect.x, mScreenRect.y, mScreenRect.w, mScreenRect.h)
+        );
+    }
+
+    void Hide() {
+        mBackgroundColor = SDL_Color(0, 0, 0, 0);
+        mTextTexture = null;
+    }
+}

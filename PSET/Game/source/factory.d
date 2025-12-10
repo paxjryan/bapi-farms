@@ -199,10 +199,6 @@ struct Factory
         player.AddComponent!(ComponentType.SCRIPT)(objScript);
 
         // Goals UI
-        // if (mScene.mName != "freeRoam") {
-        //     auto goalsUI = new GoalsUI(player, objScript, goalLines);
-        //     player.AddComponent!(ComponentType.SCRIPT)(goalsUI);
-        // }
         if (mScene.mName != "freeRoam") {
             int xOffset = 0;
             foreach (crop, goal; objScript.mGoals) {
@@ -216,12 +212,18 @@ struct Factory
 
                 xOffset += 150;
             }
-            // GoalIndicator tomatoGoalIndicator = new GoalIndicator(mRenderer, mScene, SDL_FRect(25, 75, 48, 48), "tomato", SDL_FRect(96, 32, 16, 16), 5);
-            // GoalIndicator carrotGoalIndicator = new GoalIndicator(mRenderer, mScene, SDL_FRect(200, 75, 48, 48), "carrot", SDL_FRect(96, 64, 16, 16), 4);
-            // PlayerScript playerScr = player.GetScript!PlayerScript();
-            // playerScr.mGoalIndicators ~= tomatoGoalIndicator;
-            // playerScr.mGoalIndicators ~= carrotGoalIndicator;
         }
+
+        // Death popup UI
+        UIPopup deathPopup = new UIPopup(mRenderer, SDL_FRect(SCREEN_WIDTH/4, SCREEN_HEIGHT/4, SCREEN_WIDTH/2, SCREEN_HEIGHT/4), "You died!");
+        playerScr.mDeathPopup = deathPopup;
+        mScene.mUIElements ~= deathPopup;
+
+        // Level completed UI
+        UIPopup levelCompletePopup = new UIPopup(mRenderer, SDL_FRect(SCREEN_WIDTH/4, SCREEN_HEIGHT/4, SCREEN_WIDTH/2, SCREEN_HEIGHT/4), "Level complete!");
+        playerScr.mLevelCompletePopup = levelCompletePopup;
+        mScene.mUIElements ~= levelCompletePopup;
+
 
         mScene.AddGameObject(player);
         return player;
