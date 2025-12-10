@@ -33,6 +33,7 @@
 
     },
     "Sounds": {
+        "music": "./assets/audio/no-copyright-music.wav"
     },
     "Fonts": {
         "score": "./assets/fonts/bodoni.ttf",
