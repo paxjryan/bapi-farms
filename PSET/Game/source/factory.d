@@ -52,10 +52,19 @@ struct Factory
     static ToolType[] mToolTypes;
     
     /// Crop Factory Methods
-    static Crop CreateCrop(CropType type, int row, int col)
-    {
+    static Crop CreateCrop(CropType type, float x, float y)
+    {   
+        auto wTT = mScene.mTileMap.WorldToTile(x, y);
+        
+        int row = wTT[0];
+        int col = wTT[1];
+
         // can't double plant
         if (!mScene.mTileMap.IsInBounds(row, col) || mScene.mTileMap.IsOccupied(row, col)) return null;
+        
+        TileType tileType = mScene.mTileMap.GetTile(row, col).tileType;
+
+        if (!(tileType == TileType.grass || tileType == TileType.dirt)) return null;
 
         auto crop = new Crop(mScene, type, mScene.mTileMap, row, col);
         mScene.mTileMap.SetEntityAt(row, col, crop);
@@ -190,10 +199,6 @@ struct Factory
         player.AddComponent!(ComponentType.SCRIPT)(objScript);
 
         // Goals UI
-        // if (mScene.mName != "freeRoam") {
-        //     auto goalsUI = new GoalsUI(player, objScript, goalLines);
-        //     player.AddComponent!(ComponentType.SCRIPT)(goalsUI);
-        // }
         if (mScene.mName != "freeRoam") {
             int xOffset = 0;
             foreach (crop, goal; objScript.mGoals) {
@@ -207,12 +212,18 @@ struct Factory
 
                 xOffset += 150;
             }
-            // GoalIndicator tomatoGoalIndicator = new GoalIndicator(mRenderer, mScene, SDL_FRect(25, 75, 48, 48), "tomato", SDL_FRect(96, 32, 16, 16), 5);
-            // GoalIndicator carrotGoalIndicator = new GoalIndicator(mRenderer, mScene, SDL_FRect(200, 75, 48, 48), "carrot", SDL_FRect(96, 64, 16, 16), 4);
-            // PlayerScript playerScr = player.GetScript!PlayerScript();
-            // playerScr.mGoalIndicators ~= tomatoGoalIndicator;
-            // playerScr.mGoalIndicators ~= carrotGoalIndicator;
         }
+
+        // Death popup UI
+        UIPopup deathPopup = new UIPopup(mRenderer, SDL_FRect(SCREEN_WIDTH/4, SCREEN_HEIGHT/4, SCREEN_WIDTH/2, SCREEN_HEIGHT/4), "You died!");
+        playerScr.mDeathPopup = deathPopup;
+        mScene.mUIElements ~= deathPopup;
+
+        // Level completed UI
+        UIPopup levelCompletePopup = new UIPopup(mRenderer, SDL_FRect(SCREEN_WIDTH/4, SCREEN_HEIGHT/4, SCREEN_WIDTH/2, SCREEN_HEIGHT/4), "Level complete!");
+        playerScr.mLevelCompletePopup = levelCompletePopup;
+        mScene.mUIElements ~= levelCompletePopup;
+
 
         mScene.AddGameObject(player);
         return player;
@@ -251,6 +262,14 @@ struct Factory
 
         auto collision = new CollisionComponent(block, 0, 0, w, h);
         block.AddComponent!(ComponentType.COLLISION)(collision);
+        collision.SetHitboxSize(w, h);
+        auto texture = new TextureComponent(block, mRenderer, "shroom" ~ "Sprite");
+        block.AddComponent!(ComponentType.TEXTURE)(texture);
+
+        // Animation
+        auto animation = new AnimationComponent(block, mRenderer, mScene.mCamera, "shroom" ~ "AnimData");
+        block.AddComponent!(ComponentType.ANIMATION)(animation);
+        animation.willRender = false;
 
         auto script = new BlockScript(block);
         block.AddComponent!(ComponentType.SCRIPT)(script);

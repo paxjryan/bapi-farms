@@ -23,30 +23,33 @@ class BlockScript : ScriptComponent {
 
     void OnCollision(GameObject* other) {
         if (other.GetType() == "invis" || other.GetType() == "block") return;
-        auto otherTransform = cast(TransformComponent)other.GetComponent(ComponentType.TRANSFORM);
-        if (otherTransform is null) return;
 
         auto ownerColl = cast(CollisionComponent)mOwner.GetComponent(ComponentType.COLLISION);
         auto otherColl = cast(CollisionComponent)other.GetComponent(ComponentType.COLLISION);
+        
         if (ownerColl is null || otherColl is null) return;
 
-        auto ownerHit = ownerColl.GetHitbox();
         auto otherHit = otherColl.GetHitbox();
+        auto ownerHit = ownerColl.GetHitbox();
+
+        auto otherTransform = cast(TransformComponent)other.GetComponent(ComponentType.TRANSFORM);
+        if (otherTransform is null) return;
 
         float overlapX = (ownerHit.w / 2 + otherHit.w / 2) - abs(ownerHit.x - otherHit.x);
         float overlapY = (ownerHit.h / 2 + otherHit.h / 2) - abs(ownerHit.y - otherHit.y);
 
-        if (overlapX <= overlapY) {
+        if (overlapX <= 0 || overlapY <= 0) return;
+        if (overlapX < overlapY) {
             if (otherHit.x > ownerHit.x) {
-                otherTransform.SetXPosition(ownerHit.x + ownerHit.w / 2 + otherHit.w / 2);
+                otherTransform.SetXPosition(otherHit.x + overlapX);
             } else {
-                otherTransform.SetXPosition(ownerHit.x - ownerHit.w / 2 - otherHit.w / 2);
+                otherTransform.SetXPosition(otherHit.x - overlapX);
             }
         } else {
             if (otherHit.y > ownerHit.y) {
-                otherTransform.SetYPosition(ownerHit.y + ownerHit.h / 2 + otherHit.h / 2);
+                otherTransform.SetYPosition(otherHit.y + overlapY);
             } else {
-                otherTransform.SetYPosition(ownerHit.y - ownerHit.h / 2 - otherHit.h / 2);
+                otherTransform.SetYPosition(otherHit.y - overlapY);
             }
         }
     }

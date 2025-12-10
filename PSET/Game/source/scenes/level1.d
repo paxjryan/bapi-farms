@@ -44,7 +44,7 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer, GameApplication* gameApp) {
     TileSet cobblestoneTileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles_final/cobblestone.bmp", 4, 4, 16, 16);
     TileSet waterTileSet = TileSet(renderer, s.mCamera, "./assets/sprites/tiles_final/water.bmp", 4, 4, 16, 16);
     
-    s.mTileMap = new TileMap(grassTileSet, dirtTileSet, cobblestoneTileSet, waterTileSet, "./assets/maps/default_map.json");
+    s.mTileMap = new TileMap(grassTileSet, dirtTileSet, cobblestoneTileSet, waterTileSet, "./assets/maps/level1.json");
 
     // Initialize factory
     Factory.mScene = s;
@@ -64,6 +64,21 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer, GameApplication* gameApp) {
         Factory.CreateBackgroundTree( -(TILE_WIDTH*MAP_WIDTH/2 + cast(int)uniform(20, 100)),     cast(int)(WORLD_HEIGHT/2 - i*(WORLD_HEIGHT/50))); // left
         Factory.CreateBackgroundTree(   TILE_WIDTH*MAP_WIDTH/2 + cast(int)uniform(20, 100),      cast(int)(WORLD_HEIGHT/2 - i*(WORLD_HEIGHT/50))); // right
     }
+    int blockWidth = cast(int)(TILE_WIDTH * 2);
+    int gap = cast(int)(TILE_WIDTH / 4);
+    int step = blockWidth + gap; // distance to next block
+    int numBlocks = cast(int)(WORLD_WIDTH / step);
+
+    for (int i = 0; i < numBlocks; i++) {
+        int x = -cast(int)(WORLD_WIDTH / 2) + blockWidth / 2 + i * step;
+        int y = cast(int)(WORLD_HEIGHT * 7 / 16);
+        int w = blockWidth;
+        int h = cast(int)TILE_WIDTH;
+
+        Factory.CreateInvisBlock("invis", x, y, w, h);
+    }
+
+
 
     // ---- GUI elements ----
     UIElement healthLabel = new UIElement(renderer, SDL_Color(0, 0, 0, 100), SDL_FRect(25, 25, 100, 30));
@@ -108,6 +123,7 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer, GameApplication* gameApp) {
     GameObject player = Factory.CreatePlayer(playerHealth, 200, goalLines);
 
     FillRequiredObjects(s);
+    CreateBorderInvisBlocks();
 
     // Spawn 5 random enemies
     foreach(i; 0 .. 5) {
@@ -124,24 +140,81 @@ void FillRequiredObjects(Scene s){
     int toolIndex = 0;
     int plantIndex = 0;
 
-    for (int x = 0; x < s.mTileMap.mMapWidth; x++) {
-        for (int y = 0; y < s.mTileMap.mMapHeight; y++) {
-            TileType type = s.mTileMap.mMap[x][y].tileType;
-            int worldX = (x - MAP_WIDTH/2) * s.mTileMap.mTileSize;
-            int worldY = -(y - MAP_HEIGHT/2) * s.mTileMap.mTileSize;
+    int mapW = s.mTileMap.mMapWidth;
+    int mapH = s.mTileMap.mMapHeight;
+    int tileSize = s.mTileMap.mTileSize;
 
-            if (type == TileType.water) {
-                auto block = Factory.CreateInvisBlock("invis", worldX, worldY, s.mTileMap.mTileSize, s.mTileMap.mTileSize);
+    for (int x = 0; x < mapW; x++)
+    {
+        for (int y = 0; y < mapH; y++)
+        {
+            Tile tile = s.mTileMap.mMap[x][y];
+            TileType type = tile.tileType;
+
+            int worldX = (x - mapW / 2) * tileSize+32;
+            int worldY = -(y - mapH / 2) * tileSize-32;
+
+            if (type == TileType.water)
+            {
+                auto block = Factory.CreateInvisBlock("invis", worldX, worldY, tileSize, tileSize);
                 s.mTileMap.SetEntityAt(x, y, block);
-            } else if ((type == TileType.dirt || type == TileType.grass) && (y > s.mTileMap.mMapHeight/4 && x > s.mTileMap.mMapWidth/4)) {
-                if (toolIndex < Factory.mToolTypes.length) {
-                    auto tool = Factory.CreateTool(Factory.mToolTypes[toolIndex], worldX, worldY);
-                    toolIndex++;
-                } else if (plantIndex < Factory.mCropTypes.length) {
-                    auto crop = Factory.CreatePlanteable(Factory.mCropTypes[plantIndex], worldX, worldY);
-                    plantIndex++;
-                }
+                continue;
+            }
+
+            if (type != TileType.dirt && type != TileType.grass)
+                continue;
+
+            if (x <= mapW / 4 || y <= mapH / 4)
+                continue;
+
+            if (toolIndex < Factory.mToolTypes.length)
+            {
+                auto toolType = Factory.mToolTypes[toolIndex];
+                Factory.CreateTool(toolType, worldX, worldY);
+                toolIndex++;
+                continue;
+            }
+
+            if (plantIndex < Factory.mCropTypes.length)
+            {
+                auto cropType = Factory.mCropTypes[plantIndex];
+                Factory.CreatePlanteable(cropType, worldX, worldY);
+                plantIndex++;
+                continue;
             }
         }
+    }
+}
+
+void CreateBorderInvisBlocks() {
+    int blockWidth = cast(int)(TILE_WIDTH * 2);
+    int blockHeight = cast(int)TILE_WIDTH;
+    int gap = cast(int)(TILE_WIDTH / 4);
+
+    int stepX = blockWidth + gap;
+    int numBlocksX = cast(int)(WORLD_WIDTH / stepX);
+
+    for (int i = 0; i < numBlocksX; i++) {
+        int x = -cast(int)(WORLD_WIDTH / 2) + blockWidth / 2 + i * stepX;
+        int y = cast(int)(WORLD_HEIGHT * 7 / 16);
+        Factory.CreateInvisBlock("invis", x, y, blockWidth, blockHeight);
+        Factory.CreateInvisBlock("invis", x, y + blockHeight*5/4, blockWidth, blockHeight*2);
+
+    }
+
+    int verticalHeight = blockHeight * 2;
+    int stepY = verticalHeight + gap;
+    int numBlocksY = cast(int)((WORLD_HEIGHT - verticalHeight) / stepY) + 1;
+
+    int leftX = -cast(int)(WORLD_WIDTH / 2) + blockWidth / 2;
+    for (int i = 0; i < numBlocksY; i++) {
+        int y = -cast(int)(WORLD_HEIGHT / 2) + verticalHeight / 2 + i * stepY;
+        Factory.CreateInvisBlock("invis", leftX, y, blockWidth, verticalHeight);
+    }
+
+    int rightX = cast(int)(WORLD_WIDTH / 2) - blockWidth / 2;
+    for (int i = 0; i < numBlocksY; i++) {
+        int y = -cast(int)(WORLD_HEIGHT / 2) + verticalHeight / 2 + i * stepY;
+        Factory.CreateInvisBlock("invis", rightX, y, blockWidth, verticalHeight);
     }
 }
