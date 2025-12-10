@@ -38,17 +38,17 @@
     "kind" : "function",
     "protection" : "public",
     "comment" : "Entry point to program\n",
-    "line" : 16,
+    "line" : 15,
     "char" : 6,
     "deco" : "FZv",
-    "endline" : 23,
+    "endline" : 22,
     "endchar" : 1
    },
    {
     "name" : "_d_cmain!()",
     "kind" : "mixin",
     "protection" : "public",
-    "line" : 16,
+    "line" : 15,
     "char" : 6
    }
   ]
@@ -2389,7 +2389,7 @@
       "deco" : "C5scene5Scene"
      }
     ],
-    "endline" : 147,
+    "endline" : 172,
     "endchar" : 1
    }
   ]
@@ -5900,46 +5900,10 @@
       "offset" : 160
      },
      {
-      "name" : "isCollisionAbove",
-      "kind" : "variable",
-      "protection" : "private",
-      "line" : 464,
-      "char" : 18,
-      "deco" : "b",
-      "offset" : 176
-     },
-     {
-      "name" : "isCollisionBelow",
-      "kind" : "variable",
-      "protection" : "private",
-      "line" : 464,
-      "char" : 36,
-      "deco" : "b",
-      "offset" : 177
-     },
-     {
-      "name" : "isCollisionToLeft",
-      "kind" : "variable",
-      "protection" : "private",
-      "line" : 464,
-      "char" : 54,
-      "deco" : "b",
-      "offset" : 178
-     },
-     {
-      "name" : "isCollisionToRight",
-      "kind" : "variable",
-      "protection" : "private",
-      "line" : 464,
-      "char" : 73,
-      "deco" : "b",
-      "offset" : 179
-     },
-     {
       "name" : "this",
       "kind" : "constructor",
       "protection" : "public",
-      "line" : 466,
+      "line" : 464,
       "char" : 5,
       "deco" : "FC10gameobject10GameObjectC5scene5SceneZC7scripts13player_script12PlayerScript",
       "originalType" : "(GameObject owner, Scene scene)",
@@ -5953,14 +5917,14 @@
         "deco" : "C5scene5Scene"
        }
       ],
-      "endline" : 486,
+      "endline" : 484,
       "endchar" : 5
      },
      {
       "name" : "Update",
       "kind" : "function",
       "protection" : "public",
-      "line" : 487,
+      "line" : 485,
       "char" : 19,
       "storageClass" : [
        "override"
@@ -5972,7 +5936,7 @@
         "deco" : "f"
        }
       ],
-      "endline" : 537,
+      "endline" : 535,
       "endchar" : 5,
       "overrides" : [
        "components.script_component.ScriptComponent.Update"
@@ -5982,7 +5946,7 @@
       "name" : "OnCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 540,
+      "line" : 538,
       "char" : 10,
       "deco" : "FPC10gameobject10GameObjectZv",
       "parameters" : [
@@ -5991,24 +5955,24 @@
         "deco" : "PC10gameobject10GameObject"
        }
       ],
-      "endline" : 555,
+      "endline" : 549,
       "endchar" : 5
      },
      {
       "name" : "CheckToolContinuedCollision",
       "kind" : "function",
       "protection" : "public",
-      "line" : 557,
+      "line" : 551,
       "char" : 10,
       "deco" : "FZv",
-      "endline" : 571,
+      "endline" : 565,
       "endchar" : 5
      },
      {
       "name" : "CollectCrop",
       "kind" : "function",
       "protection" : "public",
-      "line" : 573,
+      "line" : 567,
       "char" : 10,
       "deco" : "FAyaZv",
       "parameters" : [
@@ -6017,7 +5981,7 @@
         "deco" : "Aya"
        }
       ],
-      "endline" : 587,
+      "endline" : 581,
       "endchar" : 5
      },
      {
@@ -6025,7 +5989,7 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Reduces player health\n",
-      "line" : 590,
+      "line" : 584,
       "char" : 10,
       "deco" : "FiZv",
       "parameters" : [
@@ -6034,7 +5998,7 @@
         "deco" : "i"
        }
       ],
-      "endline" : 597,
+      "endline" : 591,
       "endchar" : 5
      },
      {
@@ -6042,10 +6006,10 @@
       "kind" : "function",
       "protection" : "private",
       "comment" : "Called when player dies\n",
-      "line" : 600,
+      "line" : 594,
       "char" : 18,
       "deco" : "FZv",
-      "endline" : 603,
+      "endline" : 597,
       "endchar" : 5
      },
      {
@@ -6053,10 +6017,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Get current health\n",
-      "line" : 606,
+      "line" : 600,
       "char" : 9,
       "deco" : "FZi",
-      "endline" : 606,
+      "endline" : 600,
       "endchar" : 39
      },
      {
@@ -6064,10 +6028,10 @@
       "kind" : "function",
       "protection" : "public",
       "comment" : "Get max health\n",
-      "line" : 609,
+      "line" : 603,
       "char" : 9,
       "deco" : "FZi",
-      "endline" : 609,
+      "endline" : 603,
       "endchar" : 45
      }
     ]
