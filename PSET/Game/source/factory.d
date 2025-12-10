@@ -262,14 +262,14 @@ struct Factory
 
         auto collision = new CollisionComponent(block, 0, 0, w, h);
         block.AddComponent!(ComponentType.COLLISION)(collision);
-
-        auto texture = new TextureComponent(block, mRenderer, "player" ~ "Sprite");
+        collision.SetHitboxSize(w, h);
+        auto texture = new TextureComponent(block, mRenderer, "shroom" ~ "Sprite");
         block.AddComponent!(ComponentType.TEXTURE)(texture);
 
         // Animation
-        auto animation = new AnimationComponent(block, mRenderer, mScene.mCamera, "player" ~ "AnimData");
+        auto animation = new AnimationComponent(block, mRenderer, mScene.mCamera, "shroom" ~ "AnimData");
         block.AddComponent!(ComponentType.ANIMATION)(animation);
-        // animation.willRender = true;
+        animation.willRender = false;
 
         auto script = new BlockScript(block);
         block.AddComponent!(ComponentType.SCRIPT)(script);

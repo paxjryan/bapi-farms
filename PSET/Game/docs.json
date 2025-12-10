@@ -1690,22 +1690,14 @@
         "deco" : "i"
        }
       ],
-<<<<<<< HEAD
-      "endline" : 280,
-=======
-      "endline" : 274,
->>>>>>> cf3770e2a461cfee2231350454ffe3155408e05c
+      "endline" : 282,
       "endchar" : 5
      },
      {
       "name" : "CreateTool",
       "kind" : "function",
       "protection" : "public",
-<<<<<<< HEAD
-      "line" : 282,
-=======
-      "line" : 276,
->>>>>>> cf3770e2a461cfee2231350454ffe3155408e05c
+      "line" : 284,
       "char" : 17,
       "storageClass" : [
        "static"
@@ -1725,22 +1717,14 @@
         "deco" : "i"
        }
       ],
-<<<<<<< HEAD
-      "endline" : 330,
-=======
-      "endline" : 324,
->>>>>>> cf3770e2a461cfee2231350454ffe3155408e05c
+      "endline" : 332,
       "endchar" : 5
      },
      {
       "name" : "CreateBackgroundTree",
       "kind" : "function",
       "protection" : "public",
-<<<<<<< HEAD
-      "line" : 332,
-=======
-      "line" : 326,
->>>>>>> cf3770e2a461cfee2231350454ffe3155408e05c
+      "line" : 334,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1756,22 +1740,14 @@
         "deco" : "i"
        }
       ],
-<<<<<<< HEAD
-      "endline" : 350,
-=======
-      "endline" : 344,
->>>>>>> cf3770e2a461cfee2231350454ffe3155408e05c
+      "endline" : 352,
       "endchar" : 5
      },
      {
       "name" : "CreatePlanteable",
       "kind" : "function",
       "protection" : "public",
-<<<<<<< HEAD
-      "line" : 352,
-=======
-      "line" : 346,
->>>>>>> cf3770e2a461cfee2231350454ffe3155408e05c
+      "line" : 354,
       "char" : 23,
       "storageClass" : [
        "static"
@@ -1791,22 +1767,14 @@
         "deco" : "i"
        }
       ],
-<<<<<<< HEAD
-      "endline" : 375,
-=======
-      "endline" : 369,
->>>>>>> cf3770e2a461cfee2231350454ffe3155408e05c
+      "endline" : 377,
       "endchar" : 5
      },
      {
       "name" : "CreateFullyGrown",
       "kind" : "function",
       "protection" : "public",
-<<<<<<< HEAD
-      "line" : 377,
-=======
-      "line" : 371,
->>>>>>> cf3770e2a461cfee2231350454ffe3155408e05c
+      "line" : 379,
       "char" : 26,
       "storageClass" : [
        "static"
@@ -1830,11 +1798,7 @@
         "deco" : "i"
        }
       ],
-<<<<<<< HEAD
-      "endline" : 399,
-=======
-      "endline" : 393,
->>>>>>> cf3770e2a461cfee2231350454ffe3155408e05c
+      "endline" : 401,
       "endchar" : 5
      }
     ]
@@ -2213,7 +2177,7 @@
       "deco" : "C5scene5Scene"
      }
     ],
-    "endline" : 122,
+    "endline" : 147,
     "endchar" : 1
    }
   ]
@@ -2409,14 +2373,14 @@
       "deco" : "PS15gameapplication15GameApplication"
      }
     ],
-    "endline" : 122,
+    "endline" : 137,
     "endchar" : 1
    },
    {
     "name" : "FillRequiredObjects",
     "kind" : "function",
     "protection" : "public",
-    "line" : 124,
+    "line" : 139,
     "char" : 6,
     "deco" : "FC5scene5SceneZv",
     "parameters" : [
@@ -2425,7 +2389,17 @@
       "deco" : "C5scene5Scene"
      }
     ],
-    "endline" : 173,
+    "endline" : 187,
+    "endchar" : 1
+   },
+   {
+    "name" : "CreateBorderInvisBlocks",
+    "kind" : "function",
+    "protection" : "public",
+    "line" : 189,
+    "char" : 6,
+    "deco" : "FZv",
+    "endline" : 220,
     "endchar" : 1
    }
   ]
@@ -2607,14 +2581,14 @@
       "deco" : "PS15gameapplication15GameApplication"
      }
     ],
-    "endline" : 120,
+    "endline" : 121,
     "endchar" : 1
    },
    {
     "name" : "FillRequiredObjects",
     "kind" : "function",
     "protection" : "public",
-    "line" : 122,
+    "line" : 123,
     "char" : 6,
     "deco" : "FC5scene5SceneZv",
     "parameters" : [
@@ -2623,7 +2597,17 @@
       "deco" : "C5scene5Scene"
      }
     ],
-    "endline" : 171,
+    "endline" : 172,
+    "endchar" : 1
+   },
+   {
+    "name" : "CreateBorderInvisBlocks",
+    "kind" : "function",
+    "protection" : "public",
+    "line" : 173,
+    "char" : 6,
+    "deco" : "FZv",
+    "endline" : 204,
     "endchar" : 1
    }
   ]
@@ -3306,7 +3290,7 @@
         "deco" : "PC10gameobject10GameObject"
        }
       ],
-      "endline" : 52,
+      "endline" : 55,
       "endchar" : 5
      }
     ]
@@ -6780,7 +6764,7 @@
   "name" : "tools.tooltype",
   "kind" : "module",
   "file" : "source/tools/tooltype.d",
-  "comment" : "@file: tools/toolType.d\n@brief Represents a static tool type (data loaded from JSON)\n\nEach `ToolType` describes a specific usable tool in the game.\nThe JSON file should include fields like:\n    name\n",
+  "comment" : "@file: tools/toolType.d\n@brief Represents a static tool type (data loaded from JSON)\n\nEach `ToolType` describes a specific usable tool in the game.\nThe JSON file should include fields like:\nname\n",
   "members" : [
    {
     "name" : "std.stdio",

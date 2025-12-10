@@ -64,6 +64,21 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer, GameApplication* gameApp) {
         Factory.CreateBackgroundTree( -(TILE_WIDTH*MAP_WIDTH/2 + cast(int)uniform(20, 100)),     cast(int)(WORLD_HEIGHT/2 - i*(WORLD_HEIGHT/50))); // left
         Factory.CreateBackgroundTree(   TILE_WIDTH*MAP_WIDTH/2 + cast(int)uniform(20, 100),      cast(int)(WORLD_HEIGHT/2 - i*(WORLD_HEIGHT/50))); // right
     }
+    int blockWidth = cast(int)(TILE_WIDTH * 2);
+    int gap = cast(int)(TILE_WIDTH / 4);
+    int step = blockWidth + gap; // distance to next block
+    int numBlocks = cast(int)(WORLD_WIDTH / step);
+
+    for (int i = 0; i < numBlocks; i++) {
+        int x = -cast(int)(WORLD_WIDTH / 2) + blockWidth / 2 + i * step;
+        int y = cast(int)(WORLD_HEIGHT * 7 / 16);
+        int w = blockWidth;
+        int h = cast(int)TILE_WIDTH;
+
+        Factory.CreateInvisBlock("invis", x, y, w, h);
+    }
+
+
 
     // ---- GUI elements ----
     UIElement healthLabel = new UIElement(renderer, SDL_Color(0, 0, 0, 100), SDL_FRect(25, 25, 100, 30));
@@ -108,6 +123,7 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer, GameApplication* gameApp) {
     GameObject player = Factory.CreatePlayer(playerHealth, 200, goalLines);
 
     FillRequiredObjects(s);
+    CreateBorderInvisBlocks();
 
     // Spawn 5 random enemies
     foreach(i; 0 .. 5) {
@@ -120,8 +136,7 @@ Scene MakeLevel1Scene(SDL_Renderer* renderer, GameApplication* gameApp) {
     return s;
 }
 
-void FillRequiredObjects(Scene s)
-{
+void FillRequiredObjects(Scene s){
     int toolIndex = 0;
     int plantIndex = 0;
 
@@ -168,5 +183,38 @@ void FillRequiredObjects(Scene s)
                 continue;
             }
         }
+    }
+}
+
+void CreateBorderInvisBlocks() {
+    int blockWidth = cast(int)(TILE_WIDTH * 2);
+    int blockHeight = cast(int)TILE_WIDTH;
+    int gap = cast(int)(TILE_WIDTH / 4);
+
+    int stepX = blockWidth + gap;
+    int numBlocksX = cast(int)(WORLD_WIDTH / stepX);
+
+    for (int i = 0; i < numBlocksX; i++) {
+        int x = -cast(int)(WORLD_WIDTH / 2) + blockWidth / 2 + i * stepX;
+        int y = cast(int)(WORLD_HEIGHT * 7 / 16);
+        Factory.CreateInvisBlock("invis", x, y, blockWidth, blockHeight);
+        Factory.CreateInvisBlock("invis", x, y + blockHeight*5/4, blockWidth, blockHeight*2);
+
+    }
+
+    int verticalHeight = blockHeight * 2;
+    int stepY = verticalHeight + gap;
+    int numBlocksY = cast(int)((WORLD_HEIGHT - verticalHeight) / stepY) + 1;
+
+    int leftX = -cast(int)(WORLD_WIDTH / 2) + blockWidth / 2;
+    for (int i = 0; i < numBlocksY; i++) {
+        int y = -cast(int)(WORLD_HEIGHT / 2) + verticalHeight / 2 + i * stepY;
+        Factory.CreateInvisBlock("invis", leftX, y, blockWidth, verticalHeight);
+    }
+
+    int rightX = cast(int)(WORLD_WIDTH / 2) - blockWidth / 2;
+    for (int i = 0; i < numBlocksY; i++) {
+        int y = -cast(int)(WORLD_HEIGHT / 2) + verticalHeight / 2 + i * stepY;
+        Factory.CreateInvisBlock("invis", rightX, y, blockWidth, verticalHeight);
     }
 }
