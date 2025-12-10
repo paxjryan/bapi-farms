@@ -1,0 +1,39 @@
+{
+    "enemies": [
+        {
+            "name": "shroom",
+            "type": "bothersome",
+            "health": 3,
+            "speed": 120.0,
+            "height": 12,
+            "width": 12,
+            "plant_damage": 1,
+            "transZoom": "1",
+            "collZoom": "1"
+
+        },
+        {
+            "name": "slime",
+            "type": "hostile",
+            "health": 6,
+            "speed": 120.0,
+            "height": 32,
+            "width": 32,
+            "plant_damage": 2,
+            "player_damage": 1,
+            "transZoom": "2.5",
+            "collZoom": "1"
+        },
+        {
+            "name": "cow",
+            "type": "friendly",
+            "health": 0,
+            "speed": 20.0,
+            "height": 6,
+            "width": 6,
+            "transZoom": "2",
+            "collZoom": "1.6"
+
+        }
+    ]
+}
