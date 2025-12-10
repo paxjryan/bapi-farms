@@ -16,5 +16,9 @@ Website: https://bmr076.github.io/finalproject-bapi-website/
   * (tbd if any)
 
 ## How to Run the Game
+* cd 03_final_deliverable/Game
 * For Windows/Linux users, run dub in the Game folder
 * For Mac users, in the Game folder, run ./setup_mac_venv.sh and then dub run --compiler=ldc2
+
+## How to Play the Game
+* WASD for movement, E to pick up items, click to attack/plant/harvest, and ESC to go to menu
