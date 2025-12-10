@@ -119,27 +119,52 @@ Scene MakeLevel2Scene(SDL_Renderer* renderer, GameApplication* gameApp) {
     return s;
 }
 
-void FillRequiredObjects(Scene s){
+void FillRequiredObjects(Scene s)
+{
     int toolIndex = 0;
     int plantIndex = 0;
 
-    for (int x = 0; x < s.mTileMap.mMapWidth; x++) {
-        for (int y = 0; y < s.mTileMap.mMapHeight; y++) {
-            TileType type = s.mTileMap.mMap[x][y].tileType;
-            int worldX = (x - MAP_WIDTH/2) * s.mTileMap.mTileSize;
-            int worldY = -(y - MAP_HEIGHT/2) * s.mTileMap.mTileSize;
+    int mapW = s.mTileMap.mMapWidth;
+    int mapH = s.mTileMap.mMapHeight;
+    int tileSize = s.mTileMap.mTileSize;
 
-            if (type == TileType.water) {
-                auto block = Factory.CreateInvisBlock("invis", worldX, worldY, s.mTileMap.mTileSize, s.mTileMap.mTileSize);
+    for (int x = 0; x < mapW; x++)
+    {
+        for (int y = 0; y < mapH; y++)
+        {
+            Tile tile = s.mTileMap.mMap[x][y];
+            TileType type = tile.tileType;
+
+            int worldX = (x - mapW / 2) * tileSize+32;
+            int worldY = -(y - mapH / 2) * tileSize-32;
+
+            if (type == TileType.water)
+            {
+                auto block = Factory.CreateInvisBlock("invis", worldX, worldY, tileSize, tileSize);
                 s.mTileMap.SetEntityAt(x, y, block);
-            } else if ((type == TileType.dirt || type == TileType.grass) && (y > s.mTileMap.mMapHeight/4 && x > s.mTileMap.mMapWidth/4)) {
-                if (toolIndex < Factory.mToolTypes.length) {
-                    auto tool = Factory.CreateTool(Factory.mToolTypes[toolIndex], worldX, worldY);
-                    toolIndex++;
-                } else if (plantIndex < Factory.mCropTypes.length) {
-                    auto crop = Factory.CreatePlanteable(Factory.mCropTypes[plantIndex], worldX, worldY);
-                    plantIndex++;
-                }
+                continue;
+            }
+
+            if (type != TileType.dirt && type != TileType.grass)
+                continue;
+
+            if (x <= mapW / 4 || y <= mapH / 4)
+                continue;
+
+            if (toolIndex < Factory.mToolTypes.length)
+            {
+                auto toolType = Factory.mToolTypes[toolIndex];
+                Factory.CreateTool(toolType, worldX, worldY);
+                toolIndex++;
+                continue;
+            }
+
+            if (plantIndex < Factory.mCropTypes.length)
+            {
+                auto cropType = Factory.mCropTypes[plantIndex];
+                Factory.CreatePlanteable(cropType, worldX, worldY);
+                plantIndex++;
+                continue;
             }
         }
     }
