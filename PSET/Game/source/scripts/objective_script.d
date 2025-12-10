@@ -23,6 +23,8 @@ class ObjectiveScript : ScriptComponent {
     PlayerScript mPlayerScript;
     Scene mScene;
 
+    int mLevelCompleteTimer = 120;
+
     this(GameObject owner) {
         super(owner);
         mGoals["default"] = 0;
@@ -106,7 +108,23 @@ class ObjectiveScript : ScriptComponent {
     }
 
     override void Update(float deltaTime) {
-        if (mCompleted) return;
+        if (mCompleted) {
+            "completeed objectives".writeln;
+            mLevelCompleteTimer--;
+            if (mLevelCompleteTimer <= 0) {
+                // For now, just reload level 1 or go to level2
+                switch (mScene.mName) {
+                    case "level1": { GotoLevel2(mScene.mGameApp); break; }
+                    case "level2": { GotoFreeRoam(mScene.mGameApp); break; }
+                    default: {
+                        // Should never get here
+                        assert(false, "No completion action defined for scene "~mScene.mName);
+                        break;
+                    }
+                }
+            }
+            return;
+        }
 
         mInventory = mPlayerScript.mInventory;
 
@@ -130,29 +148,7 @@ class ObjectiveScript : ScriptComponent {
         mCompleted = true;
 
         writeln("Objective complete!");
-
-        auto app = scene.mGameApp;
-
-        // For now, just reload level 1 or go to level2
-        switch (scene.mName) {
-            case "level1":
-            {
-                GotoLevel2(app);
-                break;
-            }
-
-            case "level2":
-            {
-                GotoFreeRoam(app);
-                break;
-            }
-
-            default:
-            {
-                // Should never get here
-                assert(false, "No completion action defined for scene "~scene.mName);
-                break;
-            }
-        }
+        
+        mPlayerScript.mLevelCompletePopup.Display();
     }
 }

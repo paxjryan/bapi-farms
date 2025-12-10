@@ -24,6 +24,7 @@ import enemies.enemy;
 import enemies.enemytype;
 import crops.crop;
 import crops.croptype;
+import ui_element;
 
 import goal_indicator;
 
@@ -461,6 +462,14 @@ class PlayerScript : ScriptComponent {
     int[string] mInventory;
     GoalIndicator[] mGoalIndicators;
 
+    UIPopup mDeathPopup;
+    UIPopup mLevelCompletePopup;
+
+    bool mIsDead;
+    int mDeathTimer = 120;
+
+    Scene mScene;
+
     this(GameObject owner, Scene scene) {
         super(owner);
 
@@ -481,8 +490,17 @@ class PlayerScript : ScriptComponent {
         mAnimationHelper = new AnimationHelper(owner, mMovementHelper, mRotationHelper, cast(PickUpCommand)mPickUpCommand);
         mToolCommand = new ToolUseCommand(mOwner, mAnimationHelper, cast(PickUpCommand)mPickUpCommand);
         mOpenMenuCommand = new OpenMenuCommand(mOwner, scene);
+
+        mScene = scene;
     }
     override void Update(float deltaTime) {
+        if (mIsDead) {
+            mDeathTimer--;
+            if (mDeathTimer <= 0) {
+                GotoMenu(mScene.mGameApp);
+            }
+            return;
+        }
         if ((cast(PickUpCommand) mPickUpCommand).mPicked !is null){
             (cast(PickUpCommand) mPickUpCommand).UpdateToolPosition();
             (cast(PickUpCommand) mPickUpCommand).UpdateStoreTimer();
@@ -541,7 +559,7 @@ class PlayerScript : ScriptComponent {
         auto enemyPtr = cast(Enemy*) other;
         if (enemyPtr !is null && enemyPtr.GetType() == "enemy" && mDamageCooldown <= 0 &&
                 (enemyPtr.GetEnemyType.GetMobType == MobType.Hostile || enemyPtr.GetEnemyType.GetMobType == MobType.Bothersome) ) {
-            TakeDamage(50);
+            TakeDamage(100);
             return;
         }
         if (other.GetType() == "block" ||other.GetType() == "invis") return;
@@ -572,12 +590,7 @@ class PlayerScript : ScriptComponent {
         foreach(goalInd; mGoalIndicators) {
             if (goalInd.mCropName in mInventory)
                 goalInd.IncrementCurrentYield();
-            if (!goalInd.MetRequiredYield)
-                metLevelRequirements = false;
         }
-
-        if (metLevelRequirements)
-            "finished level!".writeln;
     }
 
     /// Reduces player health
@@ -594,6 +607,8 @@ class PlayerScript : ScriptComponent {
     private void OnDeath() {
         writeln("Player died!");
         // TODO: respawn, end game, or trigger UI
+        mDeathPopup.Display();
+        mIsDead = true;
     }
 
     /// Get current health

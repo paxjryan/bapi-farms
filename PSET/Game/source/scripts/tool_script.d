@@ -184,11 +184,10 @@ class PlantingScript : ToolScript {
         //====================================
 
         TransformComponent trans = cast(TransformComponent)mOwner.GetComponent(ComponentType.TRANSFORM);
-        int[] snapCoords = mTileMap.WorldToTile(trans.mRectangle.x, trans.mRectangle.y);
         
         foreach (cropType; Factory.mCropTypes) {
             if (cropType.GetName() == mOwner.GetType()) {
-                Factory.CreateCrop(cropType, snapCoords[0], snapCoords[1]);
+                Factory.CreateCrop(cropType, trans.mRectangle.x, trans.mRectangle.y);
                 break;
             }
         }
