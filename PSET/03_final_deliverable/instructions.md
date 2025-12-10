@@ -7,8 +7,6 @@ Non-Mac: Run 'dub' in the Game directory.
 
 Mac: Run ./setup_mac_venv.sh and then run 'dub' in the Game directory.
 
-Unfortunately there is still a windowing bug on WSL specifically where opening the tile editor then causes the mouse to become invisible when returning to the game - it should work OK on Windows, Mac, or Linux, though.
-
 ### How to play
 
 - [WASD] To move
@@ -18,3 +16,4 @@ Unfortunately there is still a windowing bug on WSL specifically where opening t
     - Watering can: help a crop grow faster!
     - Hoe: harvest a crop (use [E] to pick up the yield)
     - Axe: attack enemies
+ - [Escape] Return to main menu
